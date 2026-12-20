@@ -42,8 +42,8 @@ Of the 2,530 functions in the HP-71B operating system 2CDCC:
 | This project: continuations such as `COLDST_cont` | 2 |
 | This project: inferred names | 1,151 (45%) |
 
-Ghidra also names 209 short jump stubs after their target. Of the inferred names, 646 describe what the routine
-does or who uses it; the other 505 only say where it is. See [HP-71B inferred names](#hp-71b-inferred-names).
+Ghidra also names 209 short jump stubs after their target. Of the inferred names, 792 describe what the routine
+does or who uses it; the other 359 only say where it is. See [HP-71B inferred names](#hp-71b-inferred-names).
 
 The Volume II names come without addresses, so this project placed them in the ROM.
 **[See the table of these names (CSV)](Saturn/data/hp71b/hp71b_cdcc_ids_names.csv)**, with the page, the
@@ -365,18 +365,21 @@ with method, confidence, evidence, callers and a code excerpt.
 | Method | Count | Example | Meaning |
 |---|---|---|---|
 | `caller` | 334 | `FILFIL.sub1` | Called (`.sub`) or jumped to (`.part`) only from that routine and its own parts. |
-| `body` | 182 | `C=C4_OUTBYT`, `D=D+4`, `D1=FIRSTC` | The whole routine, written out: loads C with C4, then goes to OUTBYT. |
+| `body` | 185 | `C=C4_OUTBYT`, `D=D+4`, `D1=FIRSTC` | The whole routine, written out: loads C with C4, then goes to OUTBYT. |
+| `tail` | 96 | `pre_PRSC00` | Up to eight instructions that then fall into (`pre_`) or go to (`to_`) a named routine; the evidence lists them. |
+| `reading` | 85 | `TRCLIN`, `DELFIB`, `CURFIL`, `MEMCKD` | Read from the code by hand; a few take a name that Volume II lists among a routine's calls. |
 | `RAM` | 73 | `rd_CURSOR`, `wr_TIMLST` | A short routine that only reads or writes one system RAM location. |
-| `reading` | 38 | `TRCLIN`, `DELFIB`, `R4=D0D1` | Read from the code by hand; a few take a name that Volume II lists among a routine's calls. |
 | `poll`, `error`, `flag`, `jump` | 19 | `poll_pFILDC`, `rtnerr_InvalidFileType`, `setflag-48`, `j_KEYSCN` | Issues that poll, returns or reports that error, tests or sets that flag, only jumps. |
-| `position` | 505 | `POPBUF.pos1` | Nothing above applies: named after the closest name before it. The evidence lists the named routines it calls and the RAM it uses. |
+| `position` | 359 | `BLDLCD.pos1` | Nothing above applies: named after the closest name before it. The evidence lists the named routines it calls and the RAM it uses. |
 
-Confidence: 1,043 `exact` (follows from the code or the structure), 92 `high`, 16 `medium`. The names were made in
+Confidence: 997 `exact` (follows from the code or the structure), 98 `high`, 56 `medium`. The names were made in
 passes (column `pass`): each pass could use the names of the one before, so `kw_SUB_decompile.sub3.sub1` is
 called only from `kw_SUB_decompile.sub3`. Column `based_on` lists the inferred names a row relies on.
 
-The `position` names are placeholders for routines whose purpose needs more reading; they are the ones to
-work on next. To correct a name, edit the CSV and run **HP71LabelInferred.java** again, with `ok` or `wrong`
+A reading pass went through all the `position` names once: 47 got a name from their code (`reading`), and the
+names they gave let 96 more be described as `tail` and a few as `caller`. The 359 left are mostly steps inside
+long routines (the expression parser and decompiler, the math library, the card reader, the BASIC
+statement executors) whose purpose only shows in context; they are the ones to work on next. To correct a name, edit the CSV and run **HP71LabelInferred.java** again, with `ok` or `wrong`
 in the `review` column as for the HP48.
 
 ## Headless use
