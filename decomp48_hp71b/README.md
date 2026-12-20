@@ -25,7 +25,7 @@ come from HP's list *HP71 Entry Points* (`hp71ep.a`).
 
 - **One optional change in `engine.py`:** `ins_text()` looks up 4-digit loads such as `D0=(4)` and
   `LC(4)` at `t + 0x80000`, where the HP48 has its RAM. The HP-71B's RAM is at 2xxxx, so `t + 0x20000`
-  shows about 55 more RAM names there. A few `LC(4)` constants could then get a name by chance.
+  shows the RAM name in 61 more lines.
 - **`PRO` in `rpl.py`** needs no change for `dis`: the ROM has no System RPL, and `formats.gx` says what
   everything is, so nothing is left to guess. That is why `c` appears again after every return or jump.
 - About 15% of the ROM is not identified and is listed as plain hex (`x16`). Some of it is probably code.
