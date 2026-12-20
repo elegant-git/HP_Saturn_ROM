@@ -268,7 +268,7 @@ as data with references, not as a `switch`, and their targets are separate funct
 The HP-71B part does not use decomp48's files or engine. Its ROM is machine code without System RPL, so
 there are no object prologues or format entries to look up: the script traces the code from the entry
 points and from the ROM's own tables. The other way round works: [`decomp48_hp71b`](decomp48_hp71b) has
-the results as decomp48 files, so that decomp48 can list the HP-71B ROM.
+the results in decomp48's format (`.71b` files), so that decomp48 can list the HP-71B ROM.
 
 Without the GUI: see [Headless use](#headless-use).
 

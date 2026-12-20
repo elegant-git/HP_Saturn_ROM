@@ -1,4 +1,5 @@
 * text=auto
 *.gx -text
+*.71b -text
 *.zip binary
 *.png binary

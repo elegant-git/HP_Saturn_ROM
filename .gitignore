@@ -16,3 +16,6 @@ sxrom*
 *.lock~
 
 __pycache__/
+
+# copies made for running decomp48
+hp71b_db/
