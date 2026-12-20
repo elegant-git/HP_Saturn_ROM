@@ -426,3 +426,6 @@ the other sources.
   Heiskanen's entry list: the behaviour of control words and the duplicate opcode encodings.
 - Jazz 6.8 by Mika Heiskanen and Jan Brittenson: HP's supported HP48 entry list.
 - HP's *HP71 Entry Points* list: the HP-71B names.
+- *HP-71 Software Internal Design Specification, Volume II: Entry Point and Poll Interfaces (1BBBB)*,
+  Hewlett-Packard, December 1983, part 00071-90069: titles and the names of HP-71B routines that HP did
+  not support. The scan was retrieved from [literature.hpcalc.org](https://literature.hpcalc.org/).

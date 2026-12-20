@@ -31,6 +31,10 @@ Names and addresses in the scripts were taken from:
 - HP's supported HP48 entry list, as shipped with Jazz 6.8 by Mika Heiskanen and Jan Brittenson
 - Mika Heiskanen's sorted HP48 entry list
 - Jim Donnelly, *An Introduction to HP 48 System RPL and Assembly Language Programming*
+- *HP-71 Software Internal Design Specification, Volume II: Entry Point and Poll Interfaces (1BBBB)*,
+  Hewlett-Packard, December 1983, part 00071-90069. The scan was retrieved from
+  <https://literature.hpcalc.org/>. Only names, addresses and short titles are taken from it; the
+  document and its text are not included.
 
 ## ROM images
 
