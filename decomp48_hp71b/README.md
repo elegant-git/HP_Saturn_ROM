@@ -35,7 +35,7 @@ This works with decomp48 as it is (tested with commit 8d6d6ee). The ROM is not i
 
 | File | Entries |
 |---|---|
-| `symbols.71b` | `=` HP's 868 supported entry points; `,` names found by the Ghidra script, such as `kw_SIN`, `kw_COPY_parse`, `LEXTBL`, `MSGTBL`; `@` 202 system RAM and I/O locations |
+| `symbols.71b` | `=` HP's 868 supported entry points; `,` other names: HP's Volume II names such as `EXCADR`, names found by the Ghidra script such as `kw_SIN`, `kw_COPY_parse`, `LEXTBL`, `MSGTBL`, and this project's inferred names such as `rd_CURSOR` (their comment says "inferred name"); `@` 202 system RAM and I/O locations |
 | `formats.71b` | `c` for code, and a data format for every table and every stretch that is not known to be code |
 | `comments.71b` | Keyword routines (`=`), and branch tables, poll numbers, error texts and table entries (`:`) |
 
@@ -49,7 +49,7 @@ come from HP's list *HP71 Entry Points* (`hp71ep.a`).
   shows the RAM name in 61 more lines.
 - **`PRO` in `rpl.py`** needs no change for `dis`: the ROM has no System RPL, and `formats.71b` says what
   everything is, so nothing is left to guess. That is why `c` appears again after every return or jump.
-- About 15% of the ROM is not identified and is listed as plain hex (`x16`). Some of it is probably code.
+- About 8% of the ROM is not identified and is listed as plain hex (`x16`). Some of it is probably code.
 - In some places the ROM jumps into the middle of an instruction. Such a target can't be shown on a line of
   its own, so `CMOSTV` (0168F) and `kw_MIN` (0E8C5) have no label in the listing.
 

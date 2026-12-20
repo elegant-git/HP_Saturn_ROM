@@ -9,6 +9,8 @@
 //    Specification Volume II, placed in this ROM by this project (data/hp71b/hp71b_cdcc_ids_names.csv)
 // 6. traces the machine code from all of these, telling code from inline tables, and makes functions
 //
+// 7. version 2CDCC: names the other functions from data/inferred/hp71b_cdcc_inferred_names.csv (HP71LabelInferred.java)
+//
 // Import the ROM as "Raw Binary" with language "Saturn", answer No to "analyze now?", run this.
 // Headless: -noanalysis -postScript HP71SetupROM.java
 //
@@ -916,5 +918,9 @@ public class HP71SetupROM extends GhidraScript {
 		println(String.format("%d instructions, %d data items, %d%% of the ROM accounted for", insns.size(), data.size(), 100 * covered / END));
 		println(String.format("%d functions (%d tagged supported), %d references, %d error messages, %d tail calls, %d decimal-mode runs corrected", currentProgram.getFunctionManager().getFunctionCount(), tagged, refs, err, tails, decFixed));
 		if (failed + bad.size() > 0) println(failed + " items could not be created; " + bad.size() + " traces stopped at invalid code " + bad.stream().map(Integer::toHexString).toList());
+		if (tables) {
+			try { runScript("HP71LabelInferred.java"); }
+			catch (Exception e) { println("Inferred names skipped: " + e); }
+		}
 	}
 }

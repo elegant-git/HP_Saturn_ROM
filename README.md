@@ -39,8 +39,11 @@ Of the 2,530 functions in the HP-71B operating system 2CDCC:
 | HP's list of supported entry points | 1,038 |
 | HP's *Internal Design Specification* Vol. II (entry points HP did not support) | 105 |
 | The ROM's own keyword tables (`kw_SIN`, `kw_COPY_parse`, ...) | 229 |
-| This project (continuations such as `COLDST_cont`) | 2 |
-| Nobody yet (`FUN_...`) | 1,151 (45%) |
+| This project: continuations such as `COLDST_cont` | 2 |
+| This project: inferred names | 1,151 (45%) |
+
+Ghidra also names 209 short jump stubs after their target. Of the inferred names, 646 describe what the routine
+does or who uses it; the other 505 only say where it is. See [HP-71B inferred names](#hp-71b-inferred-names).
 
 The Volume II names come without addresses, so this project placed them in the ROM.
 **[See the table of these names (CSV)](Saturn/data/hp71b/hp71b_cdcc_ids_names.csv)**, with the page, the
@@ -351,6 +354,31 @@ table without an address: three are other spellings of names in HP's list, and s
 in this version. The script applies the table to version 2CDCC only. To correct an entry, edit
 [the CSV](Saturn/data/hp71b/hp71b_cdcc_ids_names.csv) and run the setup again on a fresh import.
 
+### HP-71B inferred names
+
+The 1,151 functions that still had no name after setup get one from **HP71LabelInferred.java**, which
+setup runs at the end on version 2CDCC. As for the HP48, these names are **this project's own analysis,
+not documentation**: function tags **inferred** and **inferred: exact / high / medium**, a comment with the
+evidence, and one table, [`hp71b_cdcc_inferred_names.csv`](Saturn/data/inferred/hp71b_cdcc_inferred_names.csv),
+with method, confidence, evidence, callers and a code excerpt.
+
+| Method | Count | Example | Meaning |
+|---|---|---|---|
+| `caller` | 334 | `FILFIL.sub1` | Called (`.sub`) or jumped to (`.part`) only from that routine and its own parts. |
+| `body` | 182 | `C=C4_OUTBYT`, `D=D+4`, `D1=FIRSTC` | The whole routine, written out: loads C with C4, then goes to OUTBYT. |
+| `RAM` | 73 | `rd_CURSOR`, `wr_TIMLST` | A short routine that only reads or writes one system RAM location. |
+| `reading` | 38 | `TRCLIN`, `DELFIB`, `R4=D0D1` | Read from the code by hand; a few take a name that Volume II lists among a routine's calls. |
+| `poll`, `error`, `flag`, `jump` | 19 | `poll_pFILDC`, `rtnerr_InvalidFileType`, `setflag-48`, `j_KEYSCN` | Issues that poll, returns or reports that error, tests or sets that flag, only jumps. |
+| `position` | 505 | `POPBUF.pos1` | Nothing above applies: named after the closest name before it. The evidence lists the named routines it calls and the RAM it uses. |
+
+Confidence: 1,043 `exact` (follows from the code or the structure), 92 `high`, 16 `medium`. The names were made in
+passes (column `pass`): each pass could use the names of the one before, so `kw_SUB_decompile.sub3.sub1` is
+called only from `kw_SUB_decompile.sub3`. Column `based_on` lists the inferred names a row relies on.
+
+The `position` names are placeholders for routines whose purpose needs more reading; they are the ones to
+work on next. To correct a name, edit the CSV and run **HP71LabelInferred.java** again, with `ok` or `wrong`
+in the `review` column as for the HP48.
+
 ## Headless use
 
 `analyzeHeadless` is in Ghidra's `support` folder. On Windows it is `analyzeHeadless.bat`; put each
@@ -440,13 +468,14 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/data/languages/saturn_fields.sinc` | SLEIGH: arithmetic, tests and memory access for all nine fields (generated) |
 | `Saturn/data/languages/saturn.ldefs`, `.pspec`, `.cspec` | Language registration, processor defaults, calling conventions |
 | `Saturn/data/decomp48/` | rs1n's symbols, formats and comments for HP48GX ROM R, unmodified, with their licence |
-| `Saturn/data/inferred/` | Table of inferred HP48GX names with their evidence |
+| `Saturn/data/inferred/` | Tables of inferred HP48GX and HP-71B names with their evidence |
 | `Saturn/data/hp71b/` | HP-71B names from HP's Volume II, with their addresses in version 2CDCC and the evidence |
 | `Saturn/ghidra_scripts/HP48SetupROM.java` | HP48: ROM loading, symbols, RPL walker |
 | `Saturn/ghidra_scripts/HP48LabelRAM.java` | HP48: names and sizes of the RAM variables |
 | `Saturn/ghidra_scripts/HP48LabelROM.java` | HP48: extra ROM names, "supported" tags (revision R) |
 | `Saturn/ghidra_scripts/HP48LabelInferred.java` | HP48: applies the table of inferred names (revision R) |
-| `Saturn/ghidra_scripts/HP71SetupROM.java` | HP-71B: everything |
+| `Saturn/ghidra_scripts/HP71SetupROM.java` | HP-71B: everything except the inferred names |
+| `Saturn/ghidra_scripts/HP71LabelInferred.java` | HP-71B: applies the table of inferred names (version 2CDCC) |
 | `Saturn/dev/gen_fields.py` | Generates `saturn_fields.sinc` |
 
 ## Licence

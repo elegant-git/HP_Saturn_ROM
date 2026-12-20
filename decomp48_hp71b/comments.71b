@@ -1,4 +1,5 @@
 00009:return to 001EE
+00155=inferred name (exact): single instruction: jumps to KEYSCN (00D4D)
 001E4:return to 09393
 002FB:poll pCLDST
 00317:poll pMNLP
@@ -15,25 +16,45 @@
 00419:case P=10
 0041C:case P=11
 0041F:case P=12
+0049F=inferred name (exact): 289 nibbles after MAIN30 (0037E), the closest name before it
+004C8=inferred name (exact): called only from MAIN30 (0037E)
+004DA=inferred name (exact): 18 nibbles after MAIN30.sub1 (004C8), the closest name before it; calls CK"ON", wr_KEYPTR, wrST_DSPSTA, FINLIN, NOSCRL, wr_AUTINC
+00571=inferred name (exact): called only from PWROFF (00526)
 005A1:poll pPWROF
 00620:poll pDSWNK
 0064A:poll pDSWKY
+006AF=inferred name (exact): 74 nibbles after LCDINI (00665), the closest name before it; calls SFLAG?
+006BA=inferred name (exact): loads flag number CD (flag -51) and goes to SFLAG?
+00703=inferred name (high): reads 2F6E3 (2F6E3) and returns: D0=(5) 2F6E3; C=DAT0 1; CSTEX; RTN
+00712=inferred name (exact): 15 nibbles after rd_2F6E3 (00703), the closest name before it; uses KEYPTR
 0076C:poll pSREQ
 00785:revision letter 'C'
 01020:return to 01036
+01024=inferred name (high): writes DSPCHX (2F674) and returns: C=0 A; D0=(5) 2F674 DSPCHX/UPD2ST; DAT0=C A; RTN
+01032=inferred name (exact): 14 nibbles after wr_DSPCHX (01024), the closest name before it
+01036=inferred name (exact): 18 nibbles after wr_DSPCHX (01024), the closest name before it; calls DSPRST, BF2DSP, DSPCHC, BLDDSP, POPBUF, FINDA
 01074:if 27 '''
 01079:if 28 '('
 0107E:if 29 ')'
 01083:if 26 '&'
 01088:end of table; falls out here when nothing matched
+01131=inferred name (exact): 67 nibbles after POPBUF (010EE), the closest name before it; calls CURDVC, FLDEVX, rd_CURRST
 01151=FLDEV+ - Make Device Code Explicit (HP IDS Vol. II, page 242, not supported by HP)
 01151=placed here by this project, exact: D(0) and D(4-1) hold the device code; DSRC turns them into FLDEVX's D(S), D(3-0)
+01251=inferred name (exact): the whole routine is: LC(5) 7FFFF; D=D&C A; then goes to SVINFO (0845A)
+01262=inferred name (exact): the whole routine is: AR0EX; then goes to CVUCW (03FBC)
 012A7=MEMCK+ - Check Avail Memory With, Without Leeway (HP IDS Vol. II, page 712, not supported by HP)
 012A7=placed here by this project, exact: amount in B(A), P selects leeway; MEMCKL copies C to B then continues here
 012AE=CHKSPC - Check Available Memory With Leeway (HP IDS Vol. II, page 712, not supported by HP)
 012AE=placed here by this project, exact: leeway always added to C(A)
+012BB=inferred name (exact): the whole routine is: D1=(5) 2F599 AVMEME/MTHSTK/TASTK/UPD1EN; then falls into CHKSPF (012C2)
 012C2=CHKSPF - Check Available Memory Without Leeway (HP IDS Vol. II, page 712, not supported by HP)
 012C2=placed here by this project, exact: no leeway, D1 at the available-memory end pointer
+012DF=inferred name (exact): called only from COPYu (08269)
+012E5=inferred name (exact): the whole routine is: ST=0 2; then falls into FILFIL.sub1 (012E8)
+012E8=inferred name (exact): called only from FILFIL (011CE)
+013CD=inferred name (exact): called only from MVMEM+ (0133C)
+013CF=inferred name (exact): called only from kw_MERGE (06CA6)
 01448=CLCOLL - Collapse Buffer Pointers to CLCSTK (HP IDS Vol. II, page 714, not supported by HP)
 01448=placed here by this project, exact: collapse buffer pointers to CLCSTK (D1=2F585, P=12)
 01455=SYCOLL - Collapse Buffer Pointers to SYSEN (HP IDS Vol. II, page 714, not supported by HP)
@@ -50,25 +71,59 @@
 0148C=placed here by this project, exact: output buffer length = AVMEMS - OUTBS
 01497=AVS=C - Set AVMEMS to Value in C (HP IDS Vol. II, page 714, not supported by HP)
 01497=placed here by this project, exact: stores C(A) at AVMEMS (2F594); AVS=D0 continues here after CD0EX
+01504=inferred name (exact): 39 nibbles after R<RSTK (014DD), the closest name before it; uses RSTKBp
 015B3=SNAPLC - Save Snapshot of CPU in Any Buffer (HP IDS Vol. II, page 727, not supported by HP)
 015B3=placed here by this project, high: saves into a caller-chosen buffer; SNAPSV continues here after setting D1; called by MESSG as the volume lists
 015E5=RLINFO - Release File Info Block From Save Stack (HP IDS Vol. II, page 729, not supported by HP)
 015E5=placed here by this project, exact: loads the file-info size (32) and falls into SRLEAS
+01614=inferred name (exact): 40 nibbles after SRLEAS (015EC), the closest name before it
 01627:command line prompt sequence: "\x0D\x0A\x1B<\x1BR\\x1B>"
+0163B=inferred name (exact): 79 nibbles after SRLEAS (015EC), the closest name before it; calls SFLAGT
 01663=CMDS00 - Display Cmd Stack Entry (HP IDS Vol. II, page 398, not supported by HP)
 01663=placed here by this project, exact: initialises to the first command stack entry (CMD1ST), then the prompt and CMDS20
 01667=CMDS10 - Display Cmd Stack Entry (HP IDS Vol. II, page 398, not supported by HP)
 01667=placed here by this project, exact: puts up the command stack prompt, then CMDS20
+016C4=inferred name (medium): tests system flag -47 (LC(2) #D1, SFLAG?) and returns unless it is set
+016E8=inferred name (exact): 23 nibbles after CMDINI (016D1), the closest name before it; calls chkflag-47
+0170F=inferred name (exact): 62 nibbles after CMDINI (016D1), the closest name before it; calls chkflag-47
+01726=inferred name (exact): 85 nibbles after CMDINI (016D1), the closest name before it; calls chkflag-47
+0173C=inferred name (exact): 107 nibbles after CMDINI (016D1), the closest name before it; calls chkflag-47
+017D7=inferred name (exact): called only from LNEP66 (027EA)
+017F6=inferred name (exact): reached only from MAKEBF (01751)
+01862=inferred name (exact): called only from MAKEBF (01751)
+01894=inferred name (exact): 50 nibbles after MAKEBF.sub1 (01862), the closest name before it; calls BF2DSP
+018A1=inferred name (exact): 5 nibbles after BLDLCD (0189C), the closest name before it; calls D0=FIRSTC, rd_2F6E4; uses ANNAD1
+0199F=inferred name (exact): 259 nibbles after BLDLCD (0189C), the closest name before it
+01A06=inferred name (exact): called only from CKSREQ.sub1 (01ADE)
+01ADE=inferred name (exact): called only from CKSREQ (00721)
+01B61=inferred name (exact): 131 nibbles after CKSREQ.sub1 (01ADE), the closest name before it; calls D0=TIMER1_wrTIMER
+01B78=inferred name (high): CSTEX around a call to wr_2F478: writes the status bits S0-S11 to 2F478
+01B80=inferred name (high): reads DSPSTA (2F475) and returns: D0=(5) 2F475 DSPSTA; CSTEX; C=DAT0 X; CSTEX; P= 0; RTNCC
+01B93=inferred name (high): D0=DSPSTA; CSTEX; DAT0=C X: writes the status bits to the display status DSPSTA
+01BA0=inferred name (high): D0=(5) 2F478, then the code of rd_DSPSTA: reads 2F478 into the status bits
+01BAB=inferred name (exact): the whole routine is: C=ST; then falls into wr_2F478 (01BAD)
+01BAD=inferred name (high): writes 2F478 (2F478) and returns: D0=(5) 2F478; DAT0=C X; RTNCC
+01BF6=inferred name (exact): the whole routine is: D1=(5) 0032C; then goes to BF2DSP (01C0E)
+01C2E=inferred name (high): reads 2F6E4 (2F6E4) and returns: D0=(5) 2F6E4; A=DAT0 A; A=A+A A; RTN
+01C50=inferred name (exact): called only from DSPCHA (01C3E)
 01C5B:return to 01C72
 01C86:case P=0
 01C89:case P=1
 01C8C:case P=2
 01C8F:case P=3
+01C95=inferred name (exact): 35 nibbles after DSPCHA_cont (01C72), the closest name before it
+01CCC=inferred name (exact): 90 nibbles after DSPCHA_cont (01C72), the closest name before it; calls clr_DSPBFS
+01CDF=inferred name (exact): reached only from DPART3 (17EF8)
+01DAF=inferred name (exact): 208 nibbles after DPART3.part1 (01CDF), the closest name before it; calls wrST_DSPSTA
+01DBB=inferred name (exact): 220 nibbles after DPART3.part1 (01CDF), the closest name before it; calls rd_DSPSTA, CKSREQ, rdST_2F478, wrST_2F478, SCRLLR; uses DELAYT, ATNFLG
+01E3A=inferred name (exact): 347 nibbles after DPART3.part1 (01CDF), the closest name before it; uses ESCSTA
+01E4C=inferred name (exact): 365 nibbles after DPART3.part1 (01CDF), the closest name before it; calls FINDA, clr_DSPBFS, SCNRT, MOVED3, GETMSK
 01E50:if 0D
 01E55:if 0A / token INT4
 01E5A:if 1B / token FLT3
 01E5F:if 08 / token INT6
 01E64:end of table; falls out here when nothing matched
+01F03=inferred name (exact): 548 nibbles after DPART3.part1 (01CDF), the closest name before it; calls FINDA
 01F07:if 51 'Q'
 01F0C:if 4E 'N'
 01F11:if 52 'R'
@@ -86,14 +141,62 @@
 01F4D:if 03 / token INT11
 01F52:if 04 / token INT10
 01F57:end of table; falls out here when nothing matched
+01F63=inferred name (exact): 644 nibbles after DPART3.part1 (01CDF), the closest name before it
+01F69=inferred name (exact): the whole routine is: D0=(5) 2F47C FIRSTC; RTN
+01F72=inferred name (exact): 659 nibbles after DPART3.part1 (01CDF), the closest name before it; calls clr_DSPBFS
+01F8D=inferred name (exact): 686 nibbles after DPART3.part1 (01CDF), the closest name before it; calls clr_DSPBFS
+01FAA=inferred name (exact): 715 nibbles after DPART3.part1 (01CDF), the closest name before it; calls clr_DSPBFS, wr_FIRSTC
+01FC1=inferred name (exact): 738 nibbles after DPART3.part1 (01CDF), the closest name before it; calls clr_DSPBFS, D0=FIRSTC; uses ESCSTA
+01FF3=inferred name (exact): 788 nibbles after DPART3.part1 (01CDF), the closest name before it; calls clr_DSPBFS, SCNRT
+0202C=inferred name (exact): 845 nibbles after DPART3.part1 (01CDF), the closest name before it; calls clr_DSPBFS
+02040=inferred name (exact): 865 nibbles after DPART3.part1 (01CDF), the closest name before it; calls clr_DSPBFS, SCNRT, MOVEU3
+02088=inferred name (exact): 937 nibbles after DPART3.part1 (01CDF), the closest name before it; calls clr_DSPBFS
+02093=inferred name (exact): 948 nibbles after DPART3.part1 (01CDF), the closest name before it; calls A=0_C=DSPBFS_rd_CURSOR
+02097=inferred name (exact): called only from SCNRT (022B9)
+020A0=inferred name (exact): the whole routine is: A=0 W; LC(5) 2F480 DSPBFS; then falls into rd_CURSOR (020AA)
+020AA=inferred name (high): reads CURSOR (2F47E) and returns: D0=(5) 2F47E CURSOR; A=DAT0 B; RTNCC
+020C2=inferred name (medium): clears the display buffer DSPBFS (17 passes of 12 nibbles) and fills it with blanks (#20)
+02125=inferred name (exact): the whole routine is: D1=(5) 2F47C FIRSTC; RTN
 02195:if 2F '/'
 0219A:if 9F / token PREDV
 0219F:if 30 '0'
 021A4:if A0 / token RND
 021A9:end of table; falls out here when nothing matched
+021D8=inferred name (exact): 170 nibbles after SCRLLR (0212E), the closest name before it; calls POPBUF
+021E8=inferred name (exact): 186 nibbles after SCRLLR (0212E), the closest name before it; calls POPBUF, BLDDSP, RPTKY
+0221D=inferred name (exact): 239 nibbles after SCRLLR (0212E), the closest name before it
+0223E=inferred name (exact): 272 nibbles after SCRLLR (0212E), the closest name before it; calls D1=FIRSTC
+02266=inferred name (high): reads NEEDSC (2F94A) and returns: D1=(5) 2F94A NEEDSC; C=DAT1 B; RTN
+02272=inferred name (exact): 12 nibbles after rd_NEEDSC (02266), the closest name before it; calls wr_FIRSTC, rdST_2F478
+02281=inferred name (exact): 27 nibbles after rd_NEEDSC (02266), the closest name before it; calls wrST_DSPSTA
+0233E=inferred name (exact): 133 nibbles after SCNRT (022B9), the closest name before it
+02341=inferred name (exact): 136 nibbles after SCNRT (022B9), the closest name before it; calls GETMSK; uses CURSOR
+023A6=inferred name (high): writes FIRSTC (2F47C) and returns: D0=(5) 2F47C FIRSTC; DAT0=A B; RTNCC
+023B2=inferred name (exact): 12 nibbles after wr_FIRSTC (023A6), the closest name before it
+023DD=inferred name (exact): the whole routine is: D0=D0+ 2; then falls into FINDD0 (023E0)
+0246D=inferred name (exact): 42 nibbles after DSPRST (02443), the closest name before it; uses ATNFLG
+02484=inferred name (exact): 65 nibbles after DSPRST (02443), the closest name before it; calls MAKEBF.sub1.pos1
+024BB=inferred name (exact): 120 nibbles after DSPRST (02443), the closest name before it
+0254A=inferred name (exact): 263 nibbles after DSPRST (02443), the closest name before it
+02578=inferred name (exact): the whole routine is: call DSPCHA (01C3E), then go to BLDDSP (01898)
+025A0=inferred name (exact): 349 nibbles after DSPRST (02443), the closest name before it; calls CD0EX_wr_CMDPTR
+025A6=inferred name (exact): called only from LNEP66.sub4 (03491)
+025C5=inferred name (exact): called only from PARERR (02F08)
+02603=inferred name (exact): 62 nibbles after PARERR.sub1 (025C5), the closest name before it; uses S-R0-2
 0263A:poll pPARSE
+026C5=inferred name (exact): 145 nibbles after LINEP* (02634), the closest name before it; calls DSPRST.pos5, RESPTR
 027EE:if F5 token ELSE
 027F3:end of table; falls out here when nothing matched
+028EF=inferred name (exact): the whole routine is: ST=1 8; then falls into LINEP*.sub1 (028F2)
+028F2=inferred name (exact): called only from LINEP* (02634)
+02990=inferred name (high): reads STMTD0 (2F891) and returns: D1=(5) 2F891 STMTD0; C=DAT1 A; D1=C; RTN
+0299F=inferred name (exact): called only from LINEP*.sub1 (028F2)
+029A2=inferred name (exact): called only from LINEP*.sub1 (028F2)
+029A7=inferred name (high): writes AUTINC (2F6CB) and returns: CD1EX; RSTK=C; D1=(5) 2F6CB AUTINC; C=0 A; DAT1=C 4; C=RSTK; D1=C; RTNCC
+029C0=inferred name (exact): called only from PARERR.sub1 (025C5)
+029CD=inferred name (high): writes S-R1-3 (2F890) and returns: CD1EX; D1=(5) 2F890 S-R1-3; DAT1=A S; D1=C; RTN
+029E0=inferred name (exact): called only from LINEP* (02634)
+029E6=inferred name (exact): 6 nibbles after LINEP*.sub2 (029E0), the closest name before it
 029F6=GOSUB: parse
 029F6=GOTO: parse
 02A52=RESTRP - RESTORE Statement Parse (HP IDS Vol. II, page 761, not supported by HP)
@@ -106,8 +209,10 @@
 02A6E=CONTRAST: parse
 02A6E=WIDTH: parse
 02A6E=PWIDTH: parse
+02A78=inferred name (exact): the routine is the single instruction RTNCC
 02A82:if F5 token ELSE
 02A87:end of table; falls out here when nothing matched
+02AA6=inferred name (exact): the whole routine is: D0=D0- 2; RTNSC
 02AAB=BEEPP - BEEP Statement Parse (HP IDS Vol. II, page 762, not supported by HP)
 02AAB=placed here by this project, exact: parse routine of BEEP in the keyword table
 02AAB=BEEP: parse
@@ -117,17 +222,27 @@
 02AC6=DELAY: parse
 02AC6=WINDOW: parse
 02AD8=LET: parse
+02AF1=inferred name (exact): 25 nibbles after kw_LET_parse (02AD8), the closest name before it; calls EXPPLS
 02B28=ONP - ON Statement Parse (HP IDS Vol. II, page 764, not supported by HP)
 02B28=placed here by this project, exact: parse routine of ON in the keyword table
 02B28=ON: parse
 02B2C:if E3 token ERROR
 02B31:if E4 token TIMER
 02B36:end of table; falls out here when nothing matched
+02B53=inferred name (exact): 43 nibbles after ONP (02B28), the closest name before it; calls #CK
 02B7F:if DC token GOSUB
 02B84:if DD token GOTO
 02B89:if DE token RESTORE
 02B8E:end of table; falls out here when nothing matched
+02B94=inferred name (exact): 25 nibbles after ONP40 (02B7B), the closest name before it; calls LBLINP, COMCKO
 02BB0=UNPROTEC: parse
+02BC4=inferred name (exact): the whole routine is: ST=1 0; then falls into NTOKEN (0493B)
+02BCD=inferred name (high): reads AUTINC (2F6CB) and returns: AD1EX; D1=(5) 2F6CB AUTINC; C=0 A; C=DAT1 4; D1=A; C=C-1 A; RTN
+02BE4=inferred name (exact): 23 nibbles after rd_AUTINC (02BCD), the closest name before it; uses 2F6E3, S-R0-2
+02C13=inferred name (high): reads S-R0-3 (2F880) and returns: CD1EX; D1=(5) 2F880 S-R0-3; C=DAT1 S; D1=C; RTN
+02CC4=inferred name (exact): called only from PARERR.sub1.sub1 (029C0)
+02CC8=inferred name (exact): called only from WRDSCN (02C2A)
+02D3B=inferred name (medium): compares D0 with D(A), the end of available memory; used by OUT1TK, OUT2TK, OUT3TK, OUTNIB before they write
 02D4E=OPTION: parse
 02D52:if E9 token BASE
 02D57:if token XFN, LEX file 01, word 06
@@ -141,11 +256,23 @@
 02D97:if token XWORD, LEX file 01, word 3D
 02DA0:if token XWORD, LEX file 01, word 1C
 02DA9:end of table; falls out here when nothing matched
+02DAF=inferred name (exact): the whole routine is: CD0EX; then falls into wr_CMDPTR (02DB2)
+02DB2=inferred name (high): writes CMDPTR (2F6D4) and returns: D0=(5) 2F6D4 CMDPTR/INADDR; DAT0=C A; D0=C; D0=D0+ 2; RTN
+02DC4=inferred name (exact): called only from LNEP66 (027EA)
+02DC7=inferred name (exact): 3 nibbles after LNEP66.sub2 (02DC4), the closest name before it; calls OUTBYT; uses CMDPTR
+02E0C=inferred name (exact): 72 nibbles after LNEP66.sub2 (02DC4), the closest name before it; calls RESPTR
+02E13=inferred name (exact): called only from kw_SUB_parse (037B2)
+02E1F=inferred name (exact): called only from LNEP66 (027EA)
+03008=inferred name (exact): called only from PARERR (02F08)
 03067=GNXCR+ - Get Next Non-blank Character (HP IDS Vol. II, page 509, not supported by HP)
 03067=placed here by this project, exact: D1 two nibbles before the scan; GNXTCR backs up D1 then continues here
+0307A=inferred name (exact): the whole routine is: RSTK=C; RTN
+03082=inferred name (exact): 27 nibbles after GNXCR+ (03067), the closest name before it; calls rd_S-R0-3
 03093=DEF: parse
 03097:if E5 token KEY
 0309C:end of table; falls out here when nothing matched
+03138=inferred name (exact): 165 nibbles after kw_DEF_parse (03093), the closest name before it; calls NTOKEN, OUTNIB, OUTBY+
+0319A=inferred name (exact): 40 nibbles after RESPTR (03172), the closest name before it; calls OUTVAR, GNXTCR, OUTBY+, NTOKEN, CONCOM, OAGNXT
 031F7=LINPTP - LINPUT Statement Parse (HP IDS Vol. II, page 766, not supported by HP)
 031F7=placed here by this project, exact: parse routine of LINPUT in the keyword table
 031F7=LINPUT: parse
@@ -158,10 +285,13 @@
 03237=READP - READ, READ# Statement Parse (HP IDS Vol. II, page 766, not supported by HP)
 03237=placed here by this project, exact: parse routine of READ in the keyword table
 03237=READ: parse
+0325A=inferred name (exact): 31 nibbles after READP5 (0323B), the closest name before it
+0327A=inferred name (exact): 63 nibbles after READP5 (0323B), the closest name before it
 0328F=INTEGER: parse
 0328F=REAL: parse
 0328F=SHORT: parse
 032BB=DIM: parse
+0330B=inferred name (exact): 80 nibbles after kw_DIM_parse (032BB), the closest name before it; calls VARP
 03318=DESTROY: parse
 0331C:if F8 token ALL
 03321:end of table; falls out here when nothing matched
@@ -174,22 +304,35 @@
 03369:if E3 token ERROR
 0336E:if E4 token TIMER
 03373:end of table; falls out here when nothing matched
+03379=inferred name (exact): 20 nibbles after kw_OFF_parse (03365), the closest name before it; calls #CK
+033BB=inferred name (exact): the routine is the single instruction RTNCC
+033C4=inferred name (exact): 9 nibbles after rtncc (033BB), the closest name before it; calls GNXTCR
+033D6=inferred name (exact): the whole routine is: ST=0 8; then falls into RESTRP.sub1 (033D9)
+033D9=inferred name (exact): called only from RESTRP (02A52)
 0341D=FOR: parse
 0344B:if F6 token STEP
 03450:end of table; falls out here when nothing matched
 03455=NEXT: parse
+03463=inferred name (exact): reached only from kw_FOR_parse (0341D)
 03467=IF: parse
 03483:if F4 token THEN
 03488:end of table; falls out here when nothing matched
+0348E=inferred name (exact): the whole routine is: ST=1 6; then falls into LNEP66.sub4 (03491)
+03491=inferred name (exact): called only from LNEP66 (027EA)
 034BF:if 7C '|' / token FN
 034C4:if 0F / token LINE#
 034C9:if 22 '"'
 034CE:if 27 '''
 034D3:end of table; falls out here when nothing matched
+034D5=inferred name (exact): called only from LNEP66.sub4 (03491)
+034E4=inferred name (exact): 15 nibbles after LNEP66.sub4.sub1 (034D5), the closest name before it; calls LNEP66.sub2.pos1, wr_CMDPTR
+034FE=inferred name (exact): 41 nibbles after LNEP66.sub4.sub1 (034D5), the closest name before it; calls LBLNIF
 03512=VARP05 - Variable Parse (HP IDS Vol. II, page 514, not supported by HP)
 03512=placed here by this project, exact: token already in A after NTOKEN; VARP calls NTOKEN then continues here
+03522=inferred name (exact): 16 nibbles after VARP05 (03512), the closest name before it; calls RESPTR
 0352C=R3=D1C - Save C(A) & D1 in R3 (HP IDS Vol. II, page 342, not supported by HP)
 0352C=placed here by this project, exact: saves C(A) and D1 in R3; R3=D10 continues here after CD0EX
+03532=inferred name (exact): called only from USGrst (1BC63)
 03548=ALL: parse
 03548=BASE: parse
 03548=ERROR: parse
@@ -199,6 +342,8 @@
 03548=TAB: parse
 03548=TIMER: parse
 03548=USING: parse
+03551=inferred name (exact): called only from kw_SUB_decompile (0586A)
+03554=inferred name (exact): 3 nibbles after kw_SUB_decompile.sub1 (03551), the closest name before it; calls BLNKCK
 03568=DATA: parse
 03599=PRTP - PRINT Statement Parse (HP IDS Vol. II, page 769, not supported by HP)
 03599=placed here by this project, exact: parse routine of PRINT in the keyword table
@@ -210,14 +355,24 @@
 035BE:if F2 token IN
 035C3:if F7 token TAB
 035C8:end of table; falls out here when nothing matched
+035F3=inferred name (exact): 76 nibbles after DSPP02 (035A7), the closest name before it; calls rtncc.pos1, NTOKEN
+03608=inferred name (exact): 97 nibbles after DSPP02 (035A7), the closest name before it; calls COMCK+, EXPPAR
+03624=inferred name (exact): 125 nibbles after DSPP02 (035A7), the closest name before it
 0362C:if FD token USING
 03631:end of table; falls out here when nothing matched
+03677=inferred name (exact): 13 nibbles after ARRYCK (0366A), the closest name before it; calls NUMCK
+0367F=inferred name (exact): the whole routine is: B=B+1 A; then falls into chkRPAREN (03681)
+03681=inferred name (high): returns if A(B) is the ")" token #29, else goes to PRNEXe (") Expected")
 03699=NUMK0 - Output Byte, Check for Valid Numeric Expr (HP IDS Vol. II, page 517, not supported by HP)
 03699=placed here by this project, exact: outputs the byte in A(B), then NUMCK
 036D1=COMCK1 - Comma Check (HP IDS Vol. II, page 519, not supported by HP)
 036D1=placed here by this project, exact: checks whether A(B) is tCOMMA; COMCK calls NTOKEN then continues here
 036DE=DATACK - Output Literal Delimited by Quotes (HP IDS Vol. II, page 521, not supported by HP)
 036DE=placed here by this project, exact: skips blanks, accepts single or double quote, then OUTLIT
+03726=inferred name (exact): 29 nibbles after OUTLI1 (03709), the closest name before it
+03729=inferred name (exact): 32 nibbles after OUTLI1 (03709), the closest name before it
+0372D=inferred name (exact): 36 nibbles after OUTLI1 (03709), the closest name before it
+03754=inferred name (exact): 22 nibbles after OUTVAR (0373E), the closest name before it; calls OUTLI1.pos2
 0375B=KEY: parse
 03784=ENDLINE: parse
 0378E=POKEP - POKE Statement Parse (HP IDS Vol. II, page 771, not supported by HP)
@@ -233,7 +388,13 @@
 037A5=SETDATE: parse
 037A5=SETTIME: parse
 037B2=SUB: parse
+03836=inferred name (exact): 132 nibbles after kw_SUB_parse (037B2), the closest name before it; calls OUTBYT
+03840=inferred name (exact): reached only from kw_SUB_parse (037B2)
+03877=inferred name (exact): 55 nibbles after kw_SUB_parse.part1 (03840), the closest name before it; calls GNXTCR
+0387B=inferred name (exact): 59 nibbles after kw_SUB_parse.part1 (03840), the closest name before it; calls R3=D10
 0389C=CALL: parse
+0399C=inferred name (exact): 256 nibbles after CALLP (0389C), the closest name before it; calls FILEP-, C=C4_OUTBYT
+039A7=inferred name (exact): called only from CALLP (0389C)
 039C6=LR: parse
 03A03=ADD: parse
 03A03=DROP: parse
@@ -243,6 +404,7 @@
 03A2D:if C1 token SUB
 03A32:if F8 token ALL
 03A37:end of table; falls out here when nothing matched
+03A3D=inferred name (exact): 25 nibbles after kw_END_parse (03A24), the closest name before it; calls GNXCR+.pos1
 03A4E=CREATE: parse
 03A6E=RANDOMIZ: parse
 03A89=PURGE: parse
@@ -254,6 +416,7 @@
 03B1C=RENAME: parse
 03B51:if F3 token TO
 03B56:end of table; falls out here when nothing matched
+03B61=inferred name (exact): 69 nibbles after kw_RENAME_parse (03B1C), the closest name before it
 03B6E=NAME: parse
 03B82=PRIVATE: parse
 03B85=MERGE: parse
@@ -261,6 +424,9 @@
 03B8F=UNSECURE: parse
 03B92=LIST: parse
 03B92=PLIST: parse
+03BC9=inferred name (exact): 55 nibbles after kw_LIST_parse (03B92), the closest name before it; calls COMCK
+03BD7=inferred name (exact): 69 nibbles after kw_LIST_parse (03B92), the closest name before it; calls NTOKNL
+03BF7=inferred name (medium): calls EOLCK and returns at end of line; otherwise ends at EXCHRe ("Excess Characters")
 03C4B=RENUMBER: parse
 03C62=RETURN: parse
 03C69=RESET: parse
@@ -276,6 +442,8 @@
 03CAD:if E1 token OFF
 03CB2:if token XWORD, LEX file 01, word 26
 03CBB:end of table; falls out here when nothing matched
+03CC1=inferred name (exact): 29 nibbles after kw_DEFAULT_parse (03CA4), the closest name before it; calls OUTBYT
+03CE9=inferred name (exact): LC(2) #C4, then OUTBYT: outputs token C4
 03D23:poll pFSPCp
 03D39:if D2 token MAIN
 03D3E:if D1 token PORT
@@ -283,6 +451,9 @@
 03D48:if token XWORD, LEX file 01, word 3E
 03D51:end of table; falls out here when nothing matched
 03D5B:poll pDEVCp
+03D6C=inferred name (exact): the whole routine is: call D1C=R3 (03047), then RTNSC
+03D74=inferred name (exact): 139 nibbles after C=C4_OUTBYT (03CE9), the closest name before it; calls GNXTCR, OUTLI1.pos1
+03D8D=inferred name (exact): the whole routine is: call AVS=D0 (01494), then go to POLLD+ (1232D)
 03D9A=USER: parse
 03D9A=LC: parse
 03D9E:if E0 token ON
@@ -311,11 +482,42 @@
 03FB2=PROTECT: parse
 03FB4=CNV2UC - Converts 8 chars to uppercase (HP IDS Vol. II, page 97, not supported by HP)
 03FB4=placed here by this project, exact: skips blanks, then CNVWUC
+0457E=inferred name (exact): called only from P1-10 (041C1)
+04582=inferred name (exact): D=D+1 A four times, then RTNCC
+0458C=inferred name (exact): 10 nibbles after D=D+4 (04582), the closest name before it
+045A0=inferred name (exact): 30 nibbles after D=D+4 (04582), the closest name before it
+045A3=inferred name (exact): 33 nibbles after D=D+4 (04582), the closest name before it
+045BE=inferred name (exact): 60 nibbles after D=D+4 (04582), the closest name before it
+045D1=inferred name (exact): the whole routine is: LC(4) 05A41; then falls into RANGE (1B07C)
+045DE=inferred name (exact): 92 nibbles after D=D+4 (04582), the closest name before it
+045E0=inferred name (exact): 94 nibbles after D=D+4 (04582), the closest name before it
+0460A=inferred name (exact): 136 nibbles after D=D+4 (04582), the closest name before it; calls D=D+4.pos5
+04653=inferred name (exact): called only from EXPP10 (03FE3)
+04670=inferred name (exact): called only from EXPP10.sub1 (04653)
+0468B=inferred name (exact): called only from EXPP10.sub1.sub1 (04670)
+0477C=inferred name (exact): called only from P1-10 (041C1)
+04797=inferred name (exact): 27 nibbles after P1-10.sub2 (0477C), the closest name before it
+047D6=inferred name (exact): 90 nibbles after P1-10.sub2 (0477C), the closest name before it
+047EF=inferred name (exact): 115 nibbles after P1-10.sub2 (0477C), the closest name before it; calls D=D+4.pos2, RANGE, OUT1TK
+04819=inferred name (exact): called only from P1-10 (041C1)
+0481D=inferred name (exact): called only from P1-10 (041C1)
+04821=inferred name (exact): the routine is the single instruction RTNSXM
+04829=inferred name (high): writes PRMCNT (2F94B) and returns: CD0EX; D0=(5) 2F94B PRMCNT; DAT0=A 1; D0=C; RTN
+0483C=inferred name (exact): 19 nibbles after wr_PRMCNT (04829), the closest name before it; calls D=D+4.pos2, RANGE
 04B31=BASIC statement FN (token 00): execution
 04BE6=SHFTKN - Lex Analysis (HP IDS Vol. II, page 488, not supported by HP)
 04BE6=placed here by this project, exact: places the token in C(B) in front of the tokens in A (ASL W twice, A=C B), then ALLDUN
 04BF2=HOWARD - Lex Analysis (HP IDS Vol. II, page 488, not supported by HP)
 04BF2=placed here by this project, high: like ALLDUN but with the lexbuffer pointer already in C(A); output pointer reloaded from RAM
+04C85=inferred name (exact): 69 nibbles after SCAN (04C40), the closest name before it; calls RANGE, DRANGE
+04CE4=inferred name (exact): 164 nibbles after SCAN (04C40), the closest name before it; calls GNXTCR
+04CF8=inferred name (exact): 184 nibbles after SCAN (04C40), the closest name before it
+04D06=inferred name (exact): the whole routine is: CD1EX; then falls into wr_LEXPTR (04D09)
+04D09=inferred name (high): writes LEXPTR (2F6CF) and returns: D1=(5) 2F6CF LEXPTR; DAT1=C A; D1=C; RTN
+04EE9=inferred name (exact): called only from NUMSCN (04D18)
+04F1F=inferred name (exact): 54 nibbles after NUMSCN.sub1 (04EE9), the closest name before it
+04F2D=inferred name (exact): 68 nibbles after NUMSCN.sub1 (04EE9), the closest name before it
+05076=inferred name (exact): the whole routine is: D1=D1+ 2; then falls into GTEXT (05079)
 0508B=GTEXTM - Get Text for Keyword/Function (HP IDS Vol. II, page 147, not supported by HP)
 0508B=placed here by this project, high: text of a main-table token: loads the main table address (LC 1E59F)
 0509B=GTEXTX - Get Text for Keyword/Function (HP IDS Vol. II, page 147, not supported by HP)
@@ -324,9 +526,17 @@
 05109=placed here by this project, exact: returns if A(B) is not tLINE#, else falls into LIN#D+
 05125=LIN#A+ - Line number decompile (HP IDS Vol. II, page 149, not supported by HP)
 05125=placed here by this project, exact: as LIN#AU with the line number already in B(3-0)
+05133=inferred name (exact): called only from kw_FOR_decompile.sub1 (0537F)
+05136=inferred name (exact): called only from kw_FOR_decompile.sub1 (0537F)
+0513A=inferred name (exact): called only from kw_FOR_decompile.sub1 (0537F)
+0514B=inferred name (exact): the whole routine is: D1=D1+ 2; then falls into ASCICK (0514E)
 0515A=ASCO2 - Ascii Stream Decompiler (HP IDS Vol. II, page 151, not supported by HP)
 0515A=placed here by this project, medium: as ASCICK with the first character already known in C(B); this point outputs C(B) and continues the ASCICK loop
+05165=inferred name (exact): 11 nibbles after ASCO2 (0515A), the closest name before it
+051D7=inferred name (exact): the whole routine is: D1=D1- 2; RTNSC
+051DC=inferred name (exact): 27 nibbles after BLNKCK (051C1), the closest name before it; calls R3=D10, D1+2_VARDC, D1C=R3
 05216=DEF: decompile
+05265=inferred name (exact): the whole routine is: A=DAT1 B; then falls into COMCK1 (036D1)
 0526E=LET: decompile
 05280=DESTROY: decompile
 05287=DECDC - Decompiles Variable Declarations (HP IDS Vol. II, page 730, not supported by HP)
@@ -370,7 +580,10 @@
 05352=TAB: decompile
 05352=TIMER: decompile
 05352=USING: decompile
+05379=inferred name (exact): the whole routine is: D1=D1+ 2; then falls into VARDC (0537C)
+0537F=inferred name (exact): called only from kw_FOR_decompile (052AA)
 053F4=RANDOMIZ: decompile
+05416=inferred name (exact): 17 nibbles after EOLXCK (05405), the closest name before it
 05445=INPUT: decompile
 05445=LINPUT: decompile
 05450=DISP: decompile
@@ -412,11 +625,30 @@
 0552E=GOSUB: decompile
 0552E=GOTO: decompile
 0552E=RESTORE: decompile
+0554D=inferred name (exact): 31 nibbles after GOTODC (0552E), the closest name before it
+05559=inferred name (exact): 43 nibbles after GOTODC (0552E), the closest name before it; calls GTEXT+
+05573=inferred name (exact): returns error code 23 "XWORD Not Found" with carry set
 0557D=OFF: decompile
 05585=OPTION: decompile
 055E0=KEY: decompile
 05621=TRANSFOR: decompile
 0564E=CREATE: decompile
+05667=inferred name (exact): called only from kw_CALL_decompile (058BC)
+0566A=inferred name (exact): called only from kw_SUB_decompile (0586A)
+0567A=inferred name (high): D1=D1+ 2; A=DAT1 B; RTNCC: steps D1 one byte and reads it into A(B)
+0569E=inferred name (exact): called only from kw_SUB_decompile and its parts (kw_SUB_decompile, kw_SUB_decompile.sub2)
+056B1=inferred name (exact): called only from kw_CALL_decompile (058BC)
+056C3=inferred name (exact): the whole routine is: LC(2) #28; then falls into OUTBY+ (02CE5)
+056CD=inferred name (exact): 28 nibbles after kw_CALL_decompile.sub2 (056B1), the closest name before it
+056D9=inferred name (exact): the whole routine is: D1=D1+ 2; then falls into C=2C_j_OUTBYT (056DC)
+056DC=inferred name (exact): the whole routine is: LC(2) #2C; then falls into j_OUTBYT (056E0)
+056E0=inferred name (exact): single instruction: jumps to OUTBYT (02CE8)
+056E4=inferred name (exact): the whole routine is: LC(2) #27; then goes to OUTBYT (02CE8)
+056EC=inferred name (exact): the whole routine is: LC(2) #3A; then goes to OUTBYT (02CE8)
+056F4=inferred name (exact): 67 nibbles after kw_CALL_decompile.sub2 (056B1), the closest name before it
+056F8=inferred name (exact): called only from kw_SUB_decompile.sub3 (0569E)
+056FB=inferred name (exact): 3 nibbles after kw_SUB_decompile.sub3.sub1 (056F8), the closest name before it; calls OUTBYT
+0571A=inferred name (exact): the whole routine is: call GTXT++ (05192), then go to EXPRDC (05922)
 05722=COPYDC - PURGE, COPY Decompile (HP IDS Vol. II, page 733, not supported by HP)
 05722=placed here by this project, exact: decompile routine of COPY in the keyword table
 05722=COPY: decompile
@@ -425,6 +657,7 @@
 05726=RENAME: decompile
 05745=CAT: decompile
 05745=PURGE: decompile
+05756=inferred name (exact): the whole routine is: D1=D1+ 2; then falls into FILDC* (05759)
 05760:if C4 / token NEXT
 05765:if CF / token KEYS
 0576A:if D0 / token CARD
@@ -433,7 +666,10 @@
 05779:if EF / token XWORD
 0577E:if E2 / token USER
 05783:end of table; falls out here when nothing matched
+0578E=inferred name (exact): 53 nibbles after FILDC* (05759), the closest name before it; calls D1+2_ASCICK, C=3A_OUTBYT, GOTODC.pos2
+057C3=inferred name (high): issues the poll pFILDC (GOC 05820 at 057CB)
 057C9:poll pFILDC
+05817=inferred name (exact): the whole routine is: D0=D0- 2; then falls into OUT2TC (02CFD)
 05839=LIST: decompile
 05839=PLIST: decompile
 05839=RENUMBER: decompile
@@ -446,11 +682,17 @@
 05850:if E0 / token ON
 05855:if E1 / token OFF
 0585A:end of table; falls out here when nothing matched
+05860=inferred name (exact): the whole routine is: A=DAT1 6; then falls into FINDA (023E3)
 0586A=SUB: decompile
 058BC=CALL: decompile
 058F2=STAT: decompile
 05902=UNPROTEC: decompile
 05911=RESET: decompile
+05A96=inferred name (exact): 360 nibbles after EXDCLP (0592E), the closest name before it; calls OUT2TC, OUTNBC
+05AEA=inferred name (exact): 444 nibbles after EXDCLP (0592E), the closest name before it; calls OUTBYT
+05B36=inferred name (exact): 520 nibbles after EXDCLP (0592E), the closest name before it; calls OUT1TK, OUTNBS
+05C31=inferred name (exact): 771 nibbles after EXDCLP (0592E), the closest name before it; calls GTEXTX
+05C59=inferred name (exact): 811 nibbles after EXDCLP (0592E), the closest name before it; calls RANGE, FINDA, GTEXTM
 05C79:if B3 / token XFN
 05C7E:if 7D '}' / token ARRAY
 05C83:if 7C '|' / token FN
@@ -460,11 +702,37 @@
 05C97:if 7E '~' / token DMYAR
 05C9C:if B4 / token FFN
 05CA1:end of table; falls out here when nothing matched
+05CC2=inferred name (exact): the whole routine is: LC(2) #29; then falls into OUTBYT (02CE8)
+05DA9=inferred name (exact): 1147 nibbles after EXDCLP (0592E), the closest name before it; calls QUOTCK
+05DD5=inferred name (exact): 1191 nibbles after EXDCLP (0592E), the closest name before it; calls GTEXTX, OUTBYT, OUTNBS
+05F87=inferred name (exact): called only from EXDCLP (0592E)
+05F98=inferred name (exact): 17 nibbles after EXDCLP.sub1 (05F87), the closest name before it
+05F9B=inferred name (exact): 20 nibbles after EXDCLP.sub1 (05F87), the closest name before it
+05FA1=inferred name (exact): 26 nibbles after EXDCLP.sub1 (05F87), the closest name before it
+05FAC=inferred name (exact): 37 nibbles after EXDCLP.sub1 (05F87), the closest name before it
+05FBD=inferred name (exact): 54 nibbles after EXDCLP.sub1 (05F87), the closest name before it; calls EXDCLP.sub1.pos2, EXDCLP.sub1.pos1, RANGE
+05FFB=inferred name (exact): 7 nibbles after HXDASC (05FF4), the closest name before it
+06019=inferred name (exact): 37 nibbles after HXDASC (05FF4), the closest name before it
+06032=inferred name (exact): 62 nibbles after HXDASC (05FF4), the closest name before it
+06047=inferred name (exact): 83 nibbles after HXDASC (05FF4), the closest name before it; calls HXDASC, HXDASC.pos1, D=D+4.pos4
+0608B=inferred name (exact): called only from EXDCLP (0592E)
+06094=inferred name (exact): called only from EXDCLP (0592E)
+060C4=inferred name (exact): called only from EXDCLP and its parts (EXDCLP, EXDCLP.sub4)
+06100=inferred name (exact): called only from EXDCLP (0592E)
+0610D=inferred name (exact): called only from EXDCLP (0592E)
+06116=inferred name (exact): 9 nibbles after EXDCLP.sub5 (0610D), the closest name before it
+06250=inferred name (exact): called only from SE1-10 (04468)
+06279=inferred name (exact): called only from PWROFF.sub1 (00571)
+06281=inferred name (exact): the whole routine is: LC(3) #00F; OUT=C; RTN
+062B2=inferred name (exact): called only from kw_SUB_decompile (0586A)
+063A0=inferred name (high): writes S-R0-3 (2F880) and returns: D1=(5) 2F880 S-R0-3; DAT1=C S; RTN
 06422:-> decompile routine of CAT
 06427:-> parse routine of CAT
 0642C=CAT - Executes CAT Command (HP IDS Vol. II, page 758, not supported by HP)
 0642C=placed here by this project, exact: execution routine of CAT in the keyword table
 0642C=BASIC statement CAT (token EC): execution
+0644B=inferred name (exact): reached only from CAT (0642C)
+064A0=inferred name (exact): 85 nibbles after CAT.part1 (0644B), the closest name before it; calls POPBUF, RPTKY, SCRLLR, FINDA; uses S-R0-1, LBLIN#
 064EA:if 33 '3'
 064EF:if 32 '2'
 064F4:if A2 / token ABS
@@ -472,14 +740,29 @@
 064FE:if 55 'U'
 06503:if 6B 'k' / token FP
 06508:end of table; falls out here when nothing matched
+06511=inferred name (exact): 198 nibbles after CAT.part1 (0644B), the closest name before it
+06535=inferred name (exact): 234 nibbles after CAT.part1 (0644B), the closest name before it; uses S-R0-1
+0658F=inferred name (exact): 324 nibbles after CAT.part1 (0644B), the closest name before it; calls FSPECx, FINDF+; uses S-R0-2
 065CF:poll pCAT
+06610=inferred name (exact): 453 nibbles after CAT.part1 (0644B), the closest name before it; calls ROMFND, POPBUF; uses S-R0-3
+0664D=inferred name (exact): 514 nibbles after CAT.part1 (0644B), the closest name before it; calls CAT$20, OBCOLL
+06658=inferred name (exact): the whole routine is: call AVM2DS (01C01), then go to CRLFND (0229E)
 06668=CAT$ - CATalog Function (HP IDS Vol. II, page 327, not supported by HP)
 06668=placed here by this project, exact: execution address of the CAT$ function in the mainframe XROM 01 keyword table
 06668=BASIC function CAT$ (XROM 01 token 0B): execution
 066F2:poll pCAT$
 066FC:error 58: Invalid Filespec
+06839=inferred name (exact): the whole routine is: C=DAT0 A; D0=C; RTN
+06883=inferred name (high): reads CURRST (2F55D) and returns: D1=(5) 2F55D CURRST/UPD1ST; C=DAT1 A; D1=C; RTN
+06892=inferred name (exact): called only from CAT$20 (06746)
+068AA=inferred name (exact): 24 nibbles after CAT$20.sub1 (06892), the closest name before it
+068CA=inferred name (exact): called only from CAT$20 (06746)
+068EC=inferred name (exact): the whole routine is: LC(4) 02D20; DAT0=C B; RTN
+068F7=inferred name (exact): called only from kw_CREATE_decompile (0564E)
 0695E=BASIC statement DELETE (token B7): execution
 0699B=BASIC statement AUTO (token EE): execution
+069C9=inferred name (exact): reached only from MAINLP (002FD)
+06A25=inferred name (exact): 92 nibbles after MAINLP.part1 (069C9), the closest name before it
 06A36:-> decompile routine of PLIST
 06A3B:-> parse routine of PLIST
 06A40=BASIC statement PLIST (XROM 01 token 1A): execution
@@ -488,14 +771,33 @@
 06A6C:-> decompile routine of LIST
 06A71:-> parse routine of LIST
 06A76=BASIC statement LIST (token BB): execution
+06B57=inferred name (exact): the whole routine is: B=A A; A=0 A; then goes to FINDL0 (0FFFD)
+06B62=inferred name (exact): 75 nibbles after PRPSND (06B17), the closest name before it; calls B=A.A_A=0_FINDL0
+06B8B=inferred name (medium): R1=1, R3=9999 (LC(4) 09999), clears S9 and S10: the default line range 1 to 9999; used by DELETE, LIST and MERGE
+06BA1=inferred name (exact): called only from kw_AUTO (0699B)
 06BF8=GETPR - Get File Protection of Specified File (HP IDS Vol. II, page 318, not supported by HP)
 06BF8=placed here by this project, exact: A(A) points to the file header; D1=A then GETPR1
+06C1E=inferred name (exact): 35 nibbles after GETPR1 (06BFB), the closest name before it; calls OUTBYT
+06C4F=inferred name (exact): the whole routine is: D1=A; then falls into rd_GSBSTK (06C52)
+06C52=inferred name (high): reads GSBSTK (2F5A3) and returns: D0=(5) 2F5A3 GSBSTK/TGSBS; A=DAT0 A; D0=A; D0=D0+ 7; A=DAT0 A; RTNCC
 06C70:poll pMERGE
 06C7E:poll pMRGE2
 06C88:error 63: Invalid File Type
 06C9C:-> decompile routine of MERGE
 06CA1:-> parse routine of MERGE
 06CA6=BASIC statement MERGE (XROM 01 token 39): execution
+06CDD=inferred name (exact): called only from kw_MERGE (06CA6)
+06E3A=inferred name (exact): called only from kw_MERGE (06CA6)
+06E4A=inferred name (exact): called only from kw_MERGE (06CA6)
+06E71=inferred name (exact): 39 nibbles after kw_MERGE.sub4 (06E4A), the closest name before it
+06E88=inferred name (exact): 62 nibbles after kw_MERGE.sub4 (06E4A), the closest name before it
+06E96=inferred name (exact): 76 nibbles after kw_MERGE.sub4 (06E4A), the closest name before it; calls PRPSND.pos1, kw_MERGE.sub4.pos1, B=A.A_A=0_FINDL0, NXTLIN
+06EB8=inferred name (exact): called only from kw_MERGE (06CA6)
+06EC0=inferred name (high): reads the file type at D1+15; returns with S6=0 if it is BASIC (E214), S6=1 if E20C, else not equal
+06EEA=inferred name (exact): 42 nibbles after BASICfile? (06EC0), the closest name before it; calls FILSKP
+06EEE=inferred name (exact): the whole routine is: D1=C; then falls into LOCADR.sub1 (06EF1)
+06EF1=inferred name (exact): called only from LOCADR (0A611)
+06EFF=inferred name (exact): called only from kw_CLAIM (17B33)
 06F19=FLSKPB - File Skip (HP IDS Vol. II, page 319, not supported by HP)
 06F19=placed here by this project, exact: B(A) at the file header; C=B A then FILSKP
 06F1B=FILSKP - File Skip (HP IDS Vol. II, page 319, not supported by HP)
@@ -503,13 +805,32 @@
 06F2F:-> decompile routine of CHAIN
 06F34:-> parse routine of CHAIN
 06F39=BASIC statement CHAIN (XROM 01 token 11): execution
+06F40=inferred name (exact): 7 nibbles after kw_CHAIN (06F39), the closest name before it
+06F47=inferred name (exact): 14 nibbles after kw_CHAIN (06F39), the closest name before it; calls CRLFOF
 06F5A=BASIC statement CONT (XROM 01 token 18): execution
 06F64:-> decompile routine of RUN
 06F69:-> parse routine of RUN
 06F6E=BASIC statement RUN (token FE): execution
+06F88=inferred name (exact): 26 nibbles after kw_RUN (06F6E), the closest name before it; calls D0=PCA; uses 2F874
+06F97=inferred name (high): reads STMTD0 (2F891) and returns: D0=(5) 2F891 STMTD0; C=DAT0 A; RTN
+07022=inferred name (exact): 139 nibbles after rd_STMTD0.2 (06F97), the closest name before it; calls RDINFS, FINDF, rd_STMTD0.2, COPYu, RDHDR1, BASCHK
 07095:poll pRUNft
 07109:poll pRUNnB
+071F9=inferred name (exact): 610 nibbles after rd_STMTD0.2 (06F97), the closest name before it
+071FE=inferred name (high): reads CNTADR (2F67E) and returns: D0=(5) 2F67E CNTADR; C=DAT0 A; D0=C; C=C-1 A; C=C+1 A; RTN
+07211=inferred name (exact): called only from kw_RUN (06F6E)
+0721D=inferred name (exact): 12 nibbles after kw_RUN.sub1 (07211), the closest name before it; calls kw_RUN.pos1
+07228=inferred name (exact): 23 nibbles after kw_RUN.sub1 (07211), the closest name before it; calls CRLFOF, wr_AUTINC, GETSTe_GETPRO, rd_CNTADR, DELFIBs, NULLP
+07323=inferred name (high): reads TRFMBF (2F8C5) and returns: D1=(5) 2F8C5 TRFMBF; A=DAT1 A; RTN
+0732F=inferred name (exact): called only from kw_FETCH (0739C)
+0733B=inferred name (exact): 12 nibbles after kw_FETCH.sub1 (0732F), the closest name before it; calls FILXQ^
+0734F=inferred name (exact): 32 nibbles after kw_FETCH.sub1 (0732F), the closest name before it
+07360=inferred name (exact): 49 nibbles after kw_FETCH.sub1 (0732F), the closest name before it; uses CNTADR
+0736D=inferred name (exact): 62 nibbles after kw_FETCH.sub1 (0732F), the closest name before it; calls SCOPCK
+07388=inferred name (exact): 89 nibbles after kw_FETCH.sub1 (0732F), the closest name before it; calls kw_FETCH.sub1.pos3, CPL#10
 0739C=BASIC statement FETCH (token C8): execution
+073AC=inferred name (exact): called only from kw_FETCH (0739C)
+073B2=inferred name (exact): 6 nibbles after kw_FETCH.sub2 (073AC), the closest name before it
 07444:poll pBSCen
 074B5:-> decompile routine of LET
 074BA:-> parse routine of LET
@@ -531,16 +852,24 @@
 076C8:-> decompile routine of PAUSE
 076CD:-> parse routine of PAUSE
 076D2=BASIC statement PAUSE (token D7): execution
+076DB=inferred name (exact): the whole routine is: ST=0 13; then falls into BSCEXT.sub1 (076DE)
+076DE=inferred name (exact): called only from BSCEXT (075CF)
+076FA=inferred name (exact): the whole routine is: D1=A; then falls into RDHDR1 (076FD)
 0771D=GETPeF - Check protection & get file start/EOF (HP IDS Vol. II, page 263, not supported by HP)
 0771D=placed here by this project, high: checks file protection (GETPRO, error if protected) and falls into GETSTC
+0772C=inferred name (exact): 4 nibbles after GETST- (07728), the closest name before it
+07757=inferred name (exact): returns error code 3F "Invalid File Type" with carry set
 0775F=GETSTe - Get start/EOF Curr File/Error exit not BASIC (HP IDS Vol. II, page 263, not supported by HP)
 0775F=placed here by this project, high: GETSTC, then error exit (MFERR) if the file is not BASIC
+0776C=inferred name (high): GETSTe, then GETPRO, then error exit if protected (07763): the BASIC file and its protection
+0777A=inferred name (high): calls GETSTe and GETPRO (0776C), returns if the file is not secure, else error exit (07766)
 077D7=ATCHK - Find Label in Current Program (HP IDS Vol. II, page 179, not supported by HP)
 077D7=placed here by this project, high: late entry of FINDLB that checks for @ or end of line; FINDLB's loop ends here
 0788A=CPL#15 - Compute Line # with C anywhere in stmt (HP IDS Vol. II, page 268, not supported by HP)
 0788A=placed here by this project, exact: address in C; CPL#10 does CD0EX then continues here
 07932=PFNDL* - Find Line# Within Program (HP IDS Vol. II, page 269, not supported by HP)
 07932=placed here by this project, high: line-number search with D at the end of the range; called from RENUMBER
+07991=inferred name (exact): 95 nibbles after PFNDL* (07932), the closest name before it
 079B0:-> decompile routine of RESTORE
 079B5:-> parse routine of RESTORE
 079BA=RESTOR - Statement Execution (HP IDS Vol. II, page 742, not supported by HP)
@@ -552,10 +881,15 @@
 079F0:-> decompile routine of GOTO
 079F5:-> parse routine of GOTO
 079FA=BASIC statement GOTO (token DD): execution
+07B58=inferred name (exact): 350 nibbles after GOTO (079FA), the closest name before it; calls CPL#10
+07B71=inferred name (exact): 12 nibbles after UPDPCC (07B65), the closest name before it
 07B80=PRSCOP - Compute Program Scope (HP IDS Vol. II, page 181, not supported by HP)
 07B80=placed here by this project, high: calls GETSTC to position in the file, then PRSC00
 07B88=PRSCKB - Compute Program Scope; Return if SUSP (HP IDS Vol. II, page 181, not supported by HP)
 07B88=placed here by this project, high: returns if the program is suspended (calls 07B71, RTNC), then falls into PRSC00
+07B8F=inferred name (exact): 7 nibbles after PRSCKB (07B88), the closest name before it; calls GETSTe
+07BDA=inferred name (exact): the whole routine is: DAT1=C A; D1=D1- 5; RTNCC
+07BEA=inferred name (exact): 87 nibbles after PRSC00 (07B93), the closest name before it
 07C31=CHAIN* - Chain Subprograms, Labels, DEF FNs (HP IDS Vol. II, page 272, not supported by HP)
 07C31=placed here by this project, exact: D1 at the sub-link of the file, D at end of file; CHAIN- falls into it after setting D1 and D
 07C8C:if F6 / token STEP
@@ -564,6 +898,10 @@
 07C9B:if C1 / token SUB
 07CA0:if C2 / token ENDSB
 07CA5:end of table; falls out here when nothing matched
+07CC9=inferred name (exact): 152 nibbles after CHAIN* (07C31), the closest name before it
+07D29=inferred name (exact): 248 nibbles after CHAIN* (07C31), the closest name before it; calls rd_RAMEND
+07D3B=inferred name (exact): 266 nibbles after CHAIN* (07C31), the closest name before it; calls DAT1=C.A_D1-5_rtncc; uses ACTIVE
+07D54=inferred name (exact): 291 nibbles after CHAIN* (07C31), the closest name before it; calls fillptrs, PFNDL*.pos1, ALRMslot, FPOLL; uses CNTADR
 07D8D:poll pZERPG
 07DDC:-> decompile routine of LC
 07DE1:-> parse routine of LC
@@ -575,16 +913,25 @@
 07E2A:-> decompile routine of ON
 07E2F:-> parse routine of ON
 07E34=BASIC statement ON (token E0): execution
+07F7D=inferred name (exact): the whole routine is: D1=(5) 2F871 LBLIN#/S-R0-0/STMTR0; RTN
 07F86:-> decompile routine of OFF
 07F8B:-> parse routine of OFF
 07F90=BASIC statement OFF (token E1): execution
+07FBE=inferred name (exact): called only from GOTO (079FA)
 07FD5:goes on at 07FD8, inside the instruction at 07FD8 (overlapping code)
 07FD8:-> decompile routine of BYE
 07FDD:-> parse routine of BYE
 07FE2=BASIC statement BYE (XROM 01 token 0A): execution
 07FF7=ONERR - Execute branch of ON TIMER/ERROR (HP IDS Vol. II, page 737, not supported by HP)
 07FF7=placed here by this project, high: sets sONERR (S4), skips the line and falls into ONTIMR
+08073=inferred name (exact): 107 nibbles after ONTIMR (08008), the closest name before it
+080A0=inferred name (exact): 152 nibbles after ONTIMR (08008), the closest name before it; calls EXPEXC, ARGSTA, DCHXF
+080CA=inferred name (exact): 194 nibbles after ONTIMR (08008), the closest name before it; calls ONTIMR.pos2
 080E1:poll pTIMR#
+080E9=inferred name (exact): 225 nibbles after ONTIMR (08008), the closest name before it; uses 2F69E
+080F7=inferred name (exact): 239 nibbles after ONTIMR (08008), the closest name before it
+080FF=inferred name (exact): called only from kw_ON (07E34)
+0818A=inferred name (exact): the whole routine is: AR1EX; D1=A; A=R1; RTNSC
 081B0:-> decompile routine of RENAME
 081B5:-> parse routine of RENAME
 081BA=BASIC statement RENAME (XROM 01 token 49): execution
@@ -592,12 +939,18 @@
 081C6:-> parse routine of COPY
 081CB=BASIC statement COPY (token B5): execution
 08278:poll pCOPYx
+08448=inferred name (exact): the whole routine is: DSRC; then goes to FINDF (09F77)
 08461=RDINFS - Read Source File Info (HP IDS Vol. II, page 718, not supported by HP)
 08461=placed here by this project, exact: clears S3 (source) and goes to RDINFO
 08468=RDINFD - Read Dest File Info (HP IDS Vol. II, page 718, not supported by HP)
 08468=placed here by this project, exact: sets S3 (destination) and falls into RDINFO
 084C1=CREATF - Create File in MAIN (HP IDS Vol. II, page 254, not supported by HP)
 084C1=placed here by this project, exact: D(S)=0 (create in MAIN), falls into CRETF+
+084E1=inferred name (exact): called only from kw_PURGE.sub2 (0A202)
+08534=inferred name (exact): the whole routine is: call rd_SCRST0 (12AC6), then RTNCC
+08572=inferred name (exact): called only from CRETF+ (084C4)
+085BB=inferred name (exact): called only from kw_PURGE.sub2.sub2 (084E1)
+085D6=inferred name (exact): called only from COPYu (08269)
 0862A=EXCADR - Compute Exec Addr of Token (HP IDS Vol. II, page 63, not supported by HP)
 0862A=placed here by this project, exact: like EXCAD+ but assumes the main table in the mainframe; code loads LC(5) 1E5A2 (main table) and falls into EXCAD+
 08648:error 31: Data Type
@@ -609,6 +962,16 @@
 08842:-> decompile routine of NEXT
 08847:-> parse routine of NEXT
 0884C=BASIC statement NEXT (token C4): execution
+08908=inferred name (exact): 188 nibbles after kw_NEXT (0884C), the closest name before it; calls DAT1=C.A_D1=C_rtncc; uses PCADDR, S-R1-2
+08941=inferred name (exact): the whole routine is: D1=D1+ 16; D1=D1+ 4; then falls into wr_AVMEME (08947)
+08947=inferred name (high): writes AVMEME (2F599) and returns: AD1EX; D1=(5) 2F599 AVMEME/MTHSTK/TASTK/UPD1EN; DAT1=A A; D1=D1+ 5; DAT1=A A; D1=A; RTNCC
+0895F=inferred name (exact): 24 nibbles after wr_AVMEME (08947), the closest name before it
+08983=inferred name (exact): called only from kw_FOR (0865A)
+0898D=inferred name (exact): called only from kw_NEXT (0884C)
+089B1=inferred name (exact): 36 nibbles after kw_NEXT.sub1 (0898D), the closest name before it; calls C=5A41_RANGE
+089D3=inferred name (exact): called only from kw_FOR (0865A)
+089E8=inferred name (exact): the whole routine is: DAT1=C A; D1=C; RTNCC
+089F0=inferred name (exact): 29 nibbles after kw_FOR.sub2 (089D3), the closest name before it; calls D1FSTK
 08A16:-> decompile routine of DATA
 08A1B:-> parse routine of DATA
 08A20=BASIC statement DATA (token C6): execution
@@ -632,13 +995,27 @@
 08AC3:-> decompile routine of KEY
 08AC8:-> parse routine of KEY
 08ACD=BASIC statement KEY (token E5): execution
+08AE5=inferred name (exact): called only from MEMER*.part1 (094C3)
 08AFD:error 44: RTN w/o GOSUB
 08B9F=KYMRG+ - Key Merge (HP IDS Vol. II, page 304, not supported by HP)
 08B9F=placed here by this project, medium: keycode in C(B) and entry length in C(6-2) already built; KEYMRG builds C then continues here
+08BA2=inferred name (exact): called only from kw_MERGE (06CA6)
+08C4B=inferred name (exact): 169 nibbles after kw_MERGE.sub6 (08BA2), the closest name before it; calls MEMCK+
+08C58=inferred name (exact): 182 nibbles after kw_MERGE.sub6 (08BA2), the closest name before it; calls TRFROM
+08C64=inferred name (exact): the whole routine is: C=R2; D0=C; RTN
+08C72=inferred name (exact): 208 nibbles after kw_MERGE.sub6 (08BA2), the closest name before it
 08CD4=KYFND+ - Key Assignment Find (HP IDS Vol. II, page 233, not supported by HP)
 08CD4=placed here by this project, high: keycode and keys-file header already in registers; KEYFND reaches this point after FILEF
+08D26=inferred name (exact): the whole routine is: C=D A; B=C A; RTNCC
+08D51=inferred name (exact): the whole routine is: call MOVEUA (1B168), then go to RFAD-- (0A652)
+08D5E=inferred name (exact): 50 nibbles after KEYDEL (08D2C), the closest name before it; calls GETPR
+08D84=inferred name (exact): 88 nibbles after KEYDEL (08D2C), the closest name before it
 08F3E=POPGSB - Pop Stack (HP IDS Vol. II, page 372, not supported by HP)
 08F3E=placed here by this project, medium: described together with POPUPD (pop the GOSUB stack); no separate entry in this ROM, so the same address as POPUPD
+08F4D=inferred name (exact): the whole routine is: D0=D0+ 6; AD0EX; P= 2; then falls into POPSTK (08F55)
+08F83=inferred name (exact): called only from PSHSTL (08C85)
+08F9E=inferred name (high): reads GSBSTK (2F5A3) and returns: D0=(5) 2F5A3 GSBSTK/TGSBS; A=DAT0 A; D0=D0+ 5; C=DAT0 A; ?C<=A A RTNYES; D0=A; C=DAT0 6; RTNCC
+08FBC=inferred name (exact): 30 nibbles after rd_GSBSTK.2 (08F9E), the closest name before it
 08FC5:-> decompile routine of POP
 08FCA:-> parse routine of POP
 08FCF=BASIC statement POP (XROM 01 token 41): execution
@@ -647,6 +1024,8 @@
 08FE0=BASIC statement RETURN (token DB): execution
 09020:poll pRTNTp
 09083:error 23: System Error
+0908B=inferred name (exact): reached only from RTNX10 (08FF2)
+09113=inferred name (exact): 44 nibbles after STMBCL (090E7), the closest name before it; calls S13=0_BSCEXT.sub1, PFNDL*.pos1, rd_CNTADR, kw_FETCH.sub1.pos4, CPL#10, C=0_C=DAT1.4_wr_CURRL
 09177:-> decompile routine of IF
 0917C:-> parse routine of IF
 09181=BASIC statement IF (token DF): execution
@@ -655,19 +1034,46 @@
 091EE:if FC / token !
 091F3:end of table; falls out here when nothing matched
 09210=BASIC function KEYDOWN (XROM 01 token 30): execution
+09286=inferred name (exact): the whole routine is: D1=A; then falls into POPMTH (1B3DB)
 092B7:-> decompile routine of PUT
 092BC:-> parse routine of PUT
 092C1=BASIC statement PUT (XROM 01 token 45): execution
 092FA=BASIC function KEYDEF$ (XROM 01 token 2F): execution
+093AD=inferred name (exact): 15 nibbles after MFERRS (0939E), the closest name before it
 093CB:poll pWARN
+093EE=inferred name (exact): the whole routine is: CD0EX; then falls into MFERR* (093F1)
 093F5:poll pERROR
 09471:poll pMEM
+0949E=inferred name (exact): the whole routine is: D0=(4) 00018; CD0XS; RTNSC
+094B3=inferred name (exact): the whole routine is: call P=0_C=3C_ESCSEQ (096DB), then go to AVS2DS (09708)
+094C3=inferred name (exact): reached only from MEMER* (0945B)
+0963E=inferred name (exact): called only from MEMER*.part1 (094C3)
+09645=inferred name (exact): called only from MEMER*.part1 (094C3)
+096DB=inferred name (exact): the whole routine is: P= 0; LC(2) #3C; then falls into ESCSEQ (023C1)
+096E7=inferred name (exact): 38 nibbles after CURSRT (096C1), the closest name before it; calls D0=PCA, CPL#10
+09702=inferred name (exact): single instruction: jumps to wr_CURRL (1017E)
 097FC=BASIC function ERRM$ (XROM 01 token 21): execution
+09823=inferred name (exact): the whole routine is: D1=D1+ 1; then falls into CSRC_CSR.W_D0ASC+ (09826)
+09826=inferred name (exact): the whole routine is: CSRC; CSR W; then falls into D0ASC+ (0982C)
+09917=inferred name (exact): 228 nibbles after D0ASCI (09833), the closest name before it
+0991C=inferred name (exact): the whole routine is: DAT0=C B; D0=D0+ 2; RTNCC
 0999D=MsgAvs - Build message from table, in AvMemSt (HP IDS Vol. II, page 240, not supported by HP)
 0999D=placed here by this project, exact: algorithm 'MsgAvs: set D0=AvMemSt, copy ERRN' (D0=AVS, read 2F7E4) then TBMSG$
 099AD=TBMSTX - Find and Build Message From Lex Table (HP IDS Vol. II, page 240, not supported by HP)
 099AD=placed here by this project, exact: algorithm 'TBMSTX: save message number in B' (B=C A) after TBMSG$ sets P=15
+099B2=inferred name (exact): called only from MEMER*.part1 (094C3)
+09B3E=inferred name (exact): the whole routine is: A=DAT0 A; D0=A; RTN
+09B46=inferred name (exact): called only from MEMER*.part1.sub3 (099B2)
+09B49=inferred name (exact): called only from MEMER*.part1.sub3 (099B2)
+09B4C=inferred name (exact): the whole routine is: P= 9; then falls into SNDWD+.sub1 (09B4E)
+09B4E=inferred name (exact): called only from SNDWD+ (17E1F)
+09B61=inferred name (exact): the whole routine is: P= 9; then falls into SNDWD+.sub2 (09B63)
+09B63=inferred name (exact): called only from SNDWD+ (17E1F)
+09CB8=inferred name (high): issues the poll pFILXQ (GOC 09CC8 at 09CC0)
 09CBE:poll pFILXQ
+09CCA=inferred name (exact): 18 nibbles after poll_pFILXQ (09CB8), the closest name before it; calls FILEP+, CATC++
+09D11=inferred name (exact): 89 nibbles after poll_pFILXQ (09CB8), the closest name before it
+09D65=inferred name (exact): 173 nibbles after poll_pFILXQ (09CB8), the closest name before it; calls FINDA
 09D75:if D0 / token CARD
 09D7A:if D1 / token PORT
 09D7F:if D2 / token MAIN
@@ -675,25 +1081,41 @@
 09D89:if EF / token XWORD
 09D8E:if C4 / token NEXT
 09D93:end of table; falls out here when nothing matched
+09E50=inferred name (exact): called only from FILXQ$ (09B95)
+09E60=inferred name (exact): called only from FILXQ$ (09B95)
+09E80=inferred name (exact): the whole routine is: A=DAT1 B; then falls into FILXQ$.sub3 (09E83)
+09E83=inferred name (exact): called only from FILXQ$ and its parts (FILXQ$, FILXQ$.sub2)
+09E8E=inferred name (exact): called only from FILXQ$ and its parts (FILXQ$, FILXQ$.sub2)
 09E9B=PDEV+ - Evaluate Num Expression as Port Device (HP IDS Vol. II, page 307, not supported by HP)
 09E9B=placed here by this project, exact: D0 2 nibbles before the expression; D0+2 and falls into PDEV
 09EA4=PDEV1 - Evaluate Num Expression as Port Device (HP IDS Vol. II, page 307, not supported by HP)
 09EA4=placed here by this project, high: expression already evaluated on the math stack; PDEV's code after EXPEX+ (ARGSTA)
+09F09=inferred name (exact): called only from PDEV1 (09EA4)
 09F51:poll pFSPCx
 09FA9=FINDWF - Find a file (HP IDS Vol. II, page 310, not supported by HP)
 09FA9=placed here by this project, exact: loads the workfile name and falls into FILEF
 09FB3=FILEMF - Find a file (HP IDS Vol. II, page 310, not supported by HP)
 09FB3=placed here by this project, exact: as FILEF with the file name already in B(W)
+0A010=inferred name (high): reads MAINST (2F558) and returns: D1=(5) 2F558 MAINST; C=DAT1 A; RTN
+0A01C=inferred name (exact): 12 nibbles after rd_MAINST (0A010), the closest name before it
+0A01F=inferred name (exact): 15 nibbles after rd_MAINST (0A010), the closest name before it; calls ROMCHK, ROMFND
 0A03F:-> decompile routine of PURGE
 0A044:-> parse routine of PURGE
 0A049=BASIC statement PURGE (token EB): execution
 0A0A3:poll pPURGE
+0A101=inferred name (exact): the whole routine is: A=DAT0 B; then falls into EOLXCK (05405)
 0A10E:poll pPRGPR
+0A118=inferred name (exact): returns error code 3C "Illegal Access" with carry set
+0A165=inferred name (exact): called only from kw_PURGE (0A049)
+0A202=inferred name (exact): called only from kw_PURGE and its parts (kw_PURGE, kw_PURGE.sub1)
+0A25A=inferred name (exact): called only from kw_PURGE.sub1 (0A165)
 0A2F6:poll pRNAME
 0A31A:error 59: File Exists
 0A328:-> decompile routine of NAME
 0A32D:-> parse routine of NAME
 0A332=BASIC statement NAME (token BD): execution
+0A35D=inferred name (exact): 43 nibbles after kw_NAME (0A332), the closest name before it
+0A36C=inferred name (exact): LCHEX 202020207379656B: loads the file name "keys" (blank-padded) into A(W), D(S)=0
 0A386:-> decompile routine of UNSECURE
 0A38B:-> parse routine of UNSECURE
 0A390=BASIC statement UNSECURE (XROM 01 token 5A): execution
@@ -706,17 +1128,31 @@
 0A440=BASIC statement PRIVATE (XROM 01 token 43): execution
 0A459:error 64: Device Not Found
 0A466=BASIC statement SHOW (XROM 01 token 53): execution
+0A4E6=inferred name (exact): 128 nibbles after kw_SHOW (0A466), the closest name before it; calls CHAIN*.pos2, NULLP, wr_CURRL; uses CURRST, CURREN
 0A52C=BASIC statement EDIT (token B8): execution
+0A56E=inferred name (exact): 59 nibbles after EDITWF (0A533), the closest name before it
+0A5B5=inferred name (exact): called only from kw_PURGE.sub2 (0A202)
 0A5C0:poll pEDIT
 0A5CA:error 63: Invalid File Type
+0A5E3=inferred name (exact): 46 nibbles after kw_PURGE.sub2.sub1 (0A5B5), the closest name before it
+0A66B=inferred name (exact): the whole routine is: D0=C; then falls into RFUPD+ (0A66E)
+0A697=inferred name (exact): called only from RFAD+I (0A702)
+0A6A0=inferred name (exact): 9 nibbles after RFAD+I.sub1 (0A697), the closest name before it; calls RFUPD+
+0A6C2=inferred name (exact): 20 nibbles after FORUPD (0A6AE), the closest name before it; calls D0=C_RFUPD+
+0A6E2=inferred name (exact): 52 nibbles after FORUPD (0A6AE), the closest name before it; calls RFUPD+
 0A6F8=RFADJ+ - Adjusts Refs When Mem Moves=>Higher Addr (HP IDS Vol. II, page 709, not supported by HP)
 0A6F8=placed here by this project, exact: start of source in A(A); R0=A and falls into RFAD++
+0A90A=inferred name (exact): called only from RFAD+I (0A702)
+0A917=inferred name (exact): called only from RFAD+I (0A702)
 0A93B=BASIC function VER$ (XROM 01 token 22): execution
 0A994:poll pVER$
+0A9B1=inferred name (exact): the whole routine is: C=DAT0 B; then falls into STKCHR (18504)
 0A9BE=BASIC function NUM (token A3): execution
 0A9F8=BASIC function CHARSET$ (XROM 01 token 12): execution
 0AA4D=BASIC function UPRC$ (token AB): execution
 0AA83:revision letter 'D'
+0AAB3=inferred name (exact): called only from RTNX10.part1 (0908B)
+0AB0C=inferred name (exact): called only from kw_SHOW (0A466)
 0ABF8:-> decompile routine of SHORT
 0ABFD:-> parse routine of SHORT
 0AC02=BASIC statement INTEGER (token CA): execution
@@ -726,13 +1162,40 @@
 0AC0B:-> parse routine of DIM
 0AC10=BASIC statement DIM (token CC): execution
 0AE2D:error 50: Var Context
+0AEAC=inferred name (exact): called only from kw_DESTROY (0B21A)
+0AFA2=inferred name (exact): 246 nibbles after kw_DESTROY.sub1 (0AEAC), the closest name before it
+0AFA5=inferred name (exact): 249 nibbles after kw_DESTROY.sub1 (0AEAC), the closest name before it
+0AFAA=inferred name (exact): 254 nibbles after kw_DESTROY.sub1 (0AEAC), the closest name before it
 0B00A:-> decompile routine of STAT
 0B00F:-> parse routine of STAT
 0B014=BASIC statement STAT (token CE): execution
 0B024:error 51: Invalid Stat Array
+0B0AD=inferred name (exact): called only from kw_DESTROY.sub2 (0B0C9)
+0B0C9=inferred name (exact): called only from kw_DESTROY (0B21A)
+0B1EE=inferred name (high): reads AVMEME (2F599) and returns: D1=(5) 2F599 AVMEME/MTHSTK/TASTK/UPD1EN; A=DAT1 A; C=A-C A; RTN
+0B1FC=inferred name (exact): called only from kw_DESTROY.sub2 (0B0C9)
+0B1FE=inferred name (exact): 2 nibbles after kw_DESTROY.sub2.sub1 (0B1FC), the closest name before it
 0B210:-> decompile routine of DESTROY
 0B215:-> parse routine of DESTROY
 0B21A=BASIC statement DESTROY (token BE): execution
+0B294=inferred name (high): reads CALSTK (2F5AD) and returns: D1=(5) 2F5AD CALSTK; A=DAT1 A; RTN
+0B2A0=inferred name (high): reads ACTIVE (2F5A8) and returns: D1=(5) 2F5A8 ACTIVE; C=DAT1 A; RTN
+0B2BB=inferred name (exact): 27 nibbles after rd_ACTIVE (0B2A0), the closest name before it; calls CHNHED
+0B34B=inferred name (exact): the whole routine is: D1=D1- 5; then falls into kw_OPTION.sub2.sub1 (0B34E)
+0B34E=inferred name (exact): called only from kw_OPTION.sub2 (153AD)
+0B382=inferred name (exact): 13 nibbles after PRMCHN (0B375), the closest name before it
+0B39C=inferred name (exact): the whole routine is: D1=D1+ 16; D1=D1+ 16; D1=D1+ 15; then falls into NXPRMP (0B3A5)
+0B3E0=inferred name (exact): 48 nibbles after NXPR10 (0B3B0), the closest name before it; calls GETCNT, PRMCHN, kw_DESTROY.sub1.pos1, kw_DESTROY.sub1.pos2, D1-5_kw_OPTION.sub2.sub1, kw_DESTROY.sub1.pos3
+0B43E=inferred name (exact): 142 nibbles after NXPR10 (0B3B0), the closest name before it
+0B47A=inferred name (exact): called only from DMNSN (0AE39)
+0B4C7=inferred name (exact): 77 nibbles after DMNSN.sub1 (0B47A), the closest name before it
+0B4D7=inferred name (exact): 93 nibbles after DMNSN.sub1 (0B47A), the closest name before it; uses AVMEME
+0B4E1=inferred name (exact): called only from kw_DESTROY.sub2 (0B0C9)
+0B4F9=inferred name (exact): 24 nibbles after kw_DESTROY.sub2.sub2 (0B4E1), the closest name before it; calls rd_AVMEME, MOVEU2, WIPOUT
+0B522=inferred name (exact): called only from DMNSN (0AE39)
+0B527=inferred name (exact): 5 nibbles after DMNSN.sub2 (0B522), the closest name before it; uses AVMEME
+0B56B=inferred name (exact): 73 nibbles after DMNSN.sub2 (0B522), the closest name before it
+0B581=inferred name (exact): the whole routine is: C=-C-1 P; then falls into DATLEN (0B584)
 0B660=BASIC statement NOT (token 81): execution
 0B70D=BASIC function EXPONENT (XROM 01 token 25): execution
 0B721=BASIC function CLASS (XROM 01 token 14): execution
@@ -751,7 +1214,10 @@
 0B8D8=BASIC function SGN (token A1): execution
 0B909=BASIC function ABS (token A2): execution
 0B91F=BASIC function RES (token 7F): execution
+0BC36=inferred name (exact): 791 nibbles after kw_RES (0B91F), the closest name before it; calls FPOLL; uses FUNCD0
 0BC60:poll pCMPLX
+0BC78=inferred name (exact): called only from kw_FOR (0865A)
+0BDB1=inferred name (exact): 25 nibbles after SIGCHK (0BD98), the closest name before it; uses 2F6DB
 0BDCF=BASIC function ASIN (token 99): execution
 0BDCF=BASIC function ASN (XROM 01 token 07): execution
 0BDE9=BASIC function ACOS (token 9A): execution
@@ -786,13 +1252,59 @@
 0C16F=BASIC function SQR (token 92): execution
 0C16F=BASIC function SQRT (XROM 01 token 54): execution
 0C181=BASIC function RAD (token 6E): execution
+0C196=inferred name (exact): 21 nibbles after kw_RAD (0C181), the closest name before it; calls GETCON
 0C31F:error 34: XFN Not Found
+0C344=inferred name (exact): called only from DXP100 (0CF7F)
+0C34F=inferred name (exact): called only from BRTF (0DC15)
+0C3C6=inferred name (exact): 84 nibbles after ADDF (0C372), the closest name before it
+0C4BB=inferred name (exact): called only from TAN15 (0D733)
+0C4E4=inferred name (exact): 41 nibbles after TAN15.sub1 (0C4BB), the closest name before it
+0C4FA=inferred name (exact): 63 nibbles after TAN15.sub1 (0C4BB), the closest name before it
+0C50F=inferred name (exact): 84 nibbles after TAN15.sub1 (0C4BB), the closest name before it
+0C530=inferred name (exact): called only from kw_SQR (0C16F)
+0C5D3=inferred name (exact): 16 nibbles after SQR70 (0C5C3), the closest name before it
+0C611=inferred name (exact): 10 nibbles after INF*0 (0C607), the closest name before it
+0C6A5=inferred name (exact): 14 nibbles after XYEX (0C697), the closest name before it
+0C6D5=inferred name (exact): 22 nibbles after SPLITA (0C6BF), the closest name before it
+0C751=inferred name (exact): called only from USnm05 (1BD12)
+0C77A=inferred name (exact): called only from kw_RMD (0C104)
+0C792=inferred name (exact): called only from kw_MOD (0C117)
+0C7CF=inferred name (exact): called only from kw_RED (0C12A)
+0C83F=inferred name (exact): called only from MOD15 (0C796)
+0C852=inferred name (exact): 19 nibbles after MOD15.sub1 (0C83F), the closest name before it
+0C8B7=inferred name (exact): 120 nibbles after MOD15.sub1 (0C83F), the closest name before it; calls MSN15
+0C8F9=inferred name (exact): called only from kw_DIV (0C143)
+0C916=inferred name (exact): the whole routine is: C=0 W; P= 0; LC(3) #F02; RTN
+0C922=inferred name (exact): called only from kw_NEXT (0884C)
+0C956=inferred name (exact): called only from YX2-15 (0D27A)
+0C9DE=inferred name (exact): called only from uRES12 (0C994)
+0CB3F=inferred name (exact): 16 nibbles after HTRAP (0CB2F), the closest name before it; uses INXNIB
+0CBDC=inferred name (exact): 19 nibbles after HNDLFL (0CBC9), the closest name before it; uses 2F6D8
+0CCF7=inferred name (high): reads AVMEME (2F599) and returns: D0=(5) 2F599 AVMEME/MTHSTK/TASTK/UPD1EN; C=DAT0 A; RTN
+0CD1B=inferred name (exact): 12 nibbles after FINITC (0CD0F), the closest name before it
+0CD35=inferred name (exact): 38 nibbles after FINITC (0CD0F), the closest name before it
+0CEFD=inferred name (exact): called only from LN30 (0CD9C)
+0CF06=inferred name (exact): called only from LN30 (0CD9C)
+0CF15=inferred name (exact): 15 nibbles after LN30.sub2 (0CF06), the closest name before it
+0CF44=inferred name (exact): called only from kw_EXPM1 (0BF02)
+0CF56=inferred name (exact): called only from kw_EXP (0BEEE)
+0D0E3=inferred name (exact): 356 nibbles after DXP100 (0CF7F), the closest name before it
+0D192=inferred name (exact): the whole routine is: C=0 S; then falls into LN30.sub3 (0D195)
+0D195=inferred name (exact): called only from LN30 (0CD9C)
+0D1AA=inferred name (exact): called only from kw_LOG10 (0BF62)
+0D1E1=inferred name (exact): 51 nibbles after LGT15 (0D1AE), the closest name before it
+0D2B2=inferred name (exact): called only from YX2-15 and its parts (YX2-15, YX2-15.part1)
+0D337=inferred name (exact): reached only from YX2-15 (0D27A)
 0D52D=BIASA- - Remove Exp bias from A (HP IDS Vol. II, page 479, not supported by HP)
 0D52D=placed here by this project, high: note 'BIASA+ = BIASA-' (adding 50000 twice); same address as BIASA+
 0D540=BIASC- - Remove Exp bias from C (HP IDS Vol. II, page 479, not supported by HP)
 0D540=placed here by this project, high: same address as BIASC+, as for BIASA-
+0D621=inferred name (exact): the whole routine is: XM=0; SB=0; RTN
+0D64C=inferred name (exact): the routine is the single instruction RTNSXM
+0D6B0=inferred name (exact): reached only from ARG15 (0D67F)
 0DBBA=ATAN12 - ArcTan Inv Trig (12-dig argument) (HP IDS Vol. II, page 424, not supported by HP)
 0DBBA=placed here by this project, exact: like ASIN12/ACOS12, calls 0D706 (12-digit to 15-digit) and falls into ATAN15
+0DE06=inferred name (exact): 497 nibbles after BRTF (0DC15), the closest name before it; calls SETSB
 0DE2F:-> decompile routine of DROP
 0DE34:-> parse routine of DROP
 0DE39=BASIC statement DROP (XROM 01 token 1E): execution
@@ -802,6 +1314,28 @@
 0DE68:-> decompile routine of ADD
 0DE6D:-> parse routine of ADD
 0DE72=BASIC statement ADD (token D5): execution
+0E04F=inferred name (high): reads LBLIN# (2F871) and returns: D0=(5) 2F871 LBLIN#/S-R0-0/STMTR0; C=DAT0 W; D0=C; RTN
+0E05F=inferred name (high): reads S-R0-1 (2F876) and returns: D1=(5) 2F876 S-R0-1; C=DAT1 A; D1=C; RTN
+0E06E=inferred name (exact): the whole routine is: D1=D1+ 5; D1=D1+ 16; RTNCC
+0E076=inferred name (exact): called only from kw_ADD (0DE72)
+0E0B8=inferred name (exact): called only from kw_ADD (0DE72)
+0E13B=inferred name (exact): called only from kw_ADD and its parts (kw_ADD, kw_ADD.sub8)
+0E13F=inferred name (exact): 4 nibbles after kw_ADD.sub10 (0E13B), the closest name before it; calls SPLTAX, uRESD1
+0E150=inferred name (exact): called only from kw_ADD (0DE72)
+0E160=inferred name (exact): called only from kw_ADD (0DE72)
+0E170=inferred name (exact): called only from kw_ADD (0DE72)
+0E187=inferred name (exact): called only from kw_SDEV (0E2EF)
+0E18A=inferred name (exact): called only from kw_ADD (0DE72)
+0E1B3=inferred name (exact): 22 nibbles after AD15S (0E19D), the closest name before it; calls MP15S
+0E1C4=inferred name (exact): 39 nibbles after AD15S (0E19D), the closest name before it; calls C=B.W_CSLC5
+0E1D0=inferred name (exact): called only from kw_ADD (0DE72)
+0E1D8=inferred name (exact): called only from kw_ADD (0DE72)
+0E1EA=inferred name (exact): called only from kw_ADD (0DE72)
+0E228=inferred name (exact): the whole routine is: C=B W; then goes to CSLC5 (1B435)
+0E231=inferred name (exact): 67 nibbles after uRESD1 (0E1EE), the closest name before it; calls COLLAP
+0E251=inferred name (exact): the whole routine is: CD0EX; R3=C; then falls into RCLW1 (0E981)
+0E25B=inferred name (exact): 109 nibbles after uRESD1 (0E1EE), the closest name before it; calls D1-16_AD1EX_rd_AVMEMS
+0E270=inferred name (exact): 130 nibbles after uRESD1 (0E1EE), the closest name before it; calls GETSD0, uRESD1.pos2
 0E2C8=BASIC function TOTAL (XROM 01 token 56): execution
 0E2D1=BASIC function MEAN (token 9D): execution
 0E2D1=BASIC function MEAN (XROM 01 token 37): execution
@@ -812,23 +1346,44 @@
 0E3F2:-> decompile routine of LR
 0E3F7:-> parse routine of LR
 0E3FC=BASIC statement LR (token B6): execution
+0E4B9=inferred name (exact): 189 nibbles after kw_LR (0E3FC), the closest name before it; calls STSCR, RCLW1, AD15S.pos1, RCSCR, SB15S
+0E4F6=inferred name (exact): called only from kw_MEAN (0E2D1)
+0E4FA=inferred name (exact): 4 nibbles after kw_MEAN.sub1 (0E4F6), the closest name before it; calls RCLW1
+0E502=inferred name (exact): 12 nibbles after kw_MEAN.sub1 (0E4F6), the closest name before it; calls DV15S
+0E50C=inferred name (exact): 22 nibbles after kw_MEAN.sub1 (0E4F6), the closest name before it
+0E516=inferred name (exact): 32 nibbles after kw_MEAN.sub1 (0E4F6), the closest name before it; calls FINITA
+0E52D=inferred name (exact): the whole routine is: call INVNaN (0C65F), then RTNSC
+0E535=inferred name (exact): 63 nibbles after kw_MEAN.sub1 (0E4F6), the closest name before it
 0E54A=GETSD0 - Tests current statistical array (HP IDS Vol. II, page 472, not supported by HP)
 0E54A=placed here by this project, exact: saves D0 (SAVD0) and falls into GETSA
+0E5D1=inferred name (exact): the whole routine is: P= 0; D0=(5) 2F7AD STATAR; then falls into C=DAT0.A_B=C.A (0E5DA)
+0E5DA=inferred name (exact): the whole routine is: C=DAT0 A; B=C A; RTN
+0E5E1=inferred name (exact): 144 nibbles after GETSA (0E551), the closest name before it
+0E5EC=inferred name (exact): 155 nibbles after GETSA (0E551), the closest name before it
+0E5F9=inferred name (exact): 168 nibbles after GETSA (0E551), the closest name before it; calls STSCR
+0E5FF=inferred name (exact): 174 nibbles after GETSA (0E551), the closest name before it
+0E601=inferred name (exact): 176 nibbles after GETSA (0E551), the closest name before it
 0E64C:-> decompile routine of RANDOMIZ
 0E651:-> parse routine of RANDOMIZ
 0E656=BASIC statement RANDOMIZ (XROM 01 token 47): execution
 0E6BF=BASIC function RND (token A0): execution
 0E73D=FACTF - Internal Factorial (HP IDS Vol. II, page 416, not supported by HP)
 0E73D=placed here by this project, medium: internal factorial between FAC15S and FCSTRT; this point calls INFR15 as listed
+0E825=inferred name (exact): called only from FCSTRT (0E757)
 0E843=BASIC function FACT (token A8): execution
 0E851=BASIC function FP (token 6B): execution
 0E862=BASIC function INT (token 9C): execution
 0E862=BASIC function FLOOR (XROM 01 token 28): execution
 0E87B=BASIC function CEIL (token 72): execution
 0E894=BASIC function IP (token 6A): execution
+0E89C=inferred name (exact): the whole routine is: call ARGPR+ (0E8EB), then go to CLRFRC (0C6F4)
 0E8AA=BASIC function MAX (token AD): execution
 0E8C1:goes on at 0E8C6, inside the instruction at 0E8C5 (overlapping code)
 0E935:goes on at 0E938, inside the instruction at 0E936 (overlapping code)
+0E94D=inferred name (exact): 33 nibbles after STSCR (0E92C), the closest name before it
+0E9CA=inferred name (high): reads SCRPTR (2F966) and returns: D0=(5) 2F966 SCRPTR; P= 0; LC(5) 2F901 SCRST0/SCRTCH; P= 1; C=DAT0 P; RTN
+0E9E2=inferred name (exact): 24 nibbles after rd_SCRPTR (0E9CA), the closest name before it
+0E9F1=inferred name (exact): 39 nibbles after rd_SCRPTR (0E9CA), the closest name before it; uses TIMER2, CSPEED
 0EA64:-> decompile routine of BEEP
 0EA69:-> parse routine of BEEP
 0EA6E=BASIC statement BEEP (token E8): execution
@@ -840,18 +1395,28 @@
 0EDA1:-> decompile routine of RESET
 0EDA6:-> parse routine of RESET
 0EDAB=BASIC statement RESET (XROM 01 token 4B): execution
+0EDCC=inferred name (exact): 33 nibbles after kw_RESET (0EDAB), the closest name before it; uses INXNIB
 0EDF4:-> decompile routine of WINDOW
 0EDF9:-> parse routine of WINDOW
 0EDFE=BASIC statement WINDOW (XROM 01 token 4E): execution
+0EE5D=inferred name (exact): 95 nibbles after kw_WINDOW (0EDFE), the closest name before it
+0EE76=inferred name (exact): 120 nibbles after kw_WINDOW (0EDFE), the closest name before it; calls ARGSTA; uses FORSTK
 0EE9C:-> decompile routine of DELAY
 0EEA1:-> parse routine of DELAY
 0EEA6=BASIC statement DELAY (token D6): execution
+0EEE4=inferred name (exact): called only from kw_DELAY (0EEA6)
+0EF00=inferred name (exact): 28 nibbles after kw_DELAY.sub1 (0EEE4), the closest name before it; calls DCHXF
+0EF17=inferred name (exact): called only from CKSREQ (00721)
+0EF29=inferred name (exact): 18 nibbles after CKSREQ.sub2 (0EF17), the closest name before it; calls SFLAGS; uses DD1CTL
+0EF76=inferred name (high): writes KEYPTR (2F443) and returns: D0=(5) 2F443 KEYPTR; A=0 S; DAT0=A S; RTNCC
+0EF86=inferred name (exact): called only from CKSREQ and its parts (CKSREQ, CKSREQ.sub2)
 0EF99:-> decompile routine of WIDTH
 0EF9E:-> parse routine of WIDTH
 0EFA3=BASIC statement WIDTH (XROM 01 token 35): execution
 0EFAF:-> decompile routine of PWIDTH
 0EFB4:-> parse routine of PWIDTH
 0EFB9=BASIC statement PWIDTH (XROM 01 token 46): execution
+0EFC8=inferred name (exact): 15 nibbles after kw_PWIDTH (0EFB9), the closest name before it; calls kw_WINDOW.pos2, kw_DELAY.sub1.pos1; uses DWIDTH
 0EFED:-> decompile routine of STD
 0EFF2:-> parse routine of STD
 0EFF7=BASIC statement STD (XROM 01 token 0C): execution
@@ -860,23 +1425,87 @@
 0F00C=BASIC statement FIX (XROM 01 token 0D): execution
 0F00C=BASIC statement SCI (XROM 01 token 0E): execution
 0F00C=BASIC statement ENG (XROM 01 token 0F): execution
+0F045=inferred name (exact): called only from kw_FIX (0F00C)
 0F069:-> decompile routine of CONTRAST
 0F06E:-> parse routine of CONTRAST
 0F073=BASIC statement CONTRAST (XROM 01 token 17): execution
+0F0D8=inferred name (exact): called only from LEXBF+ (10DDF)
+0F130=inferred name (exact): called only from LEXBF+.sub1 (0F0D8)
+0F143=inferred name (high): reads IOBFST (2F571) and returns: SETHEX; D1=(5) 2F571 IOBFST/MAINEN; C=DAT1 A; C=C+1 A; D1=C; RTN
+0F156=inferred name (exact): called only from LEXBF+ (10DDF)
 0F1DD=BASIC statement THEN (token F4): execution
 0F276=DYNAMC - Variable Recall (HP IDS Vol. II, page 819, not supported by HP)
 0F276=placed here by this project, exact: execution address of the letter-digit variable tokens 60-69 in the keyword table
 0F27A=STATIC - Variable Recall (HP IDS Vol. II, page 819, not supported by HP)
 0F27A=placed here by this project, exact: execution address of the single-letter variable tokens 41-5A in the keyword table
+0F2D3=inferred name (exact): the whole routine is: B=0 S; C=0 W; then goes to FNRTN2 (0F219)
+0F4E7=inferred name (exact): called only from DYNAMC (0F276)
+0F55D=inferred name (exact): called only from ADRS40 (0F52B)
+0F5B6=inferred name (high): writes STSAVE (2F6BE) and returns: CSTEX; D1=(5) 2F6BE STSAVE; DAT1=C X; RTNCC
 0F5ED=ASNST0 - Perform Variable Assignment (HP IDS Vol. II, page 735, not supported by HP)
 0F5ED=placed here by this project, high: like ASNMNT but without evaluating the destination; calls DEST, then the expression and STORE
+0F7A1=inferred name (high): reads AVMEME (2F599) and returns: D1=(5) 2F599 AVMEME/MTHSTK/TASTK/UPD1EN; C=DAT1 A; D1=C; RTNCC
+0F804=inferred name (exact): called only from STORE (0F5F8)
+0F829=inferred name (exact): 37 nibbles after STORE.sub1 (0F804), the closest name before it; calls CHKSPC, rd_ACTIVE.pos1
+0F84C=inferred name (exact): reached only from STORE and its parts (STORE, STORE.sub1)
 0F84C:error 31: Data Type
+0F857=inferred name (exact): 11 nibbles after STORE.part1 (0F84C), the closest name before it; calls BASE, CHKSPC, rd_ACTIVE.pos1, NXPR10.pos2; uses S-R1-3, S-R1-0
+0F917=inferred name (exact): called only from STORE (0F5F8)
+0FA38=inferred name (high): writes S-R1-2 (2F88B) and returns: D0=(5) 2F88B S-R1-2; DAT0=C A; D0=C; RTN
 0FA47:-> decompile routine of TRACE
 0FA4C:-> parse routine of TRACE
 0FA51=BASIC statement TRACE (token EA): execution
+0FA9A=inferred name (exact): reached only from STORE (0F5F8)
+0FD72=inferred name (exact): called only from kw_LOGP1 (0BF76)
+0FDFE=inferred name (exact): 140 nibbles after kw_LOGP1.sub1 (0FD72), the closest name before it
+0FE09=inferred name (high): reads LBLIN# (2F871) and returns: D1=(5) 2F871 LBLIN#/S-R0-0/STMTR0; A=DAT1 W; RTN
+0FE18=inferred name (exact): 15 nibbles after rd_LBLIN#.2 (0FE09), the closest name before it
+0FE1B=inferred name (exact): 18 nibbles after rd_LBLIN#.2 (0FE09), the closest name before it; calls rd_TRACEM
+0FE43=inferred name (exact): 58 nibbles after rd_LBLIN#.2 (0FE09), the closest name before it; calls rd_CURRST
+0FE6E=inferred name (exact): the whole routine is: LC(2) #FF; DAT0=C B; then goes to AVS2DS (09708)
+0FE8C=inferred name (exact): the whole routine is: D0=D0+ 2; then falls into TRTO- (0FE8F)
 0FE8F=TRTO- - Generate Trace Message (HP IDS Vol. II, page 228, not supported by HP)
 0FE8F=placed here by this project, high: D0 in the middle of a statement; computes the line number with CPL#10 inside TRTO+
+0FEA9=inferred name (exact): 26 nibbles after TRTO- (0FE8F), the closest name before it; calls C=0_TRCLIN.sub1, LIN#A+
+0FEBC=inferred name (exact): the whole routine is: call C=FF_DAT0=C.B_AVS2DS (0FE6E), then go to CRLFSD (022A2)
+0FEC4=inferred name (medium): builds "Trace line nnn" into the display buffer (LCHEX "Trace", " line ", then LIN#DC); Volume II lists TRCLIN among the routines TRFROM calls, and TRFROM calls this
+0FF13=inferred name (exact): the whole routine is: C=0 A; then falls into TRCLIN.sub1 (0FF15)
+0FF15=inferred name (exact): called only from TRCLIN (0FEC4)
+0FF39=inferred name (high): reads TRACEM (2F7B0) and returns: D1=(5) 2F7B0 TRACEM; P= 0; LC(1) #2; A=DAT1 B; RTN
+0FF4A=inferred name (exact): called only from STORE.part2 (0FA9A)
+0FF50=inferred name (exact): the whole routine is: B=A A; LC(2) #F4; then goes to D0ASCI (09833)
+0FFC6=inferred name (exact): 86 nibbles after PEDITM (0FF70), the closest name before it; calls MSIZE+
+0FFE6=inferred name (exact): 2 nibbles after FINDL (0FFE4), the closest name before it; calls NULLP
 10076:poll pCURSR
+10156=inferred name (exact): the whole routine is: call CRLFSD (022A2), then go to GETPeF (0771D)
+10161=inferred name (high): reads CURRL (2F7E8) and returns: D0=(5) 2F7E8 CURRL; C=0 A; C=DAT0 4; ?C#0 A RTNYES; RTN
+10175=inferred name (exact): the whole routine is: D1=C; then falls into C=0_C=DAT1.4_wr_CURRL (10178)
+10178=inferred name (exact): the whole routine is: C=0 A; C=DAT1 4; then falls into wr_CURRL (1017E)
+1017E=inferred name (high): writes CURRL (2F7E8) and returns: D0=(5) 2F7E8 CURRL; DAT0=C 4; RTNCC
+1020F=inferred name (exact): the whole routine is: ST=0 0; then falls into CONF (10212)
+10215=inferred name (exact): called only from kw_FREE (17A38)
+10330=inferred name (medium): calls KYDN? in a loop until it returns with carry set
+10340=inferred name (exact): called only from kw_FREE.sub1 (10215)
+1034D=inferred name (exact): called only from kw_FREE.sub1 (10215)
+1035C=inferred name (exact): called only from kw_FREE.sub1 (10215)
+103AD=inferred name (exact): called only from kw_FREE.sub1 (10215)
+103AF=inferred name (exact): 2 nibbles after kw_FREE.sub1.sub4 (103AD), the closest name before it
+103F8=inferred name (exact): the whole routine is: C=R0; then falls into kw_FREE.sub1.sub5 (103FB)
+103FB=inferred name (exact): called only from kw_FREE.sub1 (10215)
+1040D=inferred name (exact): called only from ISRAM? (10192)
+10410=inferred name (exact): called only from kw_FREE.sub1 (10215)
+10413=inferred name (exact): called only from kw_FREE.sub1 (10215)
+10435=inferred name (exact): called only from kw_FREE.sub1 (10215)
+10454=inferred name (exact): called only from kw_FREE.sub1 (10215)
+10462=inferred name (exact): 14 nibbles after kw_FREE.sub1.sub9 (10454), the closest name before it
+10489=inferred name (high): reads RAMEND (2F5B2) and returns: D1=(5) 2F5B2 RAMEND; C=DAT1 A; RTN
+10495=inferred name (exact): the whole routine is: CSR W; then falls into CSRW5 (0ED2C)
+10C4B=inferred name (exact): 671 nibbles after CNFFND (109AC), the closest name before it
+10D73=inferred name (exact): called only from kw_FREE.sub1 (10215)
+10D95=inferred name (high): writes C(A) into consecutive 5-nibble pointers at D1 until P wraps; OBCOLL and the collapse routines use it
+10DA2=inferred name (exact): called only from kw_FREE.sub1 (10215)
+10DB1=inferred name (exact): called only from kw_FREE.sub1 (10215)
+10DC7=inferred name (exact): 22 nibbles after kw_FREE.sub1.sub12 (10DB1), the closest name before it
 10DDB=LEXBUF - Set Up LEX Files Buffer (HP IDS Vol. II, page 88, not supported by HP)
 10DDB=placed here by this project, medium: power-on entry that also creates the statement buffer; calls 10DC7 (buffer #801 when S0) then falls into LEXBF+
 10EC4:buffer 801
@@ -887,46 +1516,139 @@
 10ED3:buffer 804
 10ED6:end of list
 10F0A:poll pCONFG
+10F21=inferred name (exact): 322 nibbles after LEXBF+ (10DDF), the closest name before it; calls RDHDR1
+10F56=inferred name (exact): 375 nibbles after LEXBF+ (10DDF), the closest name before it; calls ASLW5, I/OEX2
+11053=inferred name (exact): the whole routine is: A=0 A; A=DAT1 4; then falls into FTYPF# (11059)
 11071:poll pFTYPE
+11089=inferred name (exact): the whole routine is: C=R0; D1=C; C=B A; RTN
 110EA:poll pFASCH
+110FC=inferred name (exact): called only from FASCFD (110C3)
+1113E=inferred name (exact): called only from CREATE (115A7)
+1118E=inferred name (medium): POP1N, SETHEX, then DCHXF: pops one number and converts it to a hex integer
+111AC=inferred name (exact): reached only from RESTOR (079BA)
+111C6=inferred name (exact): 26 nibbles after RESTOR.part1 (111AC), the closest name before it; calls FIBADR, EXPEX-, POP1N>HEX
+111F2=inferred name (exact): called only from RESTOR.part1 (111AC)
 11226:poll pSREC#
 11277:error 54: End of File
+1129D=inferred name (high): reads STMTD0 (2F891) and returns: D0=(5) 2F891 STMTD0; C=DAT0 A; D0=C; RTNCC
+113A4=inferred name (exact): 63 nibbles after REWIND (11365), the closest name before it; calls D0=FIB
 113FF:poll pWRCBF
 1141F:poll pRDCBF
+1142E=inferred name (exact): called only from CALL (18DAE)
 11467:error 41: Chnl# Not Found
+1146F=inferred name (exact): reached only from RESTOR.part1.sub1 (111F2)
+1149A=inferred name (high): writes STMTD0 (2F891) and returns: CD0EX; D0=(5) 2F891 STMTD0; DAT0=C A; D0=C; RTNCC
+114AC=inferred name (medium): finds a FIB entry from a channel number (searches the FIB buffer found with I/OFND C=804); CLOSE# calls it to turn its channel number into a FIB entry
+114F0=inferred name (exact): the whole routine is: ASR A; ASR A; ASR A; RTNSC
+114F8=inferred name (exact): called only from PUGFIB (12198)
+11529=inferred name (exact): 49 nibbles after PUGFIB.sub1 (114F8), the closest name before it
+1152D=inferred name (exact): the whole routine is: C=D S; C=C+1 S; C=C+C S; RTN
+11538=inferred name (exact): 64 nibbles after PUGFIB.sub1 (114F8), the closest name before it; uses LBLIN#
+11560=inferred name (exact): 104 nibbles after PUGFIB.sub1 (114F8), the closest name before it; calls FTYPF#; uses S-R1-2
+11595=inferred name (exact): returns error code 3F "Invalid File Type" with carry set
 1159D:-> decompile routine of CREATE
 115A2:-> parse routine of CREATE
 115A7=BASIC statement CREATE (XROM 01 token 1B): execution
 115B5:error 63: Invalid File Type
+1164B=inferred name (exact): called only from CREATE (115A7)
+116A3=inferred name (exact): 63 nibbles after CRFSB- (11664), the closest name before it; uses LBLIN#
+116D1=inferred name (high): issues the poll pCRT=8 (GOTO 1174D at 116E0)
 116DE:poll pCRT=8
+11720=inferred name (exact): returns error code 18 "Insufficient Memory" with carry set
 1174B:poll pCREAT
+117ED=inferred name (exact): called only from poll_pCRT=8 (116D1)
+118A2=inferred name (exact): the whole routine is: LC(3) #803; then goes to I/OFND (118BA)
+118AB=inferred name (exact): the whole routine is: LC(3) #804; then goes to I/OFND (118BA)
+118B4=inferred name (exact): the whole routine is: CPEX 14; P= 0; then falls into I/OFND (118BA)
 11925=IOCNDO - I/O Buffer Contract From Buffer Middle (HP IDS Vol. II, page 68, not supported by HP)
 11925=placed here by this project, high: second entry of I/OCON with D0 already at the block to delete; I/OCON clears D0 (A=0, D0=A) then this point calls I/OFND
+11A2A=inferred name (exact): 25 nibbles after I/OEXP (11A11), the closest name before it
+11A6D=inferred name (exact): 44 nibbles after I/ODAL (11A41), the closest name before it; calls C=803_B=5, I/OEXP
+11A84=inferred name (exact): 67 nibbles after I/ODAL (11A41), the closest name before it; calls MOVEUA
+11A8B=inferred name (exact): called only from I/OALL (1197D)
+11A9B=inferred name (exact): the whole routine is: C=0 A; LC(1) #5; B=C A; LC(3) #803; RTNCC
+11AA9=inferred name (exact): 14 nibbles after C=803_B=5 (11A9B), the closest name before it; calls C=804_I/OFND, C=803_B=5, I/OALL, rtnerr_InsufficientMemory
+11AF9=inferred name (exact): the whole routine is: call SNAPSV (015A7), then go to FPOLL (1250A)
 11B11=OPENF* - Open File (HP IDS Vol. II, page 296, not supported by HP)
 11B11=placed here by this project, high: registers as on exit from FSPECx; OPENF calls the file-spec parser then continues here
 11B1C:poll pFINDF
+11B2A=inferred name (exact): the whole routine is: LC(4) 00039; RTNCC
 11B3F=OPNF+ - Open File (HP IDS Vol. II, page 296, not supported by HP)
 11B3F=placed here by this project, medium: D1 at the file header; the point after FINDF found the file
+11B46=inferred name (exact): the whole routine is: call rtnerr_InvalidFileType.2 (11595), then RTNCC
 11B54=OPENF- - Open File (HP IDS Vol. II, page 296, not supported by HP)
 11B54=placed here by this project, medium: STMTR0/STMTR1 already hold the information; reached after the code that stores them (GOTO to the next instruction marks a label)
+11C41=inferred name (exact): 237 nibbles after OPENF- (11B54), the closest name before it; calls A=0_A=DAT1.4_FTYPF#; uses 2F878
+11C92=inferred name (exact): 318 nibbles after OPENF- (11B54), the closest name before it; uses LBLIN#
+11CC2=inferred name (exact): 366 nibbles after OPENF- (11B54), the closest name before it; uses LBLIN#, 2F939
 11E0B:poll pDIDST
 11E6F:poll pDATLN
 11F29:-> decompile routine of ASSIGN
 11F2E:-> parse routine of ASSIGN
 11F33=BASIC statement ASSIGN (XROM 01 token 08): execution
 11FAA:poll pFINDF
+12063=inferred name (high): reads CHN#SV (2F96F) and returns: D0=(5) 2F96F CHN#SV; C=DAT0 B; B=C A; RTN
 12071=CLOSE# - Close File (HP IDS Vol. II, page 299, not supported by HP)
 12071=placed here by this project, high: channel number in B(B); finds the FIB and falls into CLOSEF
+12095=inferred name (medium): deletes a FIB entry: deallocates its I/O buffers (I/ODAL) and contracts the FIB buffer (IOCNDO); Volume II says CLOSEF falls into DELFIB, and this follows CLOSEF
+12110=inferred name (medium): repeats I/OFND (C=803) and DELFIB until no FIB entry is left: deletes all FIB entries
 1212B=FIBON - Reset Devices, Buffers at Power On/Off (HP IDS Vol. II, page 300, not supported by HP)
 1212B=placed here by this project, exact: sets S0 (power on) and joins FIBOFF
+121E0=inferred name (exact): called only from BSCEXT (075CF)
+12207=inferred name (exact): 39 nibbles after BSCEXT.sub2 (121E0), the closest name before it; calls SNAPSV_FPOLL; uses STMTD1
 12230:poll pWRCBF
 1223B:error 64: Device Not Found
+12247=inferred name (exact): called only from WRTFIB (11CEE)
+12267=inferred name (exact): 32 nibbles after WRTFIB.sub1 (12247), the closest name before it
+122D1=inferred name (exact): 138 nibbles after WRTFIB.sub1 (12247), the closest name before it; calls C=804_I/OFND
+122E8=inferred name (exact): called only from CALL (18DAE)
+122EF=inferred name (medium): finds the FIB entry with the number in A(B) (B=A, I/OFND C=803, steps through the entries); CLOSEF calls it, and Volume II lists it among CLOSEF's calls (FFIB#)
+12456=inferred name (exact): the whole routine is: D1=D1- 15; then falls into SNAPR* (01578)
+12472=inferred name (exact): 315 nibbles after POLL (12337), the closest name before it; calls LXFND
+124AA=inferred name (exact): called only from POLL (12337)
+124F8=inferred name (high): reads FORSTK (2F59E) and returns: D1=(5) 2F59E FORSTK/SAVSTK/TFORN; A=DAT1 A; D1=A; D1=D1- 5; RTN
+12546=inferred name (exact): the whole routine is: RSTK=C; RTNSC
+1254A=inferred name (exact): 64 nibbles after FPOLL (1250A), the closest name before it; uses TIMER2
+1259C=inferred name (exact): 31 nibbles after ALMSRV (1257D), the closest name before it
+1260D=inferred name (exact): 91 nibbles after CMPT (125B2), the closest name before it; calls CMPT
+12611=inferred name (exact): the whole routine is: CSR W; CSR W; CSRB; RTN
+1261C=inferred name (exact): called only from EXACT (128B0)
+1268B=inferred name (exact): called only from kw_AF (12DEC)
+12806=inferred name (exact): the whole routine is: C=0 W; P= 4; LC(8) #92F2D17B; RTN
+12817=inferred name (exact): 396 nibbles after kw_AF.sub1 (1268B), the closest name before it
 12825=SETIME - Set And Normal Adjust Routine (HP IDS Vol. II, page 798, not supported by HP)
 12825=placed here by this project, exact: 'SETIME, ADJN are two names for the same entry point'
+12874=inferred name (exact): called only from ADJN (12825)
+1288E=inferred name (exact): the whole routine is: C=0 W; P= 2; LC(3) #708; RTNCC
+128E9=inferred name (exact): called only from EXACT (128B0)
+128F8=inferred name (exact): called only from kw_RESET (0EDAB)
+12952=inferred name (medium): walks the alarm table from ALRM1 (2F719) in 12-nibble steps to the slot numbered in C(P), bit mask in B
+1298A=inferred name (exact): 56 nibbles after ALRMslot (12952), the closest name before it; uses TIMOFS
+129A6=inferred name (exact): the whole routine is: C=0 W; then falls into ADJN.sub2 (129A9)
+129A9=inferred name (exact): called only from ADJN (12825)
+129B4=inferred name (exact): called only from CMPT (125B2)
+129BF=inferred name (exact): called only from CMPT (125B2)
+129CA=inferred name (exact): 11 nibbles after CMPT.sub2 (129BF), the closest name before it; uses TIMAF
+129F3=inferred name (high): writes TIMAF (2F787) and returns: D1=(5) 2F787 TIMAF; DAT1=C 6; RTN
+12A00=inferred name (exact): 13 nibbles after wr_TIMAF (129F3), the closest name before it; uses TIMLAF
+12A07=inferred name (exact): 20 nibbles after wr_TIMAF (129F3), the closest name before it
+12A1A=inferred name (high): writes TIMLAF (2F77B) and returns: D1=(5) 2F77B TIMLAF; DAT1=C 12; RTNCC
+12A27=inferred name (medium): D1=(5) TIMLST, then reads 12 nibbles (12A07)
+12A32=inferred name (exact): D1=(5) TIMLST, then DAT1=C 12; RTNCC (12A21)
+12A3D=inferred name (high): reads PNDALM (2F761) and returns: D1=(5) 2F761 PNDALM; C=DAT1 B; RTNCC
+12A49=inferred name (high): writes PNDALM (2F761) and returns: D1=(5) 2F761 PNDALM; DAT1=C B; RTNCC
+12A55=inferred name (exact): single instruction: jumps to FLOAT (1B322)
+12A5C=inferred name (high): packs D0 and D1 (shifted into A) and saves them in R4
+12A83=inferred name (high): restores D0 and D1 from R4, the reverse of R4=D0D1
+12AAC=inferred name (high): writes SCRST0 (2F901) and returns: D0=(5) 2F901 SCRST0/SCRTCH; A=R0; DAT0=A W; D0=D0+ 16; A=R1; DAT0=A W; RTNCC
+12AC6=inferred name (high): reads SCRST0 (2F901) and returns: D0=(5) 2F901 SCRST0/SCRTCH; A=DAT0 W; R0=A; D0=D0+ 16; A=DAT0 W; R1=A; P= 0; RTNSC
+12B4A=inferred name (exact): 104 nibbles after RJUST (12AE2), the closest name before it
+12B79=inferred name (exact): 151 nibbles after RJUST (12AE2), the closest name before it
 12B8D=BASIC function TIME (token 7B): execution
 12BD4=BASIC function DATE (token 77): execution
 12BFF=BASIC function TIME$ (token 95): execution
 12C3A=BASIC function DATE$ (token 78): execution
+12C61=inferred name (exact): 39 nibbles after kw_DATE$ (12C3A), the closest name before it; calls C=A.B_kw_SETDATE.sub1.sub2, CSL.W_CSL.W_rtncc, EXPEXC, RJUST.pos2, IDIV, MPY
 12C90:-> decompile routine of SETTIME
 12C95:-> parse routine of SETTIME
 12C9A=BASIC statement SETTIME (XROM 01 token 52): execution
@@ -936,6 +1658,7 @@
 12D22:-> decompile routine of ADJUST
 12D27:-> parse routine of ADJUST
 12D2C=BASIC statement ADJUST (XROM 01 token 04): execution
+12D4E=inferred name (exact): 34 nibbles after kw_ADJUST (12D2C), the closest name before it; calls C=0_P=4_C=92F2D17B
 12D92:-> decompile routine of SETDATE
 12D97:-> parse routine of SETDATE
 12D9C=BASIC statement SETDATE (XROM 01 token 51): execution
@@ -944,15 +1667,49 @@
 12DD6=BASIC statement EXACT (XROM 01 token 23): execution
 12DDF:error 27: Invalid AF
 12DEC=BASIC function AF (XROM 01 token 05): execution
+12E64=inferred name (exact): 120 nibbles after kw_AF (12DEC), the closest name before it; calls R4=D0D1, CMPT, D0D1=R4, ARGSTA, MP2-12, RJUST.pos1
+12EE9=inferred name (exact): the whole routine is: CSL W; CSL W; RTNCC
+12EF1=inferred name (exact): 261 nibbles after kw_AF (12DEC), the closest name before it; calls POP1S
+12F8B=inferred name (exact): 415 nibbles after kw_AF (12DEC), the closest name before it
+12FC6=inferred name (exact): called only from kw_SETDATE (12D9C)
+130B0=inferred name (exact): called only from kw_SETDATE.sub1 (12FC6)
+1310A=inferred name (exact): the whole routine is: C=A B; then falls into kw_SETDATE.sub1.sub2 (1310D)
+1310D=inferred name (exact): called only from kw_SETDATE.sub1 (12FC6)
+13121=inferred name (exact): called only from COLDST_cont (001EE)
+131B2=inferred name (exact): 90 nibbles after SETTMO (13158), the closest name before it; calls CMPT, wr_TIMAF.pos2, IDIV
+131F9=inferred name (exact): called only from SETTMO (13158)
+13203=inferred name (exact): 10 nibbles after SETTMO.sub1 (131F9), the closest name before it; calls MP2-12, RJUST.pos1, RJUST
+1323B=inferred name (exact): called only from FILCRD (1C879)
+13268=inferred name (exact): the whole routine is: P= 1; C=0 W; LC(1) #6; then goes to IDIV (0EC7B)
+1328B=inferred name (exact): called only from HMSSEC (13274)
+1329C=inferred name (exact): 17 nibbles after HMSSEC.sub1 (1328B), the closest name before it
+132AF=inferred name (exact): 36 nibbles after HMSSEC.sub1 (1328B), the closest name before it
+133AB=inferred name (exact): 118 nibbles after DAYYMD (13335), the closest name before it
+133DF=inferred name (exact): 170 nibbles after DAYYMD (13335), the closest name before it
+133FA=inferred name (exact): called only from kw_SETDATE.sub1 (12FC6)
+1343A=inferred name (exact): 51 nibbles after DAY2JD (13407), the closest name before it
 13449:-> decompile routine of SFLAG
 1344E:-> parse routine of SFLAG
 13453=BASIC statement SFLAG (token FB): execution
 13488:-> decompile routine of CFLAG
 1348D:-> parse routine of CFLAG
 13492=BASIC statement CFLAG (token FA): execution
+134DA=inferred name (high): reads FLGREG (2F6E9) and returns: A=DAT0 B; LC(2) #F8; ?A#C B RTNYES; D0=(5) 2F6E9 FLGREG; A=0 W; RTN
+134F2=inferred name (high): reads SYSFLG (2F6D9) and returns: A=DAT0 6; LC(6) #3601EF; P= 5; ?A#C WP RTNYES; D0=(5) 2F6D9 SYSFLG; A=DAT0 B; P= 0; RTN
 13517=BASIC function FLAG (XROM 01 token 27): execution
+1355C=inferred name (exact): 69 nibbles after kw_FLAG (13517), the closest name before it
 1356D=UPDANX - Update Annunciator (HP IDS Vol. II, page 109, not supported by HP)
 1356D=placed here by this project, medium: entry just before UPDANN that stores A(XS) first
+135C8=inferred name (exact): called only from UPDANN (13571)
+135D2=inferred name (exact): called only from UPDANN (13571)
+135D4=inferred name (exact): called only from UPDANN (13571)
+135F1=inferred name (exact): called only from kw_OPTION (137BE)
+135F3=inferred name (exact): 2 nibbles after kw_OPTION.sub1 (135F1), the closest name before it
+1361E=inferred name (exact): called only from kw_CFLAG (13492)
+13626=inferred name (exact): called only from kw_FLAG (13517)
+13634=inferred name (exact): 14 nibbles after kw_FLAG.sub1 (13626), the closest name before it; calls UPDANX
+136B4=inferred name (exact): called only from kw_FLAG (13517)
+136BC=inferred name (exact): called only from kw_CFLAG (13492)
 136F4=BASIC function TRAP (XROM 01 token 58): execution
 13770:-> decompile routine of DEFAULT
 13775:-> parse routine of DEFAULT
@@ -971,28 +1728,73 @@
 13893=BASIC function OVF (token AF): execution
 1389A=BASIC function DVZ (token B1): execution
 138A1=BASIC function IVL (token AE): execution
+13961=inferred name (exact): 172 nibbles after WSTRFX (138B5), the closest name before it; calls WRBYTC, BACK1B
+13973=inferred name (exact): 4 nibbles after WRTSTR (1396F), the closest name before it; calls WRBYTC
+139FA=inferred name (exact): 54 nibbles after WRTNUM (139C4), the closest name before it; calls D0+2RD
 13A07=RDLNFX - Read String Length from a DATA File. (HP IDS Vol. II, page 284, not supported by HP)
 13A07=placed here by this project, high: reads the two length bytes with RDBYTA in the reverse order of RDLNAS (fixed-length DATA file); found from the routine the volume says it calls
 13A55:poll pRDNBF
+13A5B=inferred name (exact): the whole routine is: LC(2) #FF; then goes to WRBYTC (13A73)
+13A63=inferred name (exact): the whole routine is: A=R0; D0=A; then goes to WRBYTC (13A73)
 13A6D=WRBYTD - Write a Byte to an Opened File (HP IDS Vol. II, page 286, not supported by HP)
 13A6D=placed here by this project, exact: D1 at the byte to write; reads it (C=DAT1 B, D1+2) and falls into WRBYTC
+13A76=inferred name (exact): 3 nibbles after WRBYTC (13A73), the closest name before it; calls FIBflag=1
 13AB2:poll pRDNBF
+13AB8=inferred name (exact): 69 nibbles after WRBYTC (13A73), the closest name before it; calls SNAPSV
+13AF8=inferred name (medium): D0=FIB entry (D0=FIB), sets the nibble at offset 11 to 1
 13B63:poll pRDCBF
+13B6B=inferred name (exact): 95 nibbles after BACK1B (13B0C), the closest name before it; calls RDLNAS, BACK2B
+13C03=inferred name (exact): 247 nibbles after BACK1B (13B0C), the closest name before it
+13CFC=inferred name (exact): 149 nibbles after UPCPOS (13C67), the closest name before it; uses STMTD1
+13D24=inferred name (exact): 189 nibbles after UPCPOS (13C67), the closest name before it; calls rd_FORSTK.2, STKVCT
+13D67=inferred name (exact): 256 nibbles after UPCPOS (13C67), the closest name before it; calls rd_STMTD0.3
+13D83=inferred name (exact): 22 nibbles after CHKEOL (13D6D), the closest name before it; calls wr_STMTD0, MFLG=0, GTPTRS
 13DA3=MFLG=X - Set MLFFLG nibble (HP IDS Vol. II, page 368, not supported by HP)
 13DA3=placed here by this project, exact: stores C(P) at MLFFLG (2F870); MFLG=0 clears C then continues here
+13DB3=inferred name (exact): the whole routine is: D1=D1- 16; then falls into AD1EX_rd_AVMEMS (13DB6)
+13DB6=inferred name (exact): the whole routine is: AD1EX; then falls into rd_AVMEMS (13DB9)
+13DB9=inferred name (high): reads AVMEMS (2F594) and returns: D1=(5) 2F594 AVMEMS; C=DAT1 A; C=C-A A; D1=A; RTN
+13DCA=inferred name (exact): 17 nibbles after rd_AVMEMS (13DB9), the closest name before it
+13DCD=inferred name (exact): 20 nibbles after rd_AVMEMS (13DB9), the closest name before it; uses AVMEME
+13DEA=inferred name (exact): 49 nibbles after rd_AVMEMS (13DB9), the closest name before it
+13DF0=inferred name (exact): 55 nibbles after rd_AVMEMS (13DB9), the closest name before it
+13DF5=inferred name (exact): 60 nibbles after rd_AVMEMS (13DB9), the closest name before it
+13DFC=inferred name (exact): 67 nibbles after rd_AVMEMS (13DB9), the closest name before it; calls FIBADR; uses MLFFLG, CHN#SV
+13E32=inferred name (high): reads FORSTK (2F59E) and returns: D1=(5) 2F59E FORSTK/SAVSTK/TFORN; C=DAT1 A; D1=D1- 5; A=DAT1 A; D1=A; ?A=C A RTNYES; RTN
 13E4C=NXTVAR - Get next Variable from READ list (HP IDS Vol. II, page 221, not supported by HP)
 13E4C=placed here by this project, high: SVTRC, EXPEX- on the variable, then NXTVA- (DEST)
 13ED5:poll pREAD#
+13EDB=inferred name (exact): 131 nibbles after NXTVA- (13E58), the closest name before it; calls UPCPOS.pos3
 13FEE:poll pEOFIL
 13FF0:error 54: End of File
 14001:return to 14015
 1400A:return to 0F5F8
+14015=inferred name (exact): 445 nibbles after NXTVA- (13E58), the closest name before it; calls rd_AVMEMS.pos6
 1411A:error 37: String Ovfl
+141F7=inferred name (exact): 927 nibbles after NXTVA- (13E58), the closest name before it
+1422A=inferred name (exact): 978 nibbles after NXTVA- (13E58), the closest name before it
+14272=inferred name (exact): the whole routine is: C=0 A; LC(1) #8; RTN
+14285=inferred name (exact): the whole routine is: D1=D1- 2; then falls into C=E_DAT1=C.B_rtncc (14288)
+14288=inferred name (exact): the whole routine is: LC(2) #0E; DAT1=C B; RTNCC
 142AB:poll pPRIN#
 142DF:error 61: File Protect
 142F9:error 60: Illegal Access
 14521:error 29: Record Ovfl
+14602=inferred name (exact): 1962 nibbles after NXTVA- (13E58), the closest name before it; calls D0=FIB, I/OFND
+14747=inferred name (exact): 59 nibbles after STKVCT (1470C), the closest name before it
+1488E=inferred name (exact): 166 nibbles after NXTADR (147E8), the closest name before it; uses AVMEME
+14948=inferred name (exact): called only from STORE.part2 (0FA9A)
+14953=inferred name (exact): called only from STORE.part2.sub2 (14948)
+14981=inferred name (exact): 46 nibbles after STORE.part2.sub2.sub1 (14953), the closest name before it; calls D1-16_AD1EX_rd_AVMEMS
+149E2=inferred name (exact): 143 nibbles after STORE.part2.sub2.sub1 (14953), the closest name before it
+14A44=inferred name (exact): 241 nibbles after STORE.part2.sub2.sub1 (14953), the closest name before it
+14A50=inferred name (exact): 253 nibbles after STORE.part2.sub2.sub1 (14953), the closest name before it
+14A68=inferred name (exact): 277 nibbles after STORE.part2.sub2.sub1 (14953), the closest name before it
+14BFC=inferred name (exact): 681 nibbles after STORE.part2.sub2.sub1 (14953), the closest name before it
+14C6D=inferred name (exact): 63 nibbles after STRHED (14C2E), the closest name before it
+14C73=inferred name (exact): 69 nibbles after STRHED (14C2E), the closest name before it
 14C80:turn on the replace cursor: "\x1BR\x1B>"
+14CAB=inferred name (exact): 18 nibbles after CHEDIT (14C99), the closest name before it; calls KEYRD; uses DEFADR
 14D64:return to 14CAB
 14D6F:case P=0
 14D72:case P=1
@@ -1004,6 +1806,11 @@
 14D84:case P=7
 14D87:case P=8
 14D8A:case P=9
+14D9E=inferred name (exact): 261 nibbles after CHEDIT (14C99), the closest name before it; uses 2F96A
+14DC3=inferred name (exact): 298 nibbles after CHEDIT (14C99), the closest name before it
+14DDF=inferred name (exact): 326 nibbles after CHEDIT (14C99), the closest name before it
+14DE3=inferred name (exact): 330 nibbles after CHEDIT (14C99), the closest name before it
+14DE5=inferred name (exact): 332 nibbles after CHEDIT (14C99), the closest name before it; calls DSPCHA; uses ESCSTA
 14E1E:poll pWTKY
 14EAA:poll pKYDF
 14FE7:return to 1504E
@@ -1014,7 +1821,39 @@
 15006:if 0C / token INT2
 1500B:if 1A / token FLT4
 15010:end of table; falls out here when nothing matched
+1504E=inferred name (exact): reached only from KEYRD (14E11)
+150E1=inferred name (exact): 147 nibbles after KEYRD.part1 (1504E), the closest name before it; calls R<RST2, CKSREQ, RST2<R
+150FD=inferred name (exact): the whole routine is: LC(4) 07A61; then falls into RANGE (1B07C)
+15115=inferred name (exact): 199 nibbles after KEYRD.part1 (1504E), the closest name before it
+1512A=inferred name (exact): called only from kw_PLIST.part1.sub2 (1AAAD)
+15140=inferred name (exact): the whole routine is: D1=(5) 2F899; then falls into VIEWD1 (15147)
+15183=inferred name (exact): called only from KEYRD (14E11)
+15198=inferred name (exact): called only from KEYRD and its parts (KEYRD, KEYRD.sub1)
+151B7=inferred name (exact): called only from KEYRD and its parts (KEYRD, KEYRD.sub2)
+15243=inferred name (exact): the whole routine is: LC(2) #F1; then falls into SFLAGT (13608)
+1524D=inferred name (exact): the whole routine is: LC(2) #F7; then goes to SFLAGT (13608)
+15285=inferred name (exact): loads flag number D0 (flag -48) and goes to SFLAGS
+1528D=inferred name (exact): 8 nibbles after setflag-48 (15285), the closest name before it; calls SFLAGT
+1529F=inferred name (exact): loads flag number CC (flag -52) and goes to SFLAGS
+15334=inferred name (exact): called only from RPTKY.part1 (1533E)
+1533E=inferred name (exact): reached only from RPTKY (152BA)
+1538B=inferred name (exact): the whole routine is: D0=(5) 2E3F8 TIMER1; then falls into wrTIMER (15392)
+15392=inferred name (medium): writes C(5-0) to the timer at D0, reads it back and writes again if it differs
 153AB:revision letter 'C'
+153AD=inferred name (exact): called only from kw_OPTION (137BE)
+15451=inferred name (exact): reached only from DCPLIN (10108)
+1551F=inferred name (exact): 206 nibbles after DCPLIN.part1 (15451), the closest name before it; uses MAXCMD
+1554C=inferred name (exact): 251 nibbles after DCPLIN.part1 (15451), the closest name before it; calls wr_DEFADR, CRLFOF, wr_DSPCHX, DSPRST, SFLAGS, wr_2F478.2
+15582=inferred name (exact): 305 nibbles after DCPLIN.part1 (15451), the closest name before it; calls STKCMD; uses S-R1-2, RFNBFR
+156AB=inferred name (exact): 190 nibbles after STKCMD (155ED), the closest name before it; uses DEFADR
+15713=inferred name (exact): 294 nibbles after STKCMD (155ED), the closest name before it; calls wr_2F478.2; uses 2F88F
+157DB=inferred name (exact): 494 nibbles after STKCMD (155ED), the closest name before it
+15801=inferred name (exact): called only from REDUCE (15977)
+15804=inferred name (exact): 3 nibbles after REDUCE.sub1 (15801), the closest name before it; calls MOVED1; uses S-R1-2, AVMEMS, RAWBFR
+1586C=inferred name (exact): called only from REDUCE (15977)
+15873=inferred name (exact): called only from STKCMD (155ED)
+158F9=inferred name (exact): 134 nibbles after STKCMD.sub1 (15873), the closest name before it; calls KEYRD, ATNCLR
+1593B=inferred name (exact): 200 nibbles after STKCMD.sub1 (15873), the closest name before it; calls MFWRN, waitKYDN
 15C2B:if 89 / token &
 15C30:if 81 / token NOT
 15C35:if F0 / token EOL
@@ -1022,22 +1861,115 @@
 15C3F:if 82 / token -
 15C44:if F1 / token COMMA
 15C49:end of table; falls out here when nothing matched
+15C5A=inferred name (exact): 739 nibbles after REDUCE (15977), the closest name before it; uses 2F88D
+15D09=inferred name (exact): 914 nibbles after REDUCE (15977), the closest name before it; calls wr_2F478.2
+15D9B=inferred name (exact): 1060 nibbles after REDUCE (15977), the closest name before it; calls MOVEU1; uses CLCSTK
+15DBD=inferred name (high): writes DEFADR (2F967) and returns: D1=(5) 2F967 DEFADR; C=0 A; DAT1=C X; RTNCC
+15DCC=inferred name (exact): 15 nibbles after wr_DEFADR (15DBD), the closest name before it; calls D1MSTK, POP1N, DEST, STORE; uses RESREG
+15E4A=inferred name (exact): 141 nibbles after wr_DEFADR (15DBD), the closest name before it; calls POP1N; uses RESREG
+15E5A=inferred name (exact): called only from REDUCE (15977)
+15E9F=inferred name (high): reads AVMEMS (2F594) and returns: D0=(5) 2F594 AVMEMS; C=DAT0 A; RTN
+15EAB=inferred name (exact): 12 nibbles after rd_AVMEMS.2 (15E9F), the closest name before it
+15EBE=inferred name (exact): called only from REDUCE (15977)
+15EC7=inferred name (exact): called only from REDUCE (15977)
+15EFB=inferred name (exact): 52 nibbles after REDUCE.sub5 (15EC7), the closest name before it; calls RANGE
+15F3C=inferred name (exact): the whole routine is: LC(4) 08D80; then falls into RANGE (1B07C)
+15F48=inferred name (exact): 129 nibbles after REDUCE.sub5 (15EC7), the closest name before it; uses CLCSTK
+15F5E=inferred name (exact): 151 nibbles after REDUCE.sub5 (15EC7), the closest name before it; calls MOVEU1
+15F68=inferred name (exact): 161 nibbles after REDUCE.sub5 (15EC7), the closest name before it; calls rd_AVMEMS.2
+15F75=inferred name (exact): 174 nibbles after REDUCE.sub5 (15EC7), the closest name before it; calls MOVED2; uses AVMEME, AVMEMS
+15FA3=inferred name (exact): called only from REDUCE (15977)
+15FF0=inferred name (exact): called only from REDUCE (15977)
+1605F=inferred name (exact): 111 nibbles after REDUCE.sub7 (15FF0), the closest name before it; calls C=3D2C28F0_P=7_MEMBER, C=8D80_RANGE
+160E8=inferred name (exact): 248 nibbles after REDUCE.sub7 (15FF0), the closest name before it; calls rd_AVMEMS.2
+160FA=inferred name (exact): 266 nibbles after REDUCE.sub7 (15FF0), the closest name before it; calls REDUCE.sub5.pos1, MEMBER
+16137=inferred name (exact): 327 nibbles after REDUCE.sub7 (15FF0), the closest name before it; calls rd_AVMEMS.2.pos1
+16199=inferred name (exact): the whole routine is: LC(8) #3D2C28F0; P= 7; then falls into MEMBER (1B098)
+162CC=inferred name (exact): 83 nibbles after BLDCON (16279), the closest name before it; calls REDUCE.sub5.pos3, wr_STSAVE; uses AVMEME
+16308=inferred name (exact): 143 nibbles after BLDCON (16279), the closest name before it; calls S13=0_BSCEXT.sub1
+1632C=inferred name (exact): 179 nibbles after BLDCON (16279), the closest name before it; calls DSPRST, REDUCE.sub5.pos2, D1MSTK, STR$SB, REVPOP, DSPCNA
+16369=inferred name (high): reads and writes AVMEMS (2F594) and returns: D0=(5) 2F594 AVMEMS; A=DAT0 A; D0=D0- 15; C=DAT0 A; D1=C; DAT1=A A; RTN
+16381=inferred name (exact): 24 nibbles after upd_AVMEMS (16369), the closest name before it; calls upd_AVMEMS; uses DSPBFE
+16495=inferred name (exact): 300 nibbles after upd_AVMEMS (16369), the closest name before it; calls MEMBER, RANGE, GTEXT
+1653D=inferred name (exact): 468 nibbles after upd_AVMEMS (16369), the closest name before it
+1655B=inferred name (exact): 498 nibbles after upd_AVMEMS (16369), the closest name before it; calls POP1N
+165B4=inferred name (exact): 587 nibbles after upd_AVMEMS (16369), the closest name before it
+165C0=inferred name (exact): 599 nibbles after upd_AVMEMS (16369), the closest name before it; uses CLCSTK
+16614=inferred name (exact): 683 nibbles after upd_AVMEMS (16369), the closest name before it
+16616=inferred name (exact): 685 nibbles after upd_AVMEMS (16369), the closest name before it
+1665B=inferred name (exact): 754 nibbles after upd_AVMEMS (16369), the closest name before it
+16670=inferred name (exact): the routine is the single instruction RTNSXM
+16717=inferred name (high): writes 2F478 (2F478) and returns: D0=(5) 2F478; LC(8) #5F4A0080; DAT0=C 8; RTNCC
 16AAE:-> decompile routine of TRANSFOR
 16AB3:-> parse routine of TRANSFOR
 16AB8=BASIC statement TRANSFOR (XROM 01 token 57): execution
+16B77=inferred name (exact): the whole routine is: D=C WP; P= 0; then goes to SVINFO (0845A)
+16B81=inferred name (exact): the whole routine is: C=0 W; then falls into TRSFMu (16B84)
+16CCB=inferred name (high): D=C A; RLINFO; C=D A: releases the file info block and keeps C(A)
+16F84=inferred name (exact): called only from TRSFMu (16B84)
+16F88=inferred name (exact): called only from TRSFMu (16B84)
+16F96=inferred name (high): reads 2F8D1 (2F8D1) and returns: D1=(5) 2F8D1; C=0 A; C=DAT1 4; RTN
+16FA5=inferred name (exact): 15 nibbles after rd_2F8D1 (16F96), the closest name before it; calls LOCFIN
+16FBB=inferred name (exact): called only from TRSFMu (16B84)
+16FBE=inferred name (exact): called only from TRSFMu (16B84)
+16FD1=inferred name (high): reads GSBSTK (2F5A3) and returns: D1=(5) 2F5A3 GSBSTK/TGSBS; A=DAT1 A; A=A+1 A; D1=A; A=DAT1 A; RTN
+16FE5=inferred name (high): reads 2F8F5 (2F8F5) and returns: D1=(5) 2F8F5; C=DAT1 A; R3=C; RTNCC
+16FF4=inferred name (high): writes TRFMBF (2F8C5) and returns: D1=(5) 2F8C5 TRFMBF; DAT1=C 4; ST=1 1; RTN
+17004=inferred name (exact): called only from TRSFMu and its parts (TRSFMu, TRSFMu.sub13)
 17046:poll pTRFMx
+17094=inferred name (exact): called only from TRSFMu (16B84)
+170C7=inferred name (exact): the whole routine is: RSTK=C; RTN
+170CB=inferred name (exact): 55 nibbles after TRSFMu.sub5 (17094), the closest name before it
+170D8=inferred name (exact): called only from TRSFMu (16B84)
+170FF=inferred name (exact): 39 nibbles after TRSFMu.sub6 (170D8), the closest name before it
+17116=inferred name (exact): called only from TRSFMu (16B84)
+17118=inferred name (exact): called only from TRSFMu (16B84)
+17123=inferred name (exact): called only from TRSFMu and its parts (TRSFMu, TRSFMu.sub5)
+1712A=inferred name (exact): called only from TRSFMu and its parts (TRSFMu, TRSFMu.sub1, TRSFMu.sub10, TRSFMu.sub14)
+1713D=inferred name (exact): the whole routine is: A=R4; ASLC; ASLC; RTN
+17175=inferred name (exact): called only from RDTEXT (17489)
+17196=inferred name (exact): called only from TRSFMu (16B84)
+1719A=inferred name (exact): called only from TRSFMu (16B84)
+1719E=inferred name (exact): called only from WRITNB (1752B)
+171A0=inferred name (exact): called only from TRSFMu.sub18 (173D0)
+171AF=inferred name (exact): the whole routine is: DSLC; then falls into SVINFO (0845A)
+171F7=inferred name (exact): 87 nibbles after TRSFMu.sub18.sub1 (171A0), the closest name before it; uses STMTD1
 17219=LOCFIN - Locate File With FIB (HP IDS Vol. II, page 245, not supported by HP)
 17219=placed here by this project, high: FIB number in R4(15,14); 1713D reads R4 into A(B), then LOCFIL
+1723B=inferred name (exact): called only from WRITNB (1752B)
+17274=inferred name (exact): called only from TRSFMu and its parts (TRSFMu, TRSFMu.sub13)
+17279=inferred name (exact): the whole routine is: ST=0 3; then goes to RDINFO (0846B)
+17280=inferred name (exact): the whole routine is: ST=1 3; then falls into RDINFO (0846B)
+1729A=inferred name (exact): the whole routine is: ACEX A; then falls into rd_S-R1-1 (1729C)
+1729C=inferred name (high): reads S-R1-1 (2F886) and returns: D0=(5) 2F886 S-R1-1; A=DAT0 A; RTN
+172A8=inferred name (exact): called only from TRSFMu (16B84)
+172EC=inferred name (exact): the whole routine is: D1=(5) 2F8D6; then falls into STATRS (172F3)
 1730C=STATR+ - Restore Status (HP IDS Vol. II, page 722, not supported by HP)
 1730C=placed here by this project, exact: C(X) bits to keep; calls STATRS and merges
+17328=inferred name (exact): the whole routine is: D1=(5) 2F8D6; then falls into STATSV (1732F)
+17343=inferred name (exact): called only from TRSFMu (16B84)
 1737A:poll pPURGE
+17399=inferred name (exact): called only from TRSFMu (16B84)
+1739D=inferred name (exact): called only from TRSFMu (16B84)
+173B1=inferred name (exact): called only from TRSFMu (16B84)
+173BB=inferred name (exact): called only from TRSFMu (16B84)
+173D0=inferred name (exact): called only from TRSFMu (16B84)
+174E9=inferred name (exact): 96 nibbles after RDTEXT (17489), the closest name before it; calls LOCFIN
+1750F=inferred name (exact): the whole routine is: P= 2; then falls into RDBAS.sub1 (17511)
+17511=inferred name (exact): called only from RDBAS (173FF)
+176BE=inferred name (exact): the whole routine is: C=R3; then falls into RDBAS.sub2 (176C1)
+176C1=inferred name (exact): called only from RDBAS (173FF)
+179FC=inferred name (exact): called only from READNB (17518)
 17A38=BASIC statement FREE (XROM 01 token 2A): execution
 17B33=BASIC statement CLAIM (XROM 01 token 13): execution
+17B7F=inferred name (exact): 76 nibbles after kw_CLAIM (17B33), the closest name before it; calls MSIZE+
 17BC7:-> decompile routine of READ
 17BCC:-> parse routine of READ
 17BD1=BASIC statement READ (token C7): execution
 17C6E:error 32: No Data
 17CC8:error 31: Data Type
+17DBC=inferred name (exact): 246 nibbles after RDATTY (17CC6), the closest name before it
+17E96=inferred name (exact): called only from SNDWD+ (17E1F)
 17F04:-> decompile routine of PRINT
 17F09:-> parse routine of PRINT
 17F0E=BASIC statement PRINT (token CD): execution
@@ -1048,15 +1980,29 @@
 17F67:if F1 / token COMMA
 17F6C:if F7 / token TAB
 17F71:end of table; falls out here when nothing matched
+17F77=inferred name (exact): 64 nibbles after PRINT* (17F37), the closest name before it
+17F89=inferred name (exact): 82 nibbles after PRINT* (17F37), the closest name before it; calls rd_2F877, GETAVM, STKCHR, SENDIT
+17FEE=inferred name (exact): 183 nibbles after PRINT* (17F37), the closest name before it; calls EXPEXC, POP1N, DCHXF, CKINFO, rd_2F877, SENDEL; uses F-R0-0
 1809E:return to 08A48
+18101=inferred name (high): reads 2F877 (2F877) and returns: D1=(5) 2F877; C=DAT1 A; D1=C; C=0 A; C=DAT1 B; RTNCC
+1814C=inferred name (exact): the whole routine is: ST=1 0; then goes to STR$00 (1815C)
 18156=BASIC function STR$ (token A6): execution
+181E1=inferred name (exact): called only from STR$00 (1815C)
+181EF=inferred name (exact): 14 nibbles after STR$00.sub1 (181E1), the closest name before it
+18201=inferred name (exact): called only from STR$00 (1815C)
+1820E=inferred name (exact): 13 nibbles after STR$00.sub2 (18201), the closest name before it; calls STR$00.sub1.pos1, STKCHR
 18507=STKCH+ - Add a Character to a Stack Item (HP IDS Vol. II, page 477, not supported by HP)
 18507=placed here by this project, exact: STKCHR without moving the stack pointer first
+18517=inferred name (exact): 16 nibbles after STKCH+ (18507), the closest name before it; calls GETAVM
+18538=inferred name (exact): the whole routine is: D1=(5) 2F870 MLFFLG; DAT1=C B; then falls into CKINFO (18542)
 1859D:poll pPRTIS
 185CC:poll pPRTCL
 185D8=BASIC function DISP$ (XROM 01 token 50): execution
+18629=inferred name (exact): called only from DSP$00 (185DB)
+18658=inferred name (exact): the whole routine is: C=DAT1 A; D1=C; RTNCC
 18660=BF2ST+ - Buffer To Stack (HP IDS Vol. II, page 439, not supported by HP)
 18660=placed here by this project, exact: clears S0 and falls into BF2STK
+18690=inferred name (exact): the whole routine is: R1=A; then falls into D=AVMS (1A460)
 18699:-> decompile routine of INPUT
 1869E:-> parse routine of INPUT
 186A3=BASIC statement INPUT (token C9): execution
@@ -1071,26 +2017,69 @@
 18753:end of table; falls out here when nothing matched
 1885D:return to 1886C
 18866:return to 0F5F8
+18868=inferred name (exact): 128 nibbles after EXCPAR (187E8), the closest name before it
+1886C=inferred name (exact): reached only from kw_INPUT (186A3)
+189EF=inferred name (exact): called only from kw_INPUT and its parts (kw_INPUT, kw_INPUT.part1)
+189FF=inferred name (exact): 16 nibbles after kw_INPUT.sub1 (189EF), the closest name before it; calls ZERBUF
+18A12=inferred name (exact): the whole routine is: LC(5) 18B15; CR3EX; RTN
+18A6F=inferred name (exact): 53 nibbles after FINLIN (18A3A), the closest name before it; calls CMD1ST, FINLIN, CMDFND, kw_INPUT.sub1.pos1, REPROM
+18A93=inferred name (exact): 89 nibbles after FINLIN (18A3A), the closest name before it; calls CMDINI
+18AB3=inferred name (exact): 121 nibbles after FINLIN (18A3A), the closest name before it; calls CMDINI, ATNCLR, D1=AVE, DSP$00, POP1S, CURSFL
+18B0D=inferred name (exact): 211 nibbles after FINLIN (18A3A), the closest name before it; calls FINLIN
+18BA9=inferred name (exact): AVE=D1; A=DAT1 W; then STORE
+18BCA=inferred name (exact): 15 nibbles after AVE=C (18BBB), the closest name before it
 18BDE:-> decompile routine of LINPUT
 18BE3:-> parse routine of LINPUT
 18BE8=BASIC statement LINPUT (token BF): execution
+18C42=inferred name (exact): 90 nibbles after kw_LINPUT (18BE8), the closest name before it; calls DEST
 18C58:-> decompile routine of LOCK
 18C5D:-> parse routine of LOCK
 18C62=BASIC statement LOCK (XROM 01 token 33): execution
+18C98=inferred name (exact): called only from SHUTDN (005E2)
 18D72:-> decompile routine of SUB
 18D77:-> parse routine of SUB
 18D7C=BASIC statement SUB (token C1): execution
+18D83=inferred name (exact): the whole routine is: D1=(5) 2F94B PRMCNT; RTN
 18DA4:-> decompile routine of CALL
 18DA9:-> parse routine of CALL
 18DAE=BASIC statement CALL (token F9): execution
 1908A:poll pCALSV
 19476:error 36: Parameter Mismatch
+1953C=inferred name (high): writes AVMEME (2F599) and returns: CD1EX; D1=(5) 2F599 AVMEME/MTHSTK/TASTK/UPD1EN; DAT1=C A; D1=C; RTN
+19568=inferred name (exact): called only from CALL (18DAE)
+19573=inferred name (exact): called only from CALL (18DAE)
+19579=inferred name (exact): the whole routine is: C=DAT0 10; DAT1=C 10; RTN
+19583=inferred name (exact): called only from poll_pCALRS (196F4)
+19591=inferred name (exact): 14 nibbles after poll_pCALRS.sub1 (19583), the closest name before it
+195AF=inferred name (exact): reached only from ERRRTN (074ED)
+19664=inferred name (exact): called only from CALL (18DAE)
+196F4=inferred name (high): issues the poll pCALRS (GONC 19705 at 196FC)
 196FA:poll pCALRS
+19764=inferred name (high): reads RAMEND (2F5B2) and returns: D1=(5) 2F5B2 RAMEND; C=DAT1 A; D1=D1- 5; A=DAT1 A; ?A#C A RTNYES; RTNCC
+19781=inferred name (exact): the whole routine is: D0=(5) 2F679 PCADDR; RTN
+1978A=inferred name (exact): 38 nibbles after rd_RAMEND.2 (19764), the closest name before it; calls WRTFIB.sub1.pos1
+1978E=inferred name (exact): called only from CALL (18DAE)
 198EF:-> decompile routine of DEF
 198F4:-> parse routine of DEF
 198F9=BASIC statement DEF (token B9): execution
+1999D=inferred name (exact): reached only from kw_DESTROY (0B21A)
 1999D:error 33: FN Not Found
+19E58=inferred name (exact): AD1EX; D1=A; RTN: copies D1 into A
+19E60=inferred name (exact): AD0EX; A=A+C A; D0=A; RTN
+19E6A=inferred name (exact): called only from kw_DESTROY (0B21A)
+19E9B=inferred name (exact): called only from kw_DESTROY (0B21A)
 19EC0:poll pFNOUT
+1A070=inferred name (exact): 469 nibbles after kw_DESTROY.sub4 (19E9B), the closest name before it
+1A12C=inferred name (exact): called only from CALL (18DAE)
+1A145=inferred name (exact): called only from CALL and its parts (CALL, CALL.sub7)
+1A156=inferred name (exact): 17 nibbles after CALL.sub8 (1A145), the closest name before it; uses PRMPTR
+1A16E=inferred name (exact): 41 nibbles after CALL.sub8 (1A145), the closest name before it; calls A=D1
+1A1BA=inferred name (exact): called only from CALL (18DAE)
+1A244=inferred name (exact): 138 nibbles after CALL.sub9 (1A1BA), the closest name before it; calls ROMCHK, ROMFND, wr_CURRST; uses PRMCNT
+1A2E5=inferred name (high): writes CURRST (2F55D) and returns: D1=(5) 2F55D CURRST/UPD1ST; A=R3; DAT1=A A; D1=D1+ 15; C=D A; DAT1=C A; RTN
+1A2FC=inferred name (exact): 23 nibbles after wr_CURRST (1A2E5), the closest name before it; calls ISRAM?
+1A38A=inferred name (exact): called only from CALL and its parts (CALL, CALL.sub9)
+1A394=inferred name (exact): 10 nibbles after CALL.sub10 (1A38A), the closest name before it; calls A=D1
 1A3DA:-> decompile routine of ENDLINE
 1A3DF:-> parse routine of ENDLINE
 1A3E4=BASIC statement ENDLINE (XROM 01 token 20): execution
@@ -1100,9 +2089,13 @@
 1A4C4:-> decompile routine of CHARSET
 1A4C9:-> parse routine of CHARSET
 1A4CE=BASIC statement CHARSET (XROM 01 token 10): execution
+1A53B=inferred name (exact): 109 nibbles after kw_CHARSET (1A4CE), the closest name before it; calls REVPOP, I/ODAL
+1A55D=inferred name (exact): 143 nibbles after kw_CHARSET (1A4CE), the closest name before it
 1A57C:-> decompile routine of RENUMBER
 1A581:-> parse routine of RENUMBER
 1A586=BASIC statement RENUMBER (XROM 01 token 4A): execution
+1A67E=inferred name (high): reads CURREN (2F56C) and returns: D0=(5) 2F56C CURREN; C=DAT0 A; RTNCC
+1A712=inferred name (exact): called only from kw_RENUMBER (1A586)
 1A798:if DC / token GOSUB
 1A79D:if DD / token GOTO
 1A7A2:if DE / token RESTORE
@@ -1113,7 +2106,12 @@
 1A7BB:if F5 / token ELSE
 1A7C0:if EF / token XWORD
 1A7C5:end of table; falls out here when nothing matched
+1A801=inferred name (exact): 174 nibbles after RENSUB (1A753), the closest name before it
+1A827=inferred name (exact): 212 nibbles after RENSUB (1A753), the closest name before it; calls EXPSKP
+1A841=inferred name (exact): 238 nibbles after RENSUB (1A753), the closest name before it; calls POLL
 1A87A:poll pREN
+1A98D=inferred name (exact): 570 nibbles after RENSUB (1A753), the closest name before it; uses CURREN
+1AA12=inferred name (exact): 102 nibbles after EXPSKP (1A9AC), the closest name before it
 1AA5D:if B4 / token FFN
 1AA62:if B3 / token XFN
 1AA67:if 7C '|' / token FN
@@ -1121,12 +2119,22 @@
 1AA71:if 7E '~' / token DMYAR
 1AA76:if A7 / token ISUB$
 1AA7B:end of table; falls out here when nothing matched
+1AA9E=inferred name (exact): 242 nibbles after EXPSKP (1A9AC), the closest name before it; calls GTKYCD
+1AAAD=inferred name (exact): called only from kw_PLIST.part1 (1ACF4)
+1ABCE=inferred name (exact): called only from kw_PLIST.part1.sub2 (1AAAD)
+1ABEF=inferred name (exact): called only from kw_PLIST and its parts (kw_PLIST.part1.sub2, kw_PLIST.part1.sub2.sub1)
 1ACA8=BASIC function KEY$ (token 73): execution
+1ACF4=inferred name (exact): reached only from kw_PLIST (06A40)
+1AD2F=inferred name (exact): 59 nibbles after kw_PLIST.part1 (1ACF4), the closest name before it; calls DCHX=C, KYFND+
+1AD64=inferred name (exact): called only from kw_PLIST.part1 (1ACF4)
 1AD82=BASIC function VAL (token A5): execution
+1AEF2=inferred name (exact): called only from VALCHK (1AE61)
+1B388=inferred name (exact): the whole routine is: A=0 A; A=A-1 A; RTNCC
 1B539:if 23 '#'
 1B53E:if 20
 1B543:end of table; falls out here when nothing matched
 1B553:mask of the cases allowed here: 0000
+1B557=inferred name (high): issues the poll pIMCHR (GOSUB 1B986 at 1B581)
 1B55B:if 2C ','
 1B560:if 2F '/'
 1B565:if 40 '@'
@@ -1145,6 +2153,8 @@
 1B628:mask of the cases allowed here: 9F42
 1B63B:mask of the cases allowed here: CF40
 1B643:mask of the cases allowed here: DC92
+1B661=inferred name (exact): called only from poll_pIMCHR (1B557)
+1B665=inferred name (exact): called only from poll_pIMCHR (1B557)
 1B671:end of table; falls out here when nothing matched
 1B713:case P=0
 1B716:case P=1
@@ -1162,6 +2172,10 @@
 1B73A:case P=13
 1B73D:case P=14
 1B740:case P=15
+1B743=inferred name (exact): 214 nibbles after CkLpNC (1B66D), the closest name before it; calls P=9_SNDWD+.sub1, IMD0+2, IMoffs, BldIM+, B=0_BOPNM-.sub1, BldIMG
+1B7B8=inferred name (exact): 331 nibbles after CkLpNC (1B66D), the closest name before it; calls BldIM+
+1B7D8=inferred name (exact): 363 nibbles after CkLpNC (1B66D), the closest name before it
+1B7FD=inferred name (exact): 400 nibbles after CkLpNC (1B66D), the closest name before it; calls D12R0A, BACK
 1B80C:if DE / token RESTORE
 1B811:if E0 / token ON
 1B816:if DF / token IF
@@ -1170,12 +2184,38 @@
 1B825:if D9 / token STOP
 1B82A:if DA / token END
 1B82F:end of table; falls out here when nothing matched
+1B83D=inferred name (exact): 464 nibbles after CkLpNC (1B66D), the closest name before it; calls C+A2D1
+1B852=inferred name (exact): 485 nibbles after CkLpNC (1B66D), the closest name before it
+1B85C=inferred name (exact): the whole routine is: C=R0; CD1EX; RTNCC
+1B892=inferred name (exact): 3 nibbles after IMinit (1B88F), the closest name before it
+1B8A6=inferred name (exact): called only from poll_pIMCHR and its parts (poll_pIMCHR, poll_pIMCHR.sub3)
 1B8BD:poll pIMcpi
 1B8D0:if DA / token END
 1B8D5:if DB / token RETURN
 1B8DA:if F4 / token THEN
 1B8DF:end of table; falls out here when nothing matched
+1B921=inferred name (exact): called only from CkLoop (1B669)
+1B944=inferred name (exact): 35 nibbles after CkLoop.sub1 (1B921), the closest name before it; calls B=0_BOPNM-.sub1, BldIMA
+1B959=inferred name (exact): 56 nibbles after CkLoop.sub1 (1B921), the closest name before it
+1B95C=inferred name (exact): 59 nibbles after CkLoop.sub1 (1B921), the closest name before it; calls BldIMA
+1B960=inferred name (exact): 63 nibbles after CkLoop.sub1 (1B921), the closest name before it
+1B967=inferred name (exact): 70 nibbles after CkLoop.sub1 (1B921), the closest name before it; calls BldIMA, IMD0-2, CkLpNC.pos4
+1B97A=inferred name (high): issues the poll pIMbck (RTNC at 1B986)
 1B984:poll pIMbck
+1B986=inferred name (exact): 12 nibbles after poll_pIMbck (1B97A), the closest name before it
+1B993=inferred name (exact): 10 nibbles after IMerr (1B989), the closest name before it; calls D12R0A
+1B99D=inferred name (exact): 20 nibbles after IMerr (1B989), the closest name before it; calls CkLoop.sub1.pos3
+1B9A3=inferred name (exact): called only from poll_pIMCHR (1B557)
+1B9CA=inferred name (exact): 39 nibbles after poll_pIMCHR.sub3 (1B9A3), the closest name before it
+1B9CD=inferred name (exact): the whole routine is: A=0 A; then falls into C=ST_C=A.P_CSTEX_rtncc (1B9CF)
+1B9CF=inferred name (exact): the whole routine is: C=ST; C=A P; CSTEX; RTNCC
+1B9D8=inferred name (exact): the whole routine is: B=0 A; then falls into BOPNM-.sub1 (1B9DA)
+1B9DA=inferred name (exact): called only from BOPNM- (1B864)
+1B9EE=inferred name (exact): 20 nibbles after BOPNM-.sub1 (1B9DA), the closest name before it
+1BA10=inferred name (exact): called only from USG*10 (1B508)
+1BA16=inferred name (exact): 6 nibbles after USG*10.sub1 (1BA10), the closest name before it; calls P=9_SNDWD+.sub2
+1BA24=inferred name (exact): called only from USGrst (1BC63)
+1BA4A=inferred name (exact): the whole routine is: P= 0; D1=D1- 4; then falls into BACK (1BA4F)
 1BADA:poll pIMXQT
 1BAF9:if 44 'D'
 1BAFE:if 5A 'Z' / token Z
@@ -1205,7 +2245,13 @@
 1BB76:if 40 '@'
 1BB7B:if D4 / token RADIANS
 1BB80:end of table; falls out here when nothing matched
+1BB8F=inferred name (high): issues the poll pIMXCH (GOSUB 1B986 at 1BB95)
 1BB93:poll pIMXCH
+1BBAD=inferred name (exact): 17 nibbles after IMxq27 (1BB9C), the closest name before it; calls DCRMNT, USloop, RCVOFS
+1BBEB=inferred name (exact): P=P+1 four times, then USGch-; RTNSXM
+1BC1F=inferred name (exact): the whole routine is: ST=1 4; then goes to SENDWD (17E15)
+1BC28=inferred name (exact): 19 nibbles after USGch+ (1BC15), the closest name before it; calls AD1EX_D1=AVE, GetEXP, REVPOP
+1BC8D=inferred name (exact): 42 nibbles after USGrst (1BC63), the closest name before it; calls STR$SB, REVPOP, S4=1_SENDWD, NwOFFS
 1BCF8=USGnum - Evaluate and execute numeric IMAGE field (HP IDS Vol. II, page 197, not supported by HP)
 1BCF8=placed here by this project, medium: numeric IMAGE field; this code calls GetEXP and falls into USnm05
 1BD05:poll pIMcpw
@@ -1221,30 +2267,114 @@
 1BE8B:if 50 'P'
 1BE90:if 52 'R'
 1BE95:end of table; falls out here when nothing matched
+1BEE1=inferred name (exact): 463 nibbles after USnm05 (1BD12), the closest name before it; calls P+4_USGch-, P=9_SNDWD+.sub1, USG*10.sub1.pos1
+1BF69=inferred name (exact): 599 nibbles after USnm05 (1BD12), the closest name before it
+1BFDB=inferred name (exact): 713 nibbles after USnm05 (1BD12), the closest name before it; calls DCHXF
+1C001=inferred name (exact): 751 nibbles after USnm05 (1BD12), the closest name before it; calls NwOFFS
+1C005=inferred name (exact): called only from GetEXP (1C086)
+1C018=inferred name (exact): 19 nibbles after GetEXP.sub1 (1C005), the closest name before it
+1C01D=inferred name (exact): the whole routine is: D1=A; C=C-A A; then goes to BldIM+ (1BA6A)
+1C026=inferred name (exact): 33 nibbles after GetEXP.sub1 (1C005), the closest name before it; calls D1=AVE
 1C056=CA2D1+ - Recompute offset from RAM storage (HP IDS Vol. II, page 347, not supported by HP)
 1C056=placed here by this project, exact: listed in the volume's own code as 'CA2D1+ D1=D1+ 5'
+1C059=inferred name (exact): the whole routine is: AD1EX; D1=A; C=C+A A; RTNCC
+1C063=inferred name (exact): 13 nibbles after CA2D1+ (1C056), the closest name before it; calls SetAVM
+1C067=inferred name (exact): the whole routine is: D1=D1+ 5; C=DAT1 A; ST=C; RTNCC
+1C071=inferred name (exact): called only from USnm05 (1BD12)
+1C075=inferred name (exact): the whole routine is: AD1EX; then goes to D1=AVE (18651)
+1C07C=inferred name (exact): the whole routine is: C=R0; then falls into P=9_SNDWD+.sub1 (09B4C)
+1C0F0=inferred name (exact): 106 nibbles after GetEXP (1C086), the closest name before it; calls TstEnd, ENDIMG
+1C130=inferred name (exact): the whole routine is: D1=D1- 2; A=DAT1 B; RTNCC
+1C1B5=inferred name (exact): 62 nibbles after DCRMNT (1C177), the closest name before it; calls D12R0A, SENDEL
+1C1C3=inferred name (exact): 76 nibbles after DCRMNT (1C177), the closest name before it; calls AD1EX_D1=AVE
+1C1D0=inferred name (exact): 89 nibbles after DCRMNT (1C177), the closest name before it; calls A=0_C=ST_C=A.P_CSTEX_rtncc, D1-2_A=DAT1.B_rtncc, COUNTC
+1C315=inferred name (exact): called only from USnm05 (1BD12)
+1C32F=inferred name (exact): 26 nibbles after USnm05.sub3 (1C315), the closest name before it; calls CSRW5
+1C34A=inferred name (exact): called only from USnm05 (1BD12)
+1C382=inferred name (exact): 56 nibbles after USnm05.sub4 (1C34A), the closest name before it; calls USG*10.sub1.pos1
+1C391=inferred name (exact): 71 nibbles after USnm05.sub4 (1C34A), the closest name before it; calls CSLW5; uses AVMEMS, ANNAD3, DD2END, DD3END
 1C3C7=BASIC function GDISP$ (XROM 01 token 2C): execution
+1C43F=inferred name (exact): 120 nibbles after GDISP$ (1C3C7), the closest name before it
 1C458:-> decompile routine of GDISP
 1C45D:-> parse routine of GDISP
 1C462=BASIC statement GDISP (XROM 01 token 2B): execution
+1C4C0=inferred name (exact): called only from kw_GDISP (1C462)
+1C4C2=inferred name (exact): 2 nibbles after kw_GDISP.sub1 (1C4C0), the closest name before it
+1C4EE=inferred name (exact): 46 nibbles after kw_GDISP.sub1 (1C4C0), the closest name before it; calls POP1R, SAVD0, DCHXF
 1C50D=BASIC function PEEK$ (XROM 01 token 3F): execution
+1C5E3=inferred name (exact): 62 nibbles after ADDRCK (1C5A5), the closest name before it; calls DRANGE
 1C61F:-> decompile routine of POKE
 1C624:-> parse routine of POKE
 1C629=BASIC statement POKE (XROM 01 token 40): execution
+1C69F=inferred name (exact): 118 nibbles after kw_POKE (1C629), the closest name before it; calls rd_RAMEND, CNFFND
 1C776:error 60: Illegal Access
 1C7AF:error 61: File Protect
+1C7B7=inferred name (exact): 398 nibbles after kw_POKE (1C629), the closest name before it; calls GETPR1, FILSKP
+1C7DC=inferred name (exact): 435 nibbles after kw_POKE (1C629), the closest name before it; calls FILSKP
 1C801=BASIC function ADDR$ (XROM 01 token 02): execution
 1C85F=BASIC function DTH$ (XROM 01 token 1F): execution
 1C866:goes on at 1C878, inside the instruction at 1C872 (overlapping code)
 1C869=BASIC function HTD (XROM 01 token 2D): execution
 1C9A7:poll pWCRD8
 1CB19:poll pWCRD
+1CC69=inferred name (exact): called only from FILCRD (1C879)
+1CC8A=inferred name (exact): called only from FILCRD (1C879)
+1CC9A=inferred name (exact): called only from FILCRD (1C879)
+1CCB9=inferred name (exact): called only from FILCRD (1C879)
+1CCF5=inferred name (exact): called only from FILCRD (1C879)
+1CD5A=inferred name (exact): called only from FILCRD (1C879)
+1CD9A=inferred name (exact): called only from FILCRD (1C879)
+1CDAD=inferred name (exact): the whole routine is: P= 0; LC(5) 0028A; RTN
+1CDB8=inferred name (exact): the whole routine is: A=R2; D1=A; then falls into A=R1_D0=A (1CDBE)
+1CDBE=inferred name (exact): the whole routine is: A=R1; D0=A; RTN
+1CDC6=inferred name (exact): 44 nibbles after FILCRD.sub8 (1CD9A), the closest name before it
+1CDDE=inferred name (exact): 68 nibbles after FILCRD.sub8 (1CD9A), the closest name before it; calls S1=0_FILCRD.sub9
+1CE47=inferred name (exact): called only from CHKSUM (1CDEE)
+1CE59=inferred name (exact): 18 nibbles after CHKSUM.sub1 (1CE47), the closest name before it
+1CE70=inferred name (exact): 41 nibbles after CHKSUM.sub1 (1CE47), the closest name before it; calls FILCRD.sub8.pos1
+1CE94=inferred name (exact): 77 nibbles after CHKSUM.sub1 (1CE47), the closest name before it; calls rd_2C014
+1CEA9=inferred name (high): reads 2C014 (2C014) and returns: D1=(5) 2C014; C=DAT1 S; C=C-1 S; RTN
+1CEB9=inferred name (exact): 16 nibbles after rd_2C014 (1CEA9), the closest name before it; calls CRLFND, NOSCRL, P=0_C=807_I/ODAL
+1CEDC=inferred name (exact): the whole routine is: D1=D1+ 4; then falls into D1+12_D1+16_D1+10_D1+16 (1CEDF)
+1CEDF=inferred name (exact): the whole routine is: D1=D1+ 12; then falls into D1+16_D1+10_D1+16 (1CEE2)
+1CEE2=inferred name (exact): the whole routine is: D1=D1+ 16; then falls into D1+10_D1+16 (1CEE5)
+1CEE5=inferred name (exact): the whole routine is: D1=D1+ 10; D1=D1+ 16; RTN
+1CEED=inferred name (exact): 68 nibbles after rd_2C014 (1CEA9), the closest name before it
+1CEF5=inferred name (exact): the whole routine is: B=C A; LC(3) #807; then goes to I/OAL+ (1197B)
+1CF03=inferred name (exact): the whole routine is: P= 0; LC(3) #807; then falls into I/ODAL (11A41)
+1CF11=inferred name (high): writes 2F921 (2F921) and returns: D0=(5) 2F921; A=R1; DAT0=A W; D0=D0+ 16; A=R2; DAT0=A W; RTN
+1CF67=inferred name (exact): 86 nibbles after wr_2F921 (1CF11), the closest name before it
+1CF6F=inferred name (exact): 94 nibbles after wr_2F921 (1CF11), the closest name before it; calls wr_2F921, CSLW5
+1CFB8=inferred name (exact): 12 nibbles after TRKDON (1CFAC), the closest name before it
+1CFC8=inferred name (exact): 28 nibbles after TRKDON (1CFAC), the closest name before it; calls wr_2F921, ATNCLR, R<RST2, CKSREQ.sub2.pos1, SFLAG?, MFWRN; uses 2F921
+1D039=inferred name (exact): 141 nibbles after TRKDON (1CFAC), the closest name before it; calls P=0_C=807_I/ODAL
+1D04C=inferred name (exact): called only from CRDFIL (1D21D)
+1D050=inferred name (exact): 4 nibbles after CRDFIL.sub1 (1D04C), the closest name before it; calls TRKDON.pos2, wr_KEYPTR, R<RST2, SCRLLR, RST2<R, FINDA
 1D06D:if 26 '&'
 1D072:if 2B '+'
 1D077:if 63 'c' / token ADIG3
 1D07C:end of table; falls out here when nothing matched
+1D088=inferred name (exact): the whole routine is: call wr_KEYPTR (0EF76), then RTNSC
+1D08E=inferred name (high): reads and writes 2C014 (2C014) and returns: LC(1) #C; D1=(5) 2C014; DAT1=C P; D1=D1- 2; C=DAT1 B; RTNCC
+1D0B3=inferred name (exact): 37 nibbles after upd_2C014 (1D08E), the closest name before it
+1D0BA=inferred name (exact): 44 nibbles after upd_2C014 (1D08E), the closest name before it
+1D0C1=inferred name (exact): 51 nibbles after upd_2C014 (1D08E), the closest name before it
+1D0CF=inferred name (exact): 65 nibbles after upd_2C014 (1D08E), the closest name before it
+1D0DC=inferred name (exact): the whole routine is: ST=0 1; then falls into FILCRD.sub9 (1D0DF)
+1D0DF=inferred name (exact): called only from FILCRD and its parts (FILCRD, FILCRD.sub6)
+1D0E9=inferred name (exact): 10 nibbles after FILCRD.sub9 (1D0DF), the closest name before it
+1D0F6=inferred name (exact): 23 nibbles after FILCRD.sub9 (1D0DF), the closest name before it
+1D103=inferred name (exact): called only from kw_UNPROTEC (1D728)
+1D110=inferred name (exact): 13 nibbles after kw_UNPROTEC.sub1 (1D103), the closest name before it
+1D11A=inferred name (exact): 23 nibbles after kw_UNPROTEC.sub1 (1D103), the closest name before it
+1D124=inferred name (exact): 33 nibbles after kw_UNPROTEC.sub1 (1D103), the closest name before it
+1D138=inferred name (exact): 53 nibbles after kw_UNPROTEC.sub1 (1D103), the closest name before it
+1D13E=inferred name (exact): 59 nibbles after kw_UNPROTEC.sub1 (1D103), the closest name before it; uses 2C010, TIMER1, 2E3FD
+1D1F6=inferred name (exact): 243 nibbles after kw_UNPROTEC.sub1 (1D103), the closest name before it; calls FILCRD.sub9.pos1
 1D4C9:poll pRCRD
 1D4F7:poll pCRDAB
+1D5E8=inferred name (exact): called only from CRDFIL (1D21D)
+1D6B5=inferred name (exact): 205 nibbles after CRDFIL.sub2 (1D5E8), the closest name before it
 1D70B:-> decompile routine of PROTECT
 1D710:-> parse routine of PROTECT
 1D715=BASIC statement PROTECT (XROM 01 token 44): execution
@@ -1252,7 +2382,28 @@
 1D71E:-> decompile routine of UNPROTEC
 1D723:-> parse routine of UNPROTEC
 1D728=BASIC statement UNPROTEC (XROM 01 token 59): execution
+1D913=inferred name (exact): called only from CRDFIL (1D21D)
+1D92B=inferred name (exact): called only from CRDFIL (1D21D)
+1D960=inferred name (exact): 53 nibbles after CRDFIL.sub4 (1D92B), the closest name before it; calls S1=0_FILCRD.sub9
+1DA01=inferred name (exact): called only from CRDFIL (1D21D)
+1DA4A=inferred name (exact): the whole routine is: C=0 A; C=DAT0 4; C=C+C A; RTN
+1DA54=inferred name (exact): called only from CRDFIL (1D21D)
+1DA62=inferred name (exact): 14 nibbles after CRDFIL.sub6 (1DA54), the closest name before it; calls FTYPF#, CHKSUM.sub1.pos1, rtnsxm.4
+1DAE7=inferred name (exact): the routine is the single instruction RTNSXM
+1DB2B=inferred name (exact): called only from CRDFIL (1D21D)
+1DB31=inferred name (exact): called only from CRDFIL (1D21D)
+1DB47=inferred name (exact): 22 nibbles after CRDFIL.sub8 (1DB31), the closest name before it
+1DB53=inferred name (exact): 34 nibbles after CRDFIL.sub8 (1DB31), the closest name before it
+1DB5E=inferred name (exact): 45 nibbles after CRDFIL.sub8 (1DB31), the closest name before it; calls CSRW5
+1DB9B=inferred name (exact): the whole routine is: P= 0; LC(5) 00514; RTN
 1DBA8:revision letter 'C'
+1DBAA=inferred name (exact): 121 nibbles after CRDFIL.sub8 (1DB31), the closest name before it
+1DBD2=inferred name (exact): 161 nibbles after CRDFIL.sub8 (1DB31), the closest name before it; calls FLSKPB
+1DC16=inferred name (exact): called only from CALL (18DAE)
+1DC43=inferred name (exact): called only from kw_PLIST.part1.sub2 (1AAAD)
+1DC6E=inferred name (exact): called only from CALL (18DAE)
+1DC81=inferred name (exact): called only from poll_pCALRS (196F4)
+1DC93=inferred name (exact): called only from SHUTDN.sub1 (18C98)
 1DD63=BASIC keyword table of the mainframe's XROM 01 (RENAME, POKE, CAT$ ...), 9 nibbles per token:
 1DD63=text offset from XLEXTBL text (3), execution address relative to this field (5), type (1)
 1DD6C:XROM 01 01 ACS -> 0BDE9, type F
