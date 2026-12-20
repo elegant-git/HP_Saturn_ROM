@@ -27,7 +27,7 @@ lists. The other 1,737 (15%) have names inferred by this project:
 
 | Exact | High | Medium | Low | Purpose unknown |
 |---|---|---|---|---|
-| 1,052 | 449 | 120 | 54 | 62 |
+| 1,059 | 477 | 149 | 20 | 32 |
 
 **[See the table of inferred names (CSV)](Saturn/data/inferred/hp48gx_r_inferred_names.csv)**, with the evidence
 for each. [Inferred names](#inferred-names) explains the levels and how to correct a name.
@@ -257,11 +257,18 @@ On ROM R, setup also runs **HP48LabelROM.java**.
 
 | Confidence | Count | Meaning |
 |---|---|---|
-| `exact` | 1,052 | Follows from the ROM's structure or from the routine's complete code: `ToByteMenu.key` is the key action in `ToByteMenu`, `j_SAVPTR` jumps to `SAVPTR`, `SPLITC_DIVF` does just those two. |
-| `high` | 449 | Read from the routine's complete code, or from rs1n's comment on it. |
-| `medium` | 120 | The purpose is inferred from code and callers. |
-| `low` | 54 | A guess, with `maybe_` in front of the name. |
-| `unknown` | 62 | The purpose is not known. The name only tells where it belongs: `PRINTarry.sub2`. |
+| `exact` | 1,059 | Follows from the ROM's structure or from the routine's complete code: `ToByteMenu.key` is the key action in `ToByteMenu`, `j_SAVPTR` jumps to `SAVPTR`, `SPLITC_DIVF` does just those two. |
+| `high` | 477 | Read from the routine's complete code, or from rs1n's comment on it. |
+| `medium` | 149 | The purpose is inferred from code and callers. |
+| `low` | 20 | A guess, with `maybe_` in front of the name. |
+| `unknown` | 32 | The purpose is not known. The name only tells where it belongs: `DO_F_gx.sub4`. |
+
+The names were made in passes, recorded in the `pass` column. Pass 1 named every function. Pass 2 looked at
+each unknown, low or medium name again, now that its neighbours had names; it named 30 of the 62 unknown
+ones and gave 36 others a higher confidence or a better name. Pass 3 changed only one more: the remaining unknowns are steps
+inside the statistics distributions and the polynomial root finder, plus a few short fragments; their
+neighbours are named but do not explain them. Column `based_on` lists the other inferred names a row relies
+on, so a correction can be followed to the names that depend on it.
 
 None of them has been checked by running the code. To correct one, edit the CSV in `data/inferred` of the
 installed extension and run **HP48LabelInferred.java** again (or give it the path of your own copy as a
