@@ -8,11 +8,16 @@ Disassembles and decompiles ROM code of HP calculators with the Saturn processor
 | **HP48G/GX** | Saturn machine code **and** the System RPL threads that make up most of the ROM. RPL secondaries become functions with real control flow. |
 | **HP-71B** | The operating system ROM, with HP's 868 supported entry points, system RAM, BASIC keywords and error messages named. |
 
-![HP48GX routine 5ROLL in Ghidra: listing on the left, decompiled code on the right](5ROLL.png)
+![HP48GX routine 5ROLL in Ghidra: listing on the left, decompiled code on the right](48g_5ROLL.png)
 
-*`5ROLL` from the HP48GX revision R ROM.*
+*HP48GX, ROM revision R: the routine `5ROLL`.*
 
-Two more from the same ROM, written in System RPL:
+![HP-71B cold start and interrupt routines in Ghidra: listing on the left, decompiled code on the right, script summary below](71b_COLDST.png)
+
+*HP-71B, operating system 2CDCC: the cold start `COLDST` and the interrupt routine `INTRPT`, with the
+setup script's summary in the console.*
+
+Two more from the HP48GX, written in System RPL:
 
 ```c
 /* SIN (XLIB 2 81) H:0CC */                 /* Display current menu */
