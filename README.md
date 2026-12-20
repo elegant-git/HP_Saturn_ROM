@@ -233,6 +233,29 @@ On ROM R, setup also runs **HP48LabelROM.java**.
 - It adds about 65 names from HP's list as shipped with Jazz, Mika Heiskanen's entry list and the SysRPL
   book, nearly all as second labels next to decomp48's name.
 
+### Inferred names
+
+1,737 functions of ROM R have no name in decomp48 or in HP's lists. Setup gives them one with
+**HP48LabelInferred.java**. These names are **this project's own analysis, not documentation**:
+
+- Each has the function tag **inferred** and one for its confidence, and a comment with the evidence.
+- They are all in one table,
+  [`hp48gx_r_inferred_names.csv`](Saturn/data/inferred/hp48gx_r_inferred_names.csv), with method, confidence,
+  evidence, callers and a code excerpt.
+
+| Confidence | Count | Meaning |
+|---|---|---|
+| `exact` | 1,052 | Follows from the ROM's structure or from the routine's complete code: `ToByteMenu.key` is the key action in `ToByteMenu`, `j_SAVPTR` jumps to `SAVPTR`, `SPLITC_DIVF` does just those two. |
+| `high` | 449 | Read from the routine's complete code, or from rs1n's comment on it. |
+| `medium` | 120 | The purpose is inferred from code and callers. |
+| `low` | 54 | A guess, with `maybe_` in front of most names. |
+| `unknown` | 62 | The purpose is not known. The name only tells where it belongs: `PRINTarry.sub2`. |
+
+None of them has been checked by running the code. To correct one, edit the CSV in `data/inferred` of the
+installed extension and run **HP48LabelInferred.java** again (or give it the path of your own copy as a
+script argument). Put `ok` in the `review` column for a name you have checked, or `wrong` to drop it; `review_note`
+is free text. Names you typed into Ghidra yourself are never overwritten.
+
 ### Other HP48 ROM revisions
 
 decomp48's files describe revision R. For another G/GX revision the script asks for a revision R
@@ -361,9 +384,11 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/data/languages/saturn_fields.sinc` | SLEIGH: arithmetic, tests and memory access for all nine fields (generated) |
 | `Saturn/data/languages/saturn.ldefs`, `.pspec`, `.cspec` | Language registration, processor defaults, calling conventions |
 | `Saturn/data/decomp48/` | rs1n's symbols, formats and comments for HP48GX ROM R, unmodified, with their licence |
+| `Saturn/data/inferred/` | Table of inferred HP48GX names with their evidence |
 | `Saturn/ghidra_scripts/HP48SetupROM.java` | HP48: ROM loading, symbols, RPL walker |
 | `Saturn/ghidra_scripts/HP48LabelRAM.java` | HP48: names and sizes of the RAM variables |
 | `Saturn/ghidra_scripts/HP48LabelROM.java` | HP48: extra ROM names, "supported" tags (revision R) |
+| `Saturn/ghidra_scripts/HP48LabelInferred.java` | HP48: applies the table of inferred names (revision R) |
 | `Saturn/ghidra_scripts/HP71SetupROM.java` | HP-71B: everything |
 | `Saturn/dev/gen_fields.py` | Generates `saturn_fields.sinc` |
 

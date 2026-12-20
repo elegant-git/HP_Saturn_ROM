@@ -1332,6 +1332,8 @@ public class HP48SetupROM extends GhidraScript {
 			if (rev == 'R' && dir != null) {
 				try { runScript("HP48LabelROM.java", new String[] { dir.getPath() }); }
 				catch (Exception e) { println("Extra ROM labels skipped: " + e); }
+				try { runScript("HP48LabelInferred.java"); }
+				catch (Exception e) { println("Inferred names skipped: " + e); }
 			}
 		}
 		if (dataFail + fnFail > 0) println(dataFail + " data items and " + fnFail + " functions could not be created");
