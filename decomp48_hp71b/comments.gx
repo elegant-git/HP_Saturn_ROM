@@ -1,0 +1,1277 @@
+00009:return to 001EE
+001E4:return to 09393
+002FB:poll pCLDST
+00317:poll pMNLP
+003FB:case P=0
+003FE:case P=1
+00401:case P=2
+00404:case P=3
+00407:case P=4
+0040A:case P=5
+0040D:case P=6
+00410:case P=7
+00413:case P=8
+00416:case P=9
+00419:case P=10
+0041C:case P=11
+0041F:case P=12
+005A1:poll pPWROF
+00620:poll pDSWNK
+0064A:poll pDSWKY
+0076C:poll pSREQ
+00785:revision letter 'C'
+01020:return to 01036
+01074:if 27 '''
+01079:if 28 '('
+0107E:if 29 ')'
+01083:if 26 '&'
+01088:end of table; falls out here when nothing matched
+01627:command line prompt sequence: "\x0D\x0A\x1B<\x1BR\\x1B>"
+01C5B:return to 01C72
+01C86:case P=0
+01C89:case P=1
+01C8C:case P=2
+01C8F:case P=3
+01E50:if 0D
+01E55:if 0A / token INT4
+01E5A:if 1B / token FLT3
+01E5F:if 08 / token INT6
+01E64:end of table; falls out here when nothing matched
+01F07:if 51 'Q'
+01F0C:if 4E 'N'
+01F11:if 52 'R'
+01F16:if 43 'C'
+01F1B:if 44 'D'
+01F20:if 48 'H'
+01F25:if 4A 'J'
+01F2A:if 4B 'K'
+01F2F:if 3E '>'
+01F34:if 3C '<'
+01F39:if 45 'E'
+01F3E:if 50 'P'
+01F43:if 4F 'O'
+01F48:if 25 '%'
+01F4D:if 03 / token INT11
+01F52:if 04 / token INT10
+01F57:end of table; falls out here when nothing matched
+02195:if 2F '/'
+0219A:if 9F / token PREDV
+0219F:if 30 '0'
+021A4:if A0 / token RND
+021A9:end of table; falls out here when nothing matched
+0263A:poll pPARSE
+027EE:if F5 token ELSE
+027F3:end of table; falls out here when nothing matched
+029F6=GOSUB: parse
+029F6=GOTO: parse
+02A52=RESTORE: parse
+02A6E=WAIT: parse
+02A82:if F5 token ELSE
+02A87:end of table; falls out here when nothing matched
+02AAB=BEEP: parse
+02AB6:if E0 token ON
+02ABB:if E1 token OFF
+02AC0:end of table; falls out here when nothing matched
+02AC6=DELAY: parse
+02AD8=LET: parse
+02B28=ON: parse
+02B2C:if E3 token ERROR
+02B31:if E4 token TIMER
+02B36:end of table; falls out here when nothing matched
+02B7F:if DC token GOSUB
+02B84:if DD token GOTO
+02B89:if DE token RESTORE
+02B8E:end of table; falls out here when nothing matched
+02D4E=OPTION: parse
+02D52:if E9 token BASE
+02D57:if token XFN, LEX file 01, word 06
+02D60:if token XWORD, LEX file 01, word 4C
+02D69:end of table; falls out here when nothing matched
+02D72:if D3 token DEGREES
+02D77:if D4 token RADIANS
+02D7C:end of table; falls out here when nothing matched
+02D85:if token XWORD, LEX file 01, word 3C
+02D8E:if token XFN, LEX file 01, word 42
+02D97:if token XWORD, LEX file 01, word 3D
+02DA0:if token XWORD, LEX file 01, word 1C
+02DA9:end of table; falls out here when nothing matched
+03093=DEF: parse
+03097:if E5 token KEY
+0309C:end of table; falls out here when nothing matched
+031F7=LINPUT: parse
+031FA=INPUT: parse
+03214:if F2 token IN
+03219:if F1 token COMMA
+0321E:end of table; falls out here when nothing matched
+03237=READ: parse
+0328F=INTEGER: parse
+0328F=REAL: parse
+0328F=SHORT: parse
+032BB=DIM: parse
+03318=DESTROY: parse
+0331C:if F8 token ALL
+03321:end of table; falls out here when nothing matched
+03335=TRACE: parse
+03339:if E1 token OFF
+0333E:if token XWORD, LEX file 01, word 5B
+03347:if token XWORD, LEX file 01, word 29
+03350:end of table; falls out here when nothing matched
+03365=OFF: parse
+03369:if E3 token ERROR
+0336E:if E4 token TIMER
+03373:end of table; falls out here when nothing matched
+0341D=FOR: parse
+0344B:if F6 token STEP
+03450:end of table; falls out here when nothing matched
+03455=NEXT: parse
+03467=IF: parse
+03483:if F4 token THEN
+03488:end of table; falls out here when nothing matched
+034BF:if 7C '|' / token FN
+034C4:if 0F / token LINE#
+034C9:if 22 '"'
+034CE:if 27 '''
+034D3:end of table; falls out here when nothing matched
+03548=ALL: parse
+03548=BASE: parse
+03548=ERROR: parse
+03548=IMAGE: parse
+03548=IS: parse
+03548=REM: parse
+03548=TAB: parse
+03548=TIMER: parse
+03548=USING: parse
+03568=DATA: parse
+03599=PRINT: parse
+035A4=DISP: parse
+035B9:if F1 token COMMA
+035BE:if F2 token IN
+035C3:if F7 token TAB
+035C8:end of table; falls out here when nothing matched
+0362C:if FD token USING
+03631:end of table; falls out here when nothing matched
+0375B=KEY: parse
+037B2=SUB: parse
+0389C=CALL: parse
+039C6=LR: parse
+03A03=ADD: parse
+03A0E=STAT: parse
+03A24=END: parse
+03A28:if B9 token DEF
+03A2D:if C1 token SUB
+03A32:if F8 token ALL
+03A37:end of table; falls out here when nothing matched
+03A89=PURGE: parse
+03A8C=CAT: parse
+03B0C=COPY: parse
+03B51:if F3 token TO
+03B56:end of table; falls out here when nothing matched
+03B6E=NAME: parse
+03B92=LIST: parse
+03C62=RETURN: parse
+03C7B=CFLAG: parse
+03C7B=SFLAG: parse
+03C7F:if F8 token ALL
+03C84:if token XWORD, LEX file 01, word 36
+03C8D:end of table; falls out here when nothing matched
+03D23:poll pFSPCp
+03D39:if D2 token MAIN
+03D3E:if D1 token PORT
+03D43:if D0 token CARD
+03D48:if token XWORD, LEX file 01, word 3E
+03D51:end of table; falls out here when nothing matched
+03D5B:poll pDEVCp
+03D9A=USER: parse
+03D9E:if E0 token ON
+03DA3:if E1 token OFF
+03DA8:end of table; falls out here when nothing matched
+03DB1=RUN: parse
+03EBB:if F3 token TO
+03EC0:if F8 token ALL
+03EC5:if CF token KEYS
+03ECA:if D0 token CARD
+03ECF:if token XWORD, LEX file 01, word 2E
+03ED8:end of table; falls out here when nothing matched
+03FB2=DEGREES: parse
+03FB2=PAUSE: parse
+03FB2=RADIANS: parse
+03FB2=STOP: parse
+04B31=BASIC statement FN (token 00): execution
+05216=DEF: decompile
+0526E=LET: decompile
+05280=DESTROY: decompile
+05287=DIM: decompile
+05287=INTEGER: decompile
+05287=REAL: decompile
+05287=SHORT: decompile
+0528A=NEXT: decompile
+052AA=FOR: decompile
+052C1=IF: decompile
+052CD:if 0E / token LBLRF
+052D2:if 0F / token LINE#
+052D7:if FC / token !
+052DC:end of table; falls out here when nothing matched
+052F8=END: decompile
+052FC=TRACE: decompile
+05303=DEGREES: decompile
+05303=PAUSE: decompile
+05303=RADIANS: decompile
+05303=RETURN: decompile
+05303=STOP: decompile
+05352=ALL: decompile
+05352=BASE: decompile
+05352=DATA: decompile
+05352=ERROR: decompile
+05352=IMAGE: decompile
+05352=IS: decompile
+05352=REM: decompile
+05352=TAB: decompile
+05352=TIMER: decompile
+05352=USING: decompile
+05445=INPUT: decompile
+05445=LINPUT: decompile
+05450=DISP: decompile
+05450=PRINT: decompile
+05470=ADD: decompile
+0548A=READ: decompile
+05493=DELAY: decompile
+05493=LR: decompile
+05493=WAIT: decompile
+054AF=CFLAG: decompile
+054AF=SFLAG: decompile
+054E5=NAME: decompile
+054ED=ON: decompile
+05508=RUN: decompile
+0552E=GOSUB: decompile
+0552E=GOTO: decompile
+0552E=RESTORE: decompile
+0557D=OFF: decompile
+05585=OPTION: decompile
+055E0=KEY: decompile
+05722=COPY: decompile
+05745=CAT: decompile
+05745=PURGE: decompile
+05760:if C4 / token NEXT
+05765:if CF / token KEYS
+0576A:if D0 / token CARD
+0576F:if D1 / token PORT
+05774:if D2 / token MAIN
+05779:if EF / token XWORD
+0577E:if E2 / token USER
+05783:end of table; falls out here when nothing matched
+057C9:poll pFILDC
+05839=LIST: decompile
+0584C=BEEP: decompile
+0584C=USER: decompile
+05850:if E0 / token ON
+05855:if E1 / token OFF
+0585A:end of table; falls out here when nothing matched
+0586A=SUB: decompile
+058BC=CALL: decompile
+058F2=STAT: decompile
+05C79:if B3 / token XFN
+05C7E:if 7D '}' / token ARRAY
+05C83:if 7C '|' / token FN
+05C88:if A7 / token ISUB$
+05C8D:if 7A 'z' / token CMPLX
+05C92:if AA / token LPRP
+05C97:if 7E '~' / token DMYAR
+05C9C:if B4 / token FFN
+05CA1:end of table; falls out here when nothing matched
+06422:-> decompile routine of CAT
+06427:-> parse routine of CAT
+0642C=BASIC statement CAT (token EC): execution
+064EA:if 33 '3'
+064EF:if 32 '2'
+064F4:if A2 / token ABS
+064F9:if A3 / token NUM
+064FE:if 55 'U'
+06503:if 6B 'k' / token FP
+06508:end of table; falls out here when nothing matched
+065CF:poll pCAT
+066FC:error 58: Invalid Filespec
+0695E=BASIC statement DELETE (token B7): execution
+0699B=BASIC statement AUTO (token EE): execution
+06A51:poll pLIST
+06A5F:poll pLIST2
+06A6C:-> decompile routine of LIST
+06A71:-> parse routine of LIST
+06A76=BASIC statement LIST (token BB): execution
+06C88:error 63: Invalid File Type
+06F64:-> decompile routine of RUN
+06F69:-> parse routine of RUN
+06F6E=BASIC statement RUN (token FE): execution
+07095:poll pRUNft
+07109:poll pRUNnB
+0739C=BASIC statement FETCH (token C8): execution
+07444:poll pBSCen
+074B5:-> decompile routine of LET
+074BA:-> parse routine of LET
+074BF=BASIC statement LET (token C0): execution
+0752F:poll pExcpt
+07617:poll pBSCex
+07635:-> decompile routine of END
+0763A:-> parse routine of END
+0763F=BASIC statement END (token DA): execution
+0768C:-> decompile routine of STOP
+07691:-> parse routine of STOP
+07696=BASIC statement STOP (token D9): execution
+076C8:-> decompile routine of PAUSE
+076CD:-> parse routine of PAUSE
+076D2=BASIC statement PAUSE (token D7): execution
+079B0:-> decompile routine of RESTORE
+079B5:-> parse routine of RESTORE
+079BA=BASIC statement RESTORE (token DE): execution
+079DF:-> decompile routine of GOSUB
+079E4:-> parse routine of GOSUB
+079E9=BASIC statement GOSUB (token DC): execution
+079F0:-> decompile routine of GOTO
+079F5:-> parse routine of GOTO
+079FA=BASIC statement GOTO (token DD): execution
+07C8C:if F6 / token STEP
+07C91:if B9 / token DEF
+07C96:if BA / token ENDDF
+07C9B:if C1 / token SUB
+07CA0:if C2 / token ENDSB
+07CA5:end of table; falls out here when nothing matched
+07D8D:poll pZERPG
+07DEE:-> decompile routine of USER
+07DF3:-> parse routine of USER
+07DF8=BASIC statement USER (token E2): execution
+07E27:goes on at 07E2A, inside the instruction at 07E2A (overlapping code)
+07E2A:-> decompile routine of ON
+07E2F:-> parse routine of ON
+07E34=BASIC statement ON (token E0): execution
+07F86:-> decompile routine of OFF
+07F8B:-> parse routine of OFF
+07F90=BASIC statement OFF (token E1): execution
+07FB5:goes on at 07FE2, inside the instruction at 07FE0 (overlapping code)
+08073:goes on at 08075, inside the instruction at 08074 (overlapping code)
+080E1:poll pTIMR#
+081C1:-> decompile routine of COPY
+081C6:-> parse routine of COPY
+081CB=BASIC statement COPY (token B5): execution
+08278:poll pCOPYx
+08648:error 31: Data Type
+08650:-> decompile routine of FOR
+08655:-> parse routine of FOR
+0865A=BASIC statement FOR (token C3): execution
+087E7:error 42: FOR w/o NEXT
+0883A:error 43: NEXT w/o FOR
+08842:-> decompile routine of NEXT
+08847:-> parse routine of NEXT
+0884C=BASIC statement NEXT (token C4): execution
+08A16:-> decompile routine of DATA
+08A1B:-> parse routine of DATA
+08A20=BASIC statement DATA (token C6): execution
+08A24=BASIC statement STEP (token F6): execution
+08A3E:-> decompile routine of USING
+08A43:-> parse routine of USING
+08A48=BASIC statement ALL (token F8): execution
+08A48=BASIC statement BASE (token E9): execution
+08A48=BASIC statement ERROR (token E3): execution
+08A48=BASIC statement IMAGE (token FF): execution
+08A48=BASIC statement IS (token E7): execution
+08A48=BASIC statement REM (token E6): execution
+08A48=BASIC statement TAB (token F7): execution
+08A48=BASIC statement TIMER (token E4): execution
+08A48=BASIC statement USING (token FD): execution
+08AC0:goes on at 08AC3, inside the instruction at 08AC3 (overlapping code)
+08AC3:-> decompile routine of KEY
+08AC8:-> parse routine of KEY
+08ACD=BASIC statement KEY (token E5): execution
+08AFD:error 44: RTN w/o GOSUB
+08FD6:-> decompile routine of RETURN
+08FDB:-> parse routine of RETURN
+08FE0=BASIC statement RETURN (token DB): execution
+09020:poll pRTNTp
+09083:error 23: System Error
+09177:-> decompile routine of IF
+0917C:-> parse routine of IF
+09181=BASIC statement IF (token DF): execution
+091CA=BASIC statement ELSE (token F5): execution
+091E9:if F4 / token THEN
+091EE:if FC / token !
+091F3:end of table; falls out here when nothing matched
+093CB:poll pWARN
+093F5:poll pERROR
+09471:poll pMEM
+09CBE:poll pFILXQ
+09D75:if D0 / token CARD
+09D7A:if D1 / token PORT
+09D7F:if D2 / token MAIN
+09D84:if E2 / token USER
+09D89:if EF / token XWORD
+09D8E:if C4 / token NEXT
+09D93:end of table; falls out here when nothing matched
+09F51:poll pFSPCx
+0A03F:-> decompile routine of PURGE
+0A044:-> parse routine of PURGE
+0A049=BASIC statement PURGE (token EB): execution
+0A0A3:poll pPURGE
+0A10E:poll pPRGPR
+0A2F6:poll pRNAME
+0A31A:error 59: File Exists
+0A328:-> decompile routine of NAME
+0A32D:-> parse routine of NAME
+0A332=BASIC statement NAME (token BD): execution
+0A459:error 64: Device Not Found
+0A52C=BASIC statement EDIT (token B8): execution
+0A5C0:poll pEDIT
+0A5CA:error 63: Invalid File Type
+0A9BE=BASIC function NUM (token A3): execution
+0AA4D=BASIC function UPRC$ (token AB): execution
+0AA83:revision letter 'D'
+0ABF8:-> decompile routine of SHORT
+0ABFD:-> parse routine of SHORT
+0AC02=BASIC statement INTEGER (token CA): execution
+0AC02=BASIC statement REAL (token BC): execution
+0AC02=BASIC statement SHORT (token CB): execution
+0AC06:-> decompile routine of DIM
+0AC0B:-> parse routine of DIM
+0AC10=BASIC statement DIM (token CC): execution
+0AE2D:error 50: Var Context
+0B00A:-> decompile routine of STAT
+0B00F:-> parse routine of STAT
+0B014=BASIC statement STAT (token CE): execution
+0B024:error 51: Invalid Stat Array
+0B210:-> decompile routine of DESTROY
+0B215:-> parse routine of DESTROY
+0B21A=BASIC statement DESTROY (token BE): execution
+0B660=BASIC statement NOT (token 81): execution
+0B76E=BASIC function MAXREAL (token 6C): execution
+0B7A1=BASIC function EPS (token 71): execution
+0B7AA=BASIC function INF (token 70): execution
+0B877=BASIC statement AND (token 8B): execution
+0B891=BASIC statement OR (token 8D): execution
+0B8A5=BASIC statement EXOR (token 8C): execution
+0B8D8=BASIC function SGN (token A1): execution
+0B909=BASIC function ABS (token A2): execution
+0B91F=BASIC function RES (token 7F): execution
+0BC60:poll pCMPLX
+0BDCF=BASIC function ASIN (token 99): execution
+0BDE9=BASIC function ACOS (token 9A): execution
+0BDFD=BASIC function ATAN (token 9B): execution
+0BE26=BASIC function CHR$ (token A4): execution
+0BE53=BASIC function SIN (token 96): execution
+0BE67=BASIC function COS (token 97): execution
+0BE7B=BASIC function TAN (token 98): execution
+0BE8E=BASIC function ERRN (token 76): execution
+0BED0=BASIC function ERRL (token 75): execution
+0BEEE=BASIC function EXP (token 94): execution
+0BF1B:error 11: Invalid Arg
+0BF28=BASIC function LEN (token A9): execution
+0BF4A=BASIC function LN (token 91): execution
+0BF4A=BASIC function LOG (token 90): execution
+0BF62=BASIC function LOG10 (token 93): execution
+0C000=BASIC function PI (token 79): execution
+0C104=BASIC function RMD (token 6D): execution
+0C117=BASIC function MOD (token 74): execution
+0C143=BASIC statement DIV (token 86): execution
+0C155=BASIC function DEG (token 6F): execution
+0C16F=BASIC function SQR (token 92): execution
+0C181=BASIC function RAD (token 6E): execution
+0C31F:error 34: XFN Not Found
+0DE68:-> decompile routine of ADD
+0DE6D:-> parse routine of ADD
+0DE72=BASIC statement ADD (token D5): execution
+0E2D1=BASIC function MEAN (token 9D): execution
+0E2EF=BASIC function SDEV (token 9E): execution
+0E31D=BASIC function PREDV (token 9F): execution
+0E3F2:-> decompile routine of LR
+0E3F7:-> parse routine of LR
+0E3FC=BASIC statement LR (token B6): execution
+0E6BF=BASIC function RND (token A0): execution
+0E843=BASIC function FACT (token A8): execution
+0E851=BASIC function FP (token 6B): execution
+0E862=BASIC function INT (token 9C): execution
+0E87B=BASIC function CEIL (token 72): execution
+0E894=BASIC function IP (token 6A): execution
+0E8AA=BASIC function MAX (token AD): execution
+0E8C1:goes on at 0E8C6, inside the instruction at 0E8C5 (overlapping code)
+0E935:goes on at 0E938, inside the instruction at 0E936 (overlapping code)
+0EA64:-> decompile routine of BEEP
+0EA69:-> parse routine of BEEP
+0EA6E=BASIC statement BEEP (token E8): execution
+0ED4E:-> decompile routine of WAIT
+0ED53:-> parse routine of WAIT
+0ED58=BASIC statement WAIT (token D8): execution
+0EE9C:-> decompile routine of DELAY
+0EEA1:-> parse routine of DELAY
+0EEA6=BASIC statement DELAY (token D6): execution
+0F1DD=BASIC statement THEN (token F4): execution
+0F84C:error 31: Data Type
+0FA47:-> decompile routine of TRACE
+0FA4C:-> parse routine of TRACE
+0FA51=BASIC statement TRACE (token EA): execution
+10076:poll pCURSR
+10EC4:buffer 801
+10EC7:buffer 808
+10ECA:buffer 809
+10ECD:buffer BFC
+10ED0:buffer 803
+10ED3:buffer 804
+10ED6:end of list
+10F0A:poll pCONFG
+11071:poll pFTYPE
+110EA:poll pFASCH
+11226:poll pSREC#
+11277:error 54: End of File
+113FF:poll pWRCBF
+1141F:poll pRDCBF
+11467:error 41: Chnl# Not Found
+115B5:error 63: Invalid File Type
+116DE:poll pCRT=8
+1174B:poll pCREAT
+11B1C:poll pFINDF
+11E0B:poll pDIDST
+11E6F:poll pDATLN
+12230:poll pWRCBF
+1223B:error 64: Device Not Found
+12B8D=BASIC function TIME (token 7B): execution
+12BD4=BASIC function DATE (token 77): execution
+12BFF=BASIC function TIME$ (token 95): execution
+12C3A=BASIC function DATE$ (token 78): execution
+13449:-> decompile routine of SFLAG
+1344E:-> parse routine of SFLAG
+13453=BASIC statement SFLAG (token FB): execution
+13488:-> decompile routine of CFLAG
+1348D:-> parse routine of CFLAG
+13492=BASIC statement CFLAG (token FA): execution
+137B4:-> decompile routine of OPTION
+137B9:-> parse routine of OPTION
+137BE=BASIC statement OPTION (token ED): execution
+13859:-> decompile routine of DEGREES
+1385E:-> parse routine of DEGREES
+13863=BASIC statement DEGREES (token D3): execution
+1386B:-> decompile routine of RADIANS
+13870:-> parse routine of RADIANS
+13875=BASIC statement RADIANS (token D4): execution
+13885=BASIC function INX (token B2): execution
+1388C=BASIC function UNF (token B0): execution
+13893=BASIC function OVF (token AF): execution
+1389A=BASIC function DVZ (token B1): execution
+138A1=BASIC function IVL (token AE): execution
+13A55:poll pRDNBF
+13AB2:poll pRDNBF
+13B63:poll pRDCBF
+13ED5:poll pREAD#
+13FEE:poll pEOFIL
+13FF0:error 54: End of File
+14001:return to 14015
+1400A:return to 0F5F8
+1411A:error 37: String Ovfl
+142AB:poll pPRIN#
+142DF:error 61: File Protect
+142F9:error 60: Illegal Access
+14521:error 29: Record Ovfl
+14C80:turn on the replace cursor: "\x1BR\x1B>"
+14D64:return to 14CAB
+14D6F:case P=0
+14D72:case P=1
+14D75:case P=2
+14D78:case P=3
+14D7B:case P=4
+14D7E:case P=5
+14D81:case P=6
+14D84:case P=7
+14D87:case P=8
+14D8A:case P=9
+14E1E:poll pWTKY
+14EAA:poll pKYDF
+14FE7:return to 1504E
+14FF2:if 01
+14FF7:if 03 / token INT11
+14FFC:if 0A / token INT4
+15001:if 0B / token INT3
+15006:if 0C / token INT2
+1500B:if 1A / token FLT4
+15010:end of table; falls out here when nothing matched
+153AB:revision letter 'C'
+15C2B:if 89 / token &
+15C30:if 81 / token NOT
+15C35:if F0 / token EOL
+15C3A:if 29 ')'
+15C3F:if 82 / token -
+15C44:if F1 / token COMMA
+15C49:end of table; falls out here when nothing matched
+17046:poll pTRFMx
+1737A:poll pPURGE
+17BC7:-> decompile routine of READ
+17BCC:-> parse routine of READ
+17BD1=BASIC statement READ (token C7): execution
+17C6E:error 32: No Data
+17CC8:error 31: Data Type
+17F04:-> decompile routine of PRINT
+17F09:-> parse routine of PRINT
+17F0E=BASIC statement PRINT (token CD): execution
+17F29:-> decompile routine of DISP
+17F2E:-> parse routine of DISP
+17F33=BASIC statement DISP (token C5): execution
+17F62:if F2 / token IN
+17F67:if F1 / token COMMA
+17F6C:if F7 / token TAB
+17F71:end of table; falls out here when nothing matched
+1809E:return to 08A48
+18156=BASIC function STR$ (token A6): execution
+1859D:poll pPRTIS
+185CC:poll pPRTCL
+18699:-> decompile routine of INPUT
+1869E:-> parse routine of INPUT
+186A3=BASIC statement INPUT (token C9): execution
+1872B:if 0E / token LBLRF
+18730:if 10 / token BIG
+18735:if 12 / token FLT12
+1873A:if 13 / token FLT11
+1873F:if 14 / token FLT10
+18744:if 15 / token FLT9
+18749:if 19 / token FLT5
+1874E:if 18 / token FLT6
+18753:end of table; falls out here when nothing matched
+1885D:return to 1886C
+18866:return to 0F5F8
+18BDE:-> decompile routine of LINPUT
+18BE3:-> parse routine of LINPUT
+18BE8=BASIC statement LINPUT (token BF): execution
+18D72:-> decompile routine of SUB
+18D77:-> parse routine of SUB
+18D7C=BASIC statement SUB (token C1): execution
+18DA4:-> decompile routine of CALL
+18DA9:-> parse routine of CALL
+18DAE=BASIC statement CALL (token F9): execution
+1908A:poll pCALSV
+19476:error 36: Parameter Mismatch
+196FA:poll pCALRS
+198EF:-> decompile routine of DEF
+198F4:-> parse routine of DEF
+198F9=BASIC statement DEF (token B9): execution
+1999D:error 33: FN Not Found
+19EC0:poll pFNOUT
+1A798:if DC / token GOSUB
+1A79D:if DD / token GOTO
+1A7A2:if DE / token RESTORE
+1A7A7:if E0 / token ON
+1A7AC:if CD / token PRINT
+1A7B1:if C5 / token DISP
+1A7B6:if DF / token IF
+1A7BB:if F5 / token ELSE
+1A7C0:if EF / token XWORD
+1A7C5:end of table; falls out here when nothing matched
+1A87A:poll pREN
+1AA5D:if B4 / token FFN
+1AA62:if B3 / token XFN
+1AA67:if 7C '|' / token FN
+1AA6C:if 7D '}' / token ARRAY
+1AA71:if 7E '~' / token DMYAR
+1AA76:if A7 / token ISUB$
+1AA7B:end of table; falls out here when nothing matched
+1ACA8=BASIC function KEY$ (token 73): execution
+1AD82=BASIC function VAL (token A5): execution
+1B539:if 23 '#'
+1B53E:if 20
+1B543:end of table; falls out here when nothing matched
+1B553:mask of the cases allowed here: 0000
+1B55B:if 2C ','
+1B560:if 2F '/'
+1B565:if 40 '@'
+1B56A:if 29 ')'
+1B56F:if 28 '('
+1B574:if F0 / token EOL
+1B579:end of table; falls out here when nothing matched
+1B57F:poll pIMCHR
+1B597:mask of the cases allowed here: 8C00
+1B5E1:mask of the cases allowed here: FF93
+1B5ED:mask of the cases allowed here: AC00
+1B5FE:mask of the cases allowed here: DF6E
+1B60C:mask of the cases allowed here: CF64
+1B614:mask of the cases allowed here: 9F7E
+1B61C:mask of the cases allowed here: 9FE6
+1B628:mask of the cases allowed here: 9F42
+1B63B:mask of the cases allowed here: CF40
+1B643:mask of the cases allowed here: DC92
+1B671:end of table; falls out here when nothing matched
+1B713:case P=0
+1B716:case P=1
+1B719:case P=2
+1B71C:case P=3
+1B71F:case P=4
+1B722:case P=5
+1B725:case P=6
+1B728:case P=7
+1B72B:case P=8
+1B72E:case P=9
+1B731:case P=10
+1B734:case P=11
+1B737:case P=12
+1B73A:case P=13
+1B73D:case P=14
+1B740:case P=15
+1B80C:if DE / token RESTORE
+1B811:if E0 / token ON
+1B816:if DF / token IF
+1B81B:if D8 / token WAIT
+1B820:if DC / token GOSUB
+1B825:if D9 / token STOP
+1B82A:if DA / token END
+1B82F:end of table; falls out here when nothing matched
+1B8BD:poll pIMcpi
+1B8D0:if DA / token END
+1B8D5:if DB / token RETURN
+1B8DA:if F4 / token THEN
+1B8DF:end of table; falls out here when nothing matched
+1B984:poll pIMbck
+1BADA:poll pIMXQT
+1BAF9:if 44 'D'
+1BAFE:if 5A 'Z' / token Z
+1BB03:if 41 'A'
+1BB08:if D1 / token PORT
+1BB0D:if D2 / token MAIN
+1BB12:if 58 'X'
+1BB17:if 2E '.'
+1BB1C:if 2A '*'
+1BB21:if 53 'S'
+1BB26:if 4D 'M'
+1BB2B:if 43 'C'
+1BB30:if 50 'P'
+1BB35:if F7 / token TAB
+1BB3A:if 48 'H'
+1BB3F:if 4B 'K'
+1BB44:if 45 'E'
+1BB49:if D0 / token CARD
+1BB4E:if D3 / token DEGREES
+1BB53:if EF / token XWORD
+1BB58:if F1 / token COMMA
+1BB5D:if F4 / token THEN
+1BB62:if F0 / token EOL
+1BB67:if 42 'B'
+1BB6C:if 2F '/'
+1BB71:if 52 'R'
+1BB76:if 40 '@'
+1BB7B:if D4 / token RADIANS
+1BB80:end of table; falls out here when nothing matched
+1BB93:poll pIMXCH
+1BD05:poll pIMcpw
+1BE5E:if 44 'D'
+1BE63:if D1 / token PORT
+1BE68:if 53 'S'
+1BE6D:if 58 'X'
+1BE72:if 4D 'M'
+1BE77:if D0 / token CARD
+1BE7C:if 2E '.'
+1BE81:if 43 'C'
+1BE86:if 5A 'Z' / token Z
+1BE8B:if 50 'P'
+1BE90:if 52 'R'
+1BE95:end of table; falls out here when nothing matched
+1C9A7:poll pWCRD8
+1CB19:poll pWCRD
+1D06D:if 26 '&'
+1D072:if 2B '+'
+1D077:if 63 'c' / token ADIG3
+1D07C:end of table; falls out here when nothing matched
+1D4C9:poll pRCRD
+1D4F7:poll pCRDAB
+1DBA8:revision letter 'C'
+1E59F=BASIC keyword table, 9 nibbles per token: text offset into LXTXTT (3),
+1E59F=execution address relative to this field (5), type (1)
+1E59F:00 FN -> 04B31, type 0
+1E5A8:01 -> 0F1DD, type 0
+1E5B1:02 INT12 -> 0F197, type 0
+1E5BA:03 INT11 -> 0F197, type 0
+1E5C3:04 INT10 -> 0F197, type 0
+1E5CC:05 INT9 -> 0F197, type 0
+1E5D5:06 INT8 -> 0F197, type 0
+1E5DE:07 INT7 -> 0F197, type 0
+1E5E7:08 INT6 -> 0F197, type 0
+1E5F0:09 INT5 -> 0F197, type 0
+1E5F9:0A INT4 -> 0F197, type 0
+1E602:0B INT3 -> 0F197, type 0
+1E60B:0C INT2 -> 0F197, type 0
+1E614:0D -> 0F1DD, type 0
+1E61D:0E LBLRF -> 0F1DD, type 0
+1E626:0F LINE# -> 0F1DD, type 0
+1E62F:10 BIG -> 0F1DD, type 0
+1E638:11 SMALL -> 0F1DD, type 0
+1E641:12 FLT12 -> 0F197, type 0
+1E64A:13 FLT11 -> 0F197, type 0
+1E653:14 FLT10 -> 0F197, type 0
+1E65C:15 FLT9 -> 0F197, type 0
+1E665:16 FLT8 -> 0F197, type 0
+1E66E:17 FLT7 -> 0F197, type 0
+1E677:18 FLT6 -> 0F197, type 0
+1E680:19 FLT5 -> 0F197, type 0
+1E689:1A FLT4 -> 0F197, type 0
+1E692:1B FLT3 -> 0F197, type 0
+1E69B:1C FLT2 -> 0F197, type 0
+1E6A4:1D FLT1 -> 0F197, type 0
+1E6AD:1E -> 0F1DD, type 0
+1E6B6:1F -> 0F1DD, type 0
+1E6BF:20 -> 0F1DD, type 0
+1E6C8:21 -> 0F1DD, type 0
+1E6D1:22 -> 0C1AA, type 0
+1E6DA:23 -> 0F1DD, type 0
+1E6E3:24 -> 0F1DD, type 0
+1E6EC:25 -> 0F1DD, type 0
+1E6F5:26 -> 0F1DD, type 0
+1E6FE:27 -> 0C1AA, type 0
+1E707:28 -> 0F1DD, type 0
+1E710:29 -> 0F1DD, type 0
+1E719:2A -> 0F1DD, type 0
+1E722:2B -> 0F1DD, type 0
+1E72B:2C -> 0F1DD, type 0
+1E734:2D SVAR -> 0F39C, type 0
+1E73D:2E -> 0F1DD, type 0
+1E746:2F -> 0F1DD, type 0
+1E74F:30 -> 0F208, type 0
+1E758:31 -> 0F208, type 0
+1E761:32 -> 0F208, type 0
+1E76A:33 -> 0F208, type 0
+1E773:34 -> 0F208, type 0
+1E77C:35 -> 0F208, type 0
+1E785:36 -> 0F208, type 0
+1E78E:37 -> 0F208, type 0
+1E797:38 -> 0F208, type 0
+1E7A0:39 -> 0F208, type 0
+1E7A9:3A -> 0F1DD, type 0
+1E7B2:3B -> 0F1DD, type 0
+1E7BB:3C -> 0F1DD, type 0
+1E7C4:3D -> 0F1DD, type 0
+1E7CD:3E -> 0F1DD, type 0
+1E7D6:3F -> 0F1DD, type 0
+1E7DF:40 -> 0F1DD, type 0
+1E7E8:41 -> 0F27A, type 0
+1E7F1:42 -> 0F27A, type 0
+1E7FA:43 -> 0F27A, type 0
+1E803:44 -> 0F27A, type 0
+1E80C:45 -> 0F27A, type 0
+1E815:46 -> 0F27A, type 0
+1E81E:47 -> 0F27A, type 0
+1E827:48 -> 0F27A, type 0
+1E830:49 -> 0F27A, type 0
+1E839:4A -> 0F27A, type 0
+1E842:4B -> 0F27A, type 0
+1E84B:4C -> 0F27A, type 0
+1E854:4D -> 0F27A, type 0
+1E85D:4E -> 0F27A, type 0
+1E866:4F -> 0F27A, type 0
+1E86F:50 -> 0F27A, type 0
+1E878:51 -> 0F27A, type 0
+1E881:52 -> 0F27A, type 0
+1E88A:53 -> 0F27A, type 0
+1E893:54 -> 0F27A, type 0
+1E89C:55 -> 0F27A, type 0
+1E8A5:56 -> 0F27A, type 0
+1E8AE:57 -> 0F27A, type 0
+1E8B7:58 -> 0F27A, type 0
+1E8C0:59 -> 0F27A, type 0
+1E8C9:5A Z -> 0F27A, type 0
+1E8D2:5B -> 0F1DD, type 0
+1E8DB:5C -> 0F1DD, type 0
+1E8E4:5D -> 0F1DD, type 0
+1E8ED:5E -> 0F1DD, type 0
+1E8F6:5F -> 0F1DD, type 0
+1E8FF:60 ADIG0 -> 0F276, type 0
+1E908:61 ADIG1 -> 0F276, type 0
+1E911:62 ADIG2 -> 0F276, type 0
+1E91A:63 ADIG3 -> 0F276, type 0
+1E923:64 ADIG4 -> 0F276, type 0
+1E92C:65 ADIG5 -> 0F276, type 0
+1E935:66 ADIG6 -> 0F276, type 0
+1E93E:67 ADIG7 -> 0F276, type 0
+1E947:68 ADIG8 -> 0F276, type 0
+1E950:69 ADIG9 -> 0F276, type 0
+1E959:6A IP -> 0E894, type F
+1E962:6B FP -> 0E851, type F
+1E96B:6C MAXREAL -> 0B76E, type F
+1E974:6D RMD -> 0C104, type F
+1E97D:6E RAD -> 0C181, type F
+1E986:6F DEG -> 0C155, type F
+1E98F:70 INF -> 0B7AA, type F
+1E998:71 EPS -> 0B7A1, type F
+1E9A1:72 CEIL -> 0E87B, type F
+1E9AA:73 KEY$ -> 1ACA8, type F
+1E9B3:74 MOD -> 0C117, type F
+1E9BC:75 ERRL -> 0BED0, type F
+1E9C5:76 ERRN -> 0BE8E, type F
+1E9CE:77 DATE -> 12BD4, type F
+1E9D7:78 DATE$ -> 12C3A, type F
+1E9E0:79 PI -> 0C000, type F
+1E9E9:7A CMPLX -> 0BC1C, type F
+1E9F2:7B TIME -> 12B8D, type F
+1E9FB:7C FN -> 199BE, type 0
+1EA04:7D ARRAY -> 0BADD, type 0
+1EA0D:7E DMYAR -> 0BBB2, type 0
+1EA16:7F RES -> 0B91F, type F
+1EA1F:80 ^ -> 0B63B, type 0
+1EA28:81 NOT -> 0B660, type 0
+1EA31:82 - -> 0B650, type 0
+1EA3A:83 * -> 0B672, type 0
+1EA43:84 / -> 0B685, type 0
+1EA4C:85 % -> 0B698, type 0
+1EA55:86 DIV -> 0C143, type 0
+1EA5E:87 + -> 0B6BC, type 0
+1EA67:88 -> 1EA6A, type 0
+1EA70:89 & -> 0B6CF, type 0
+1EA79:8A RELOP -> 0B7C5, type 0
+1EA82:8B AND -> 0B877, type 0
+1EA8B:8C EXOR -> 0B8A5, type 0
+1EA94:8D OR -> 0B891, type 0
+1EA9D:8E -> 0F23C, type 0
+1EAA6:8F -> 0F23C, type 0
+1EAAF:90 LOG -> 0BF4A, type F
+1EAB8:91 LN -> 0BF4A, type F
+1EAC1:92 SQR -> 0C16F, type F
+1EACA:93 LOG10 -> 0BF62, type F
+1EAD3:94 EXP -> 0BEEE, type F
+1EADC:95 TIME$ -> 12BFF, type F
+1EAE5:96 SIN -> 0BE53, type F
+1EAEE:97 COS -> 0BE67, type F
+1EAF7:98 TAN -> 0BE7B, type F
+1EB00:99 ASIN -> 0BDCF, type F
+1EB09:9A ACOS -> 0BDE9, type F
+1EB12:9B ATAN -> 0BDFD, type F
+1EB1B:9C INT -> 0E862, type F
+1EB24:9D MEAN -> 0E2D1, type F
+1EB2D:9E SDEV -> 0E2EF, type F
+1EB36:9F PREDV -> 0E31D, type F
+1EB3F:A0 RND -> 0E6BF, type F
+1EB48:A1 SGN -> 0B8D8, type F
+1EB51:A2 ABS -> 0B909, type F
+1EB5A:A3 NUM -> 0A9BE, type F
+1EB63:A4 CHR$ -> 0BE26, type F
+1EB6C:A5 VAL -> 1AD82, type F
+1EB75:A6 STR$ -> 18156, type F
+1EB7E:A7 ISUB$ -> 0C1FC, type F
+1EB87:A8 FACT -> 0E843, type F
+1EB90:A9 LEN -> 0BF28, type F
+1EB99:AA LPRP -> 0F23C, type F
+1EBA2:AB UPRC$ -> 0AA4D, type F
+1EBAB:AC MIN -> 0E8C5, type F
+1EBB4:AD MAX -> 0E8AA, type F
+1EBBD:AE IVL -> 138A1, type F
+1EBC6:AF OVF -> 13893, type F
+1EBCF:B0 UNF -> 1388C, type F
+1EBD8:B1 DVZ -> 1389A, type F
+1EBE1:B2 INX -> 13885, type F
+1EBEA:B3 XFN -> 0C2E5, type F
+1EBF3:B4 FFN -> 0C2E5, type F
+1EBFC:B5 COPY -> 081CB, type D
+1EC05:B6 LR -> 0E3FC, type D
+1EC0E:B7 DELETE -> 0695E, type 7
+1EC17:B8 EDIT -> 0A52C, type 7
+1EC20:B9 DEF -> 198F9, type D
+1EC29:BA ENDDF -> 19EAC, type 0
+1EC32:BB LIST -> 06A76, type D
+1EC3B:BC REAL -> 0AC02, type D
+1EC44:BD NAME -> 0A332, type D
+1EC4D:BE DESTROY -> 0B21A, type D
+1EC56:BF LINPUT -> 18BE8, type D
+1EC5F:C0 LET -> 074BF, type D
+1EC68:C1 SUB -> 18D7C, type 8
+1EC71:C2 ENDSB -> 195A8, type 0
+1EC7A:C3 FOR -> 0865A, type 9
+1EC83:C4 NEXT -> 0884C, type 9
+1EC8C:C5 DISP -> 17F33, type D
+1EC95:C6 DATA -> 08A20, type 8
+1EC9E:C7 READ -> 17BD1, type D
+1ECA7:C8 FETCH -> 0739C, type 7
+1ECB0:C9 INPUT -> 186A3, type D
+1ECB9:CA INTEGER -> 0AC02, type D
+1ECC2:CB SHORT -> 0AC02, type D
+1ECCB:CC DIM -> 0AC10, type D
+1ECD4:CD PRINT -> 17F0E, type D
+1ECDD:CE STAT -> 0B014, type D
+1ECE6:CF KEYS -> 1ECE9, type 0
+1ECEF:D0 CARD -> 1ECF2, type 0
+1ECF8:D1 PORT -> 1ECFB, type 0
+1ED01:D2 MAIN -> 1ED04, type 0
+1ED0A:D3 DEGREES -> 13863, type D
+1ED13:D4 RADIANS -> 13875, type D
+1ED1C:D5 ADD -> 0DE72, type D
+1ED25:D6 DELAY -> 0EEA6, type D
+1ED2E:D7 PAUSE -> 076D2, type C
+1ED37:D8 WAIT -> 0ED58, type D
+1ED40:D9 STOP -> 07696, type D
+1ED49:DA END -> 0763F, type D
+1ED52:DB RETURN -> 08FE0, type D
+1ED5B:DC GOSUB -> 079E9, type D
+1ED64:DD GOTO -> 079FA, type D
+1ED6D:DE RESTORE -> 079BA, type D
+1ED76:DF IF -> 09181, type D
+1ED7F:E0 ON -> 07E34, type D
+1ED88:E1 OFF -> 07F90, type D
+1ED91:E2 USER -> 07DF8, type D
+1ED9A:E3 ERROR -> 08A48, type 0
+1EDA3:E4 TIMER -> 08A48, type 0
+1EDAC:E5 KEY -> 08ACD, type D
+1EDB5:E6 REM -> 08A48, type D
+1EDBE:E7 IS -> 08A48, type 0
+1EDC7:E8 BEEP -> 0EA6E, type D
+1EDD0:E9 BASE -> 08A48, type 0
+1EDD9:EA TRACE -> 0FA51, type D
+1EDE2:EB PURGE -> 0A049, type D
+1EDEB:EC CAT -> 0642C, type D
+1EDF4:ED OPTION -> 137BE, type D
+1EDFD:EE AUTO -> 0699B, type 7
+1EE06:EF XWORD -> 08116, type D
+1EE0F:F0 EOL -> 0F1DD, type 0
+1EE18:F1 COMMA -> 0F1DD, type 0
+1EE21:F2 IN -> 0F1DD, type 0
+1EE2A:F3 TO -> 1EE2D, type 0
+1EE33:F4 THEN -> 0F1DD, type 0
+1EE3C:F5 ELSE -> 091CA, type 0
+1EE45:F6 STEP -> 08A24, type 0
+1EE4E:F7 TAB -> 08A48, type 0
+1EE57:F8 ALL -> 08A48, type 0
+1EE60:F9 CALL -> 18DAE, type D
+1EE69:FA CFLAG -> 13492, type D
+1EE72:FB SFLAG -> 13453, type D
+1EE7B:FC ! -> 08A48, type 0
+1EE84:FD USING -> 08A48, type 0
+1EE8D:FE RUN -> 06F6E, type D
+1EE96:FF IMAGE -> 08A48, type 8
+1EE9F=BASIC keyword text: 2n-1 (1), n characters, token (2)
+1EE9F:"ABS" token A2
+1EEA8:"ACOS" token 9A
+1EEB3:"ADD" token D5
+1EEBC:"ALL" token F8
+1EEC5:"AND" token 8B
+1EECE:"ASIN" token 99
+1EED9:"ATAN" token 9B
+1EEE4:"AUTO" token EE
+1EEEF:"BASE" token E9
+1EEFA:"BEEP" token E8
+1EF05:"CALL" token F9
+1EF10:"CARD" token D0
+1EF1B:"CAT" token EC
+1EF24:"CEIL" token 72
+1EF2F:"CFLAG" token FA
+1EF3C:"CHR$" token A4
+1EF47:"COPY" token B5
+1EF52:"COS" token 97
+1EF5B:"DATA" token C6
+1EF66:"DATE$" token 78
+1EF73:"DATE" token 77
+1EF7E:"DEF" token B9
+1EF87:"DEGREES" token D3
+1EF98:"DEG" token 6F
+1EFA1:"DELAY" token D6
+1EFAE:"DELETE" token B7
+1EFBD:"DESTROY" token BE
+1EFCE:"DIM" token CC
+1EFD7:"DISP" token C5
+1EFE2:"DIV" token 86
+1EFEB:"DVZ" token B1
+1EFF4:"EDIT" token B8
+1EFFF:"ELSE" token F5
+1F00A:"END" token DA
+1F013:"EPS" token 71
+1F01C:"ERRL" token 75
+1F027:"ERRN" token 76
+1F032:"ERROR" token E3
+1F03F:"EXOR" token 8C
+1F04A:"EXP" token 94
+1F053:"FACT" token A8
+1F05E:"FETCH" token C8
+1F06B:"FN" token 00
+1F072:"FOR" token C3
+1F07B:"FP" token 6B
+1F082:"GOSUB" token DC
+1F08F:"GOTO" token DD
+1F09A:"GO" token 00
+1F0A1:"IF" token DF
+1F0A8:"IMAGE" token FF
+1F0B5:"INF" token 70
+1F0BE:"INPUT" token C9
+1F0CB:"INTEGER" token CA
+1F0DC:"INT" token 9C
+1F0E5:"INX" token B2
+1F0EE:"IP" token 6A
+1F0F5:"IS" token E7
+1F0FC:"IVL" token AE
+1F105:"KEY$" token 73
+1F110:"KEYS" token CF
+1F11B:"KEY" token E5
+1F124:"LEN" token A9
+1F12D:"LET" token C0
+1F136:"LINPUT" token BF
+1F145:"LIST" token BB
+1F150:"LN" token 91
+1F157:"LOG10" token 93
+1F164:"LOG" token 90
+1F16D:"LR" token B6
+1F174:"MAIN" token D2
+1F17F:"MAXREAL" token 6C
+1F190:"MAX" token AD
+1F199:"MEAN" token 9D
+1F1A4:"MIN" token AC
+1F1AD:"MOD" token 74
+1F1B6:"NAME" token BD
+1F1C1:"NEXT" token C4
+1F1CC:"NOT" token 81
+1F1D5:"NUM" token A3
+1F1DE:"OFF" token E1
+1F1E7:"ON" token E0
+1F1EE:"OPTION" token ED
+1F1FD:"OR" token 8D
+1F204:"OVF" token AF
+1F20D:"PAUSE" token D7
+1F21A:"PI" token 79
+1F221:"PORT" token D1
+1F22C:"PREDV" token 9F
+1F239:"PRINT" token CD
+1F246:"PURGE" token EB
+1F253:"RADIANS" token D4
+1F264:"RAD" token 6E
+1F26D:"READ" token C7
+1F278:"REAL" token BC
+1F283:"REM" token E6
+1F28C:"RESTORE" token DE
+1F29D:"RES" token 7F
+1F2A6:"RETURN" token DB
+1F2B5:"RMD" token 6D
+1F2BE:"RND" token A0
+1F2C7:"RUN" token FE
+1F2D0:"SDEV" token 9E
+1F2DB:"SFLAG" token FB
+1F2E8:"SGN" token A1
+1F2F1:"SHORT" token CB
+1F2FE:"SIN" token 96
+1F307:"SQR" token 92
+1F310:"STAT" token CE
+1F31B:"STEP" token F6
+1F326:"STOP" token D9
+1F331:"STR$" token A6
+1F33C:"SUB" token C1
+1F345:"TAB" token F7
+1F34E:"TAN" token 98
+1F357:"THEN" token F4
+1F362:"TIME$" token 95
+1F36F:"TIMER" token E4
+1F37C:"TIME" token 7B
+1F387:"TO" token F3
+1F38E:"TRACE" token EA
+1F39B:"UNF" token B0
+1F3A4:"UPRC$" token AB
+1F3B1:"USER" token E2
+1F3BC:"USING" token FD
+1F3C9:"VAL" token A5
+1F3D2:"WAIT" token D8
+1F3DD:end of keyword text
+1F3EA=System messages: length (2), number (2), text in coded pieces
+1F3EA:0: ""
+1F3EF:1: "Underflow"
+1F407:2: "Overflow"
+1F41D:3: "EXPONENT(0)"
+1F439:4: "TAN=Inf"
+1F44A:5: "0^neg"
+1F45A:6: "0^0"
+1F466:7: "0/0"
+1F472:8: "/Zero"
+1F482:9: "Neg^Non-int"
+1F49E:10: "SQR(neg)"
+1F4B4:11: "Invalid Arg"
+1F4C3:12: "LOG(0)"
+1F4D5:13: "LOG(neg)"
+1F4EB:14: "Inf/Inf"
+1F4F9:15: "Inf-Inf"
+1F507:16: "Inf*0"
+1F514:17: "1^Inf"
+1F521:18: "Inf^0"
+1F52E:19: "Signaled Op"
+1F54A:20: "Unordered"
+1F562:21: "Inexact"
+1F576:22: "Low Battery"
+1F592:23: "System Error"
+1F5B1:24: "Insufficient Memory"
+1F5DE:25: "Module Pulled"
+1F5FA:26: "Configuration"
+1F61B:27: "Invalid AF"
+1F628:28: "Subscript"
+1F640:29: "Record Ovfl"
+1F655:30: "Stmt Not Found"
+1F666:31: "Data Type"
+1F67E:32: "No Data"
+1F692:33: "FN Not Found"
+1F69F:34: "XFN Not Found"
+1F6AA:35: "XWORD Not Found"
+1F6BD:36: "Parameter Mismatch"
+1F6E8:37: "String Ovfl"
+1F6FD:38: "Numeric Input"
+1F714:39: "Too Many Inputs"
+1F72B:40: "Too Few Inputs"
+1F740:41: "Chnl# Not Found"
+1F753:42: "FOR w/o NEXT"
+1F76B:43: "NEXT w/o FOR"
+1F783:44: "RTN w/o GOSUB"
+1F79D:45: "Invalid IMAGE"
+1F7B0:46: "Invalid USING"
+1F7C3:47: "IMAGE Ovfl"
+1F7D6:48: "Invalid TAB"
+1F7E5:49: "Sub Not Found"
+1F7F4:50: "Var Context"
+1F805:51: "Invalid Stat Array"
+1F81A:52: "Invalid Statistic"
+1F82D:53: "Invalid Stat Op"
+1F83C:54: "End of File"
+1F853:55: "Invalid Transform"
+1F85E:56: "Transform Failed"
+1F875:57: "File Not Found"
+1F880:58: "Invalid Filespec"
+1F894:59: "File Exists"
+1F8AB:60: "Illegal Access"
+1F8C0:61: "File Protect"
+1F8CB:62: "File Open"
+1F8DE:63: "Invalid File Type"
+1F8F4:64: "Device Not Found"
+1F909:65: "Line Too Long"
+1F925:66: "Write Protected"
+1F93D:67: "Not This File"
+1F958:68: "Verify Fail"
+1F974:69: "Unknown Card"
+1F993:70: "R/W Error"
+1F9AB:71: "Too Fast"
+1F9BC:72: "Too Slow"
+1F9CD:73: "Wrong Name"
+1F9E7:74: "File Too Big"
+1F9FC:75: "Syntax"
+1FA0E:76: ") Expected"
+1FA19:77: "Quote Expected"
+1FA2C:78: "Excess Chars"
+1FA4B:79: "Illegal Context"
+1FA56:80: "Invalid Expr"
+1FA67:81: "Invalid Parm"
+1FA78:82: "Missing Parm"
+1FA97:83: "Invalid Var"
+1FAA6:84: "Precedence"
+1FAC0:85: "Invalid Key"
+1FACF:86: "Operand Expected"
+1FAE6:87: "Operator Expected"
+1FAFF:88: "TFM WRN L<\x02>\xF3\xC1\x0BYn\xEF\xF7<\xA1\xE5\xF6"
+1FB1E:89: "Pull <#><f> /l\x81\x7F P"
+1FB29:90: "Pull Card"
+1FB3C:91: "Wrt: Align then ENDLN"
+1FB4B:92: "Vfy: Align then ENDLN"
+1FB5A:93: "Read: Align then ENDLN"
+1FB6B:94: "Prot: Align then ENDLN"
+1FB7C:95: "Unpr: Align then ENDLN"
+1FB8D:96: "Cat: Align then ENDLN"
+1FB9C:97: "Trk <3>\xF4\xE6V\xC6\x16"
+1FBB5:229: " (trk <#><f> /l\x81\x7F P)"
+1FBCB:230: "Illegal "
+1FBE1:231: " Expected"
+1FBF9:232: " Not Found"
+1FC13:233: "Context"
+1FC27:234: "File"
+1FC35:235: " w/o "
+1FC45:236: "Invalid "
+1FC5B:237: "Invalid Stat"
+1FC6C:239: "Too "
+1FC7A:240: ": Align then ENDLN"
+1FCA5:241: "Transform"
+1FCBD:243: "Inf"
+1FCC9:244: " Input"
+1FCDB:245: " Ovfl"
+1FCEB:246: "Pull"
+1FCF9:247: " <#><f> /l\x81\x7F P"
+1FD0C:248: " Protect"

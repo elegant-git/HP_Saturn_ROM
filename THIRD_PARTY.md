@@ -27,6 +27,7 @@ Notes:
 Names and addresses in the scripts were taken from:
 
 - *HP71 Entry Points* (`hp71ep.a`): HP's supported entry points, RAM and I/O locations of the HP-71B
+  (also in `decomp48_hp71b/`)
 - HP's supported HP48 entry list, as shipped with Jazz 6.8 by Mika Heiskanen and Jan Brittenson
 - Mika Heiskanen's sorted HP48 entry list
 - Jim Donnelly, *An Introduction to HP 48 System RPL and Assembly Language Programming*

@@ -267,7 +267,8 @@ as data with references, not as a `switch`, and their targets are separate funct
 
 The HP-71B part does not use decomp48's files or engine. Its ROM is machine code without System RPL, so
 there are no object prologues or format entries to look up: the script traces the code from the entry
-points and from the ROM's own tables.
+points and from the ROM's own tables. The other way round works: [`decomp48_hp71b`](decomp48_hp71b) has
+the results as decomp48 files, so that decomp48 can list the HP-71B ROM.
 
 Without the GUI: see [Headless use](#headless-use).
 
@@ -355,6 +356,7 @@ like C but drops results left in registers other than A, so use it only for sing
 |---|---|
 | `ghidra_Saturn.zip` | The installable extension, built from the files below |
 | `build.py` | Builds the zip: `python build.py` |
+| `decomp48_hp71b/` | HP-71B symbols, formats and comments for rs1n's decomp48, exported from this project's results |
 | `Saturn/data/languages/saturn.slaspec` | SLEIGH: registers, branches, system instructions, RPL elements |
 | `Saturn/data/languages/saturn_fields.sinc` | SLEIGH: arithmetic, tests and memory access for all nine fields (generated) |
 | `Saturn/data/languages/saturn.ldefs`, `.pspec`, `.cspec` | Language registration, processor defaults, calling conventions |
