@@ -297,6 +297,7 @@ public class HP71SetupROM extends GhidraScript {
 	Set<Integer> noret = new TreeSet<>(), always = new TreeSet<>(), calls = new TreeSet<>(), starts = new TreeSet<>(), bad = new TreeSet<>();
 	TreeMap<Integer, Integer> inside = new TreeMap<>();		// instruction -> target in the middle of another one
 	Set<Integer> cut = new TreeSet<>();				// branches land here, so a jump table must end before it
+	TreeMap<Integer, Integer> pushed = new TreeMap<>(), returns = new TreeMap<>();	// RSTK=C, return -> known address
 	int[] own = new int[END];					// start+1 of the instruction or data that owns a nibble
 	Set<Integer> polls, words, finds, jumps, gotos, ids, masks, stops;
 
@@ -336,7 +337,7 @@ public class HP71SetupROM extends GhidraScript {
 				continue;
 			}
 			int[] w = work.pop();
-			int a = w[0], from = w[1], cy = -1;
+			int a = w[0], from = w[1], cy = -1, loaded = -1, top = -1;	// loaded: address in C; top: address put on the return stack
 			while (true) {
 				if (a < 0 || a >= END - 8) { if (a != END) bad.add(a); break; }
 				if (insns.containsKey(a)) break;
@@ -359,7 +360,15 @@ public class HP71SetupROM extends GhidraScript {
 				int src = a;
 				from = a;
 				a += len;
-				if (i.kind == 'e') break;
+				// LC(5) address, RSTK=C puts a place to go on at on the return stack; a return then jumps there
+				if (nib[src] == 3) loaded = nib[src + 1] == 4 ? val(src + 2, 5) : -1;
+				else if (nib[src] == 0 && nib[src + 1] == 6) {
+					top = loaded > 0xFF && loaded < END - 8 ? loaded : -1;
+					if (top >= 0) { pushed.put(src, top); work.push(new int[] { top, -1 }); }
+				}
+				else if (nib[src] == 0 && nib[src + 1] == 7) top = -1;
+				else if (nib[src] != 2 && !(nib[src] == 8 && (nib[src + 1] == 4 || nib[src + 1] == 5 || nib[src + 1] == 0 && nib[src + 2] == 8))) loaded = -1;
+				if (i.kind == 'e') { if (t < 0 && top >= 0 && nib[src] == 0) returns.put(src, top); break; }
 				if (i.kind != 'C') continue;
 				calls.add(t);
 				int r = reader(t);
@@ -564,6 +573,17 @@ public class HP71SetupROM extends GhidraScript {
 			lst.setComment(at(m.getKey()), CommentType.EOL, String.format("goes on at %05X, inside the instruction at %05X (overlapping code)", m.getValue(), own[m.getValue()] - 1));
 	}
 
+	/** Addresses put on the return stack: say so, and name the unnamed ones after the routine they continue. */
+	void continuations() {
+		for (Map.Entry<Integer, Integer> m : pushed.entrySet()) {
+			int a = m.getKey(), t = m.getValue();
+			lst.setComment(at(a), CommentType.EOL, String.format("return to %05X", t));
+			rm.addMemoryReference(at(a), at(t), RefType.DATA, SourceType.ANALYSIS, Reference.MNEMONIC);
+			Integer e = entry.floorKey(a);
+			if (e != null && a - e < 0x20 && !entry.containsKey(t) && !keyword.containsKey(t) && currentProgram.getSymbolTable().getSymbol(entry.get(e).get(0) + "_cont", at(t), null) == null) label(t, entry.get(e).get(0) + "_cont", true);
+		}
+	}
+
 	/** LC(n) before a jump to an error exit: show the message. */
 	int errors() {
 		Set<Integer> exits = new HashSet<>();
@@ -645,6 +665,13 @@ public class HP71SetupROM extends GhidraScript {
 	void flow(Set<Integer> functions) throws Exception {
 		for (int a : skip.keySet()) { Instruction i = lst.getInstructionAt(at(a)); if (i != null) i.setFallThrough(at(skip.get(a))); }
 		for (int a : noret) { Instruction i = lst.getInstructionAt(at(a)); if (i != null) i.setFlowOverride(FlowOverride.CALL_RETURN); }
+		// a return to an address just put on the return stack is a tail call as well
+		for (Map.Entry<Integer, Integer> m : returns.entrySet()) {
+			Instruction i = lst.getInstructionAt(at(m.getKey()));
+			if (i == null) continue;
+			i.setFlowOverride(FlowOverride.CALL_RETURN);
+			rm.addMemoryReference(at(m.getKey()), at(m.getValue()), RefType.COMPUTED_CALL, SourceType.ANALYSIS, Reference.MNEMONIC);
+		}
 		// GOLONG/GOVLNG to another routine is a tail call
 		for (int a : insns.keySet()) {
 			Ins k = decode(a);
@@ -740,7 +767,7 @@ public class HP71SetupROM extends GhidraScript {
 		trace(seeds);
 		for (int pass = 0, n = 0; pass < 5 && cut.size() > n; pass++) {	// again, with the jump tables cut where code was found
 			n = cut.size();
-			for (Collection<Integer> c : List.of(insns.keySet(), data.keySet(), skip.keySet(), noret, always, calls, starts, bad, inside.keySet())) c.clear();
+			for (Collection<Integer> c : List.of(insns.keySet(), data.keySet(), skip.keySet(), noret, always, calls, starts, bad, inside.keySet(), pushed.keySet(), returns.keySet())) c.clear();
 			Arrays.fill(own, 0);
 			fixed(tables);
 			trace(seeds);
@@ -750,10 +777,12 @@ public class HP71SetupROM extends GhidraScript {
 		disassembleAll();
 		makeData();
 		names();
+		continuations();
 		int err = errors(), refs = pointers();
 		TreeSet<Integer> fn = new TreeSet<>();
 		for (int s : seeds) fn.add(s);
 		for (int s : calls) if (insns.containsKey(s)) fn.add(s);
+		for (int s : pushed.values()) if (insns.containsKey(s)) fn.add(s);
 		flow(fn);
 		monitor.initialize(fn.size(), "Creating functions");
 		for (int a : fn) { monitor.increment(); function(a); }

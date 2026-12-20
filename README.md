@@ -1,6 +1,7 @@
 # Saturn: HP48 and HP-71B processor module for Ghidra
 
-Disassembles and decompiles ROM code of HP calculators with the Saturn processor in
+Disassembles and decompiles ROM code of HP calculators with the
+[HP Saturn](https://en.wikipedia.org/wiki/HP_Saturn) processor in
 [Ghidra](https://github.com/NationalSecurityAgency/ghidra).
 
 | Calculator | What you get |
@@ -17,7 +18,14 @@ Disassembles and decompiles ROM code of HP calculators with the Saturn processor
 *HP-71B, operating system 2CDCC: the cold start `COLDST` and the interrupt routine `INTRPT`, with the
 setup script's summary in the console.*
 
-Two more from the HP48GX, written in System RPL:
+No ROM images are included. You need a dump of your own calculator's ROM.
+
+## Decompiled code
+
+All of this is the decompiler's own output; only the `...` mark cuts. [Reading the
+output](#reading-the-output) explains the notation.
+
+### HP48GX: System RPL
 
 ```c
 /* SIN (XLIB 2 81) H:0CC */                 /* Display current menu */
@@ -37,7 +45,135 @@ void __rpl xSIN(void)                       void __rpl DispMenu.1(void)
   ...
 ```
 
-No ROM images are included. You need a dump of your own calculator's ROM.
+Storing a library or backup in port 0, with its two `?SKIP` conditions:
+
+```c
+/* Store to port0 (1:LIB/BAK) Does NEWOB & memory check */
+
+void __rpl XSTOp0OB(void)
+
+{
+  bool bVar1;
+  
+  GARBAGE();
+  FREEINTEMP?();
+  bVar1 = ?SKIP();
+  if (bVar1) {
+    TOTEMPOB();
+  }
+  romproom();
+  MEM();
+  #<();
+  bVar1 = ?SKIP();
+  if (bVar1) {
+    SETMEMERR();
+  }
+  freeCFGcode();
+  return;
+}
+```
+
+### HP48GX: machine code
+
+The carry flag is the return value, here 1 (set) if the block is larger than 100h nibbles:
+
+```c
+undefined1 BubbleUp(void)
+
+{
+  uint uVar1;
+  
+  uVar1 = C;
+  A = C;
+  C = 0x100;
+  if (uVar1 < 0x101) {
+    nUnCover4K();
+    C = (uint)(&IRAMBUFF + A) & 0xfffff;
+    D1 = C;
+    D1ADJ();
+    D0 = D0 + A & 0xfffff;
+    C = A;
+    MOVEUP();
+    CoverUp();
+    AllowIntr();
+    return 0;
+  }
+  return 1;
+}
+```
+
+### HP-71B: a BASIC function
+
+`UPRC$` pops the string, converts it character by character and goes back to the expression evaluator:
+
+```c
+/* BASIC function UPRC$ (token AB): execution */
+
+void kw_UPRC$(void)
+
+{
+  undefined2 uVar1;
+  bool bVar2;
+  
+  C = D1;
+  D = D1;
+  POP1S();
+  B = A >> 1;
+  B_hi = 0;
+  B_s = 0;
+  while (bVar2 = B != 0, B = B - 1 & 0xfffff, bVar2) {
+    CNVUCR();
+    uVar1 = nib_unpack((undefined1)A);
+    *D1 = uVar1;
+    D1 = D1 + 1;
+  }
+  C = D;
+  D1 = D;
+  EXPR();
+  return;
+}
+```
+
+### HP-71B: system code
+
+The cold start puts an address on the return stack and "returns" to it. The setup script follows that:
+
+```c
+void COLDST(void)                           void COLDST_cont(void)
+{                                           {
+  C = COLDST_cont;                            ...
+  rti();                                      WIPOUT();
+  COLDST_cont();                              DSPRST();
+  return;                                     LCDINI();
+}                                             ...
+                                              CONF();
+                                              ...
+```
+
+Moving the cursor right a given number of places, stopping early when `CURSRR` returns with carry set:
+
+```c
+void CURSRT(void)
+
+{
+  bool bVar1;
+  char cVar2;
+  
+  D1 = C;
+  CURSFL();
+  do {
+    bVar1 = D1 == 0;
+    D1 = D1 - 1;
+    if (bVar1) {
+      return;
+    }
+    cVar2 = CURSRR();
+  } while (cVar2 == '\0');
+  C = C & 0xfff00 | 0x3c;
+  ESCSEQ();
+  return;
+}
+```
 
 ## Requirements
 
@@ -74,12 +210,7 @@ To skip the question, copy decomp48's three `.gx` files into `data/decomp48` of 
 Auto-analysis is not needed. If you run it, keep the analyzers the script switched off switched off:
 Ghidra's guesses about non-returning functions and address tables wreck threaded code.
 
-Headless:
-
-```
-analyzeHeadless <projdir> HP48 -import gxrom-r -processor Saturn:LE:32:HP48 -noanalysis \
-    -postScript HP48SetupROM.java <decomp48>/data
-```
+Without the GUI: see [Headless use](#headless-use).
 
 ### RAM variables
 
@@ -127,18 +258,58 @@ HP's supported entry points, which do not move, but leaves out keywords and mess
 | `poll pCAT` after a call to `POLL` | The poll number stored behind the call. |
 | `if F5 token ELSE` after `WRDSCN` or `FINDA` | One line of a branch table stored behind the call, with a reference to its target. |
 | `error 43: NEXT w/o FOR` | The message a routine is about to report, read from the ROM's message table. |
+| `return to 001EE` | The address is put on the return stack, and the next return goes there. `COLDST_cont` is such a continuation. |
 | `goes on at ..., inside the instruction at ...` | Deliberate overlap: the ROM jumps into the middle of an instruction to save space. |
 
 About 84% of the ROM is accounted for as code or known tables. The rest stays undefined: mostly the
 character and key tables and code nothing known leads to. Branch tables behind a call are shown
 as data with references, not as a `switch`, and their targets are separate functions.
 
-Headless:
+Without the GUI: see [Headless use](#headless-use).
+
+## Headless use
+
+`analyzeHeadless` is in Ghidra's `support` folder. On Windows it is `analyzeHeadless.bat`; put each
+command on one line, without the `\`. The project folder must exist. `<decomp48>` is where you
+unpacked decomp48.
+
+### HP48G/GX
+
+Set up revision R:
+
+```
+analyzeHeadless <projdir> HP48 -import gxrom-r -processor Saturn:LE:32:HP48 -noanalysis \
+    -postScript HP48SetupROM.java <decomp48>/data
+```
+
+Another revision, here M, with the revision R image as reference:
+
+```
+analyzeHeadless <projdir> HP48 -import gxrom-m -processor Saturn:LE:32:HP48 -noanalysis \
+    -postScript HP48SetupROM.java <decomp48>/data gxrom-r
+```
+
+List all functions of the finished program with a script that comes with Ghidra 12.2:
+
+```
+analyzeHeadless <projdir> HP48 -process gxrom-r -noanalysis -readOnly \
+    -postScript ExportFunctionInfoScript.java "CSV (Detailed metrics)" <folder>/hp48.csv
+```
+
+### HP-71B
+
+Set up and list:
 
 ```
 analyzeHeadless <projdir> HP71 -import hp71.bin -processor Saturn:LE:32:HP48 -noanalysis \
     -postScript HP71SetupROM.java
+
+analyzeHeadless <projdir> HP71 -process hp71.bin -noanalysis -readOnly \
+    -postScript ExportFunctionInfoScript.java "CSV (Detailed metrics)" <folder>/hp71.csv
 ```
+
+The projects open normally in the GUI afterwards (`HP48.gpr`, `HP71.gpr`).
+The language id ends in `HP48` for the HP-71B too: both use the same processor description. For the CSV, give the full path.
 
 ## Reading the output
 
