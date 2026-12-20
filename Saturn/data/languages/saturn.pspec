@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<processor_spec>
+  <properties>
+    <property key="useOperandReferenceAnalyzerSwitchTables" value="false"/>
+    <!-- these heuristics misjudge threaded code and would clear good disassembly -->
+    <property key="enableNoReturnAnalysis" value="false"/>
+    <property key="enableSharedReturnAnalysis" value="false"/>
+    <property key="addressesDoNotAppearDirectlyInCode" value="true"/>
+  </properties>
+  <programcounter register="PC"/>
+  <!-- small numbers are numbers, not pointers -->
+  <inferptrbounds><range space="ram" first="0x100" last="0xfffff"/></inferptrbounds>
+  <context_data>
+    <context_set space="ram">
+      <set name="rmode" val="0"/>
+      <set name="decm" val="0"/>
+    </context_set>
+    <!-- HP convention: routines are entered with P=0 -->
+    <tracked_set space="ram">
+      <set name="P" val="0"/>
+    </tracked_set>
+  </context_data>
+</processor_spec>

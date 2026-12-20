@@ -1,0 +1,21 @@
+# ROM images: copyrighted, never commit them
+*.rom
+*.ROM
+*.bin
+*.BIN
+gxrom*
+sxrom*
+
+# decomp48's data files: get them from its own project
+*.gx
+
+# compiled by Ghidra
+*.sla
+
+# Ghidra projects
+*.gpr
+*.rep/
+*.lock
+*.lock~
+
+__pycache__/

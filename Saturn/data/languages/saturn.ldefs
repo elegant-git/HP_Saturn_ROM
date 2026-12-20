@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<language_definitions>
+  <language processor="Saturn" endian="little" size="32" variant="HP48" version="1.0"
+            slafile="saturn.sla" processorspec="saturn.pspec" id="Saturn:LE:32:HP48">
+    <description>HP Saturn (HP48, HP-71B), nibble-addressed, one nibble per byte</description>
+    <compiler name="default" spec="saturn.cspec" id="default"/>
+    <compiler name="register parameters" spec="saturn_params.cspec" id="params"/>
+  </language>
+</language_definitions>

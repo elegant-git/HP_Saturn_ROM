@@ -1,0 +1,197 @@
+# Saturn: HP48 and HP-71B processor module for Ghidra
+
+Disassembles and decompiles ROM code of HP calculators with the Saturn processor in
+[Ghidra](https://github.com/NationalSecurityAgency/ghidra).
+
+| Calculator | What you get |
+|---|---|
+| **HP48G/GX** | Saturn machine code **and** the System RPL threads that make up most of the ROM. RPL secondaries become functions with real control flow. |
+| **HP-71B** | The operating system ROM, with HP's 868 supported entry points, system RAM, BASIC keywords and error messages named. |
+
+![HP48GX routine 5ROLL in Ghidra: listing on the left, decompiled code on the right](5ROLL.png)
+
+*`5ROLL` from the HP48GX revision R ROM.*
+
+Two more from the same ROM, written in System RPL:
+
+```c
+/* SIN (XLIB 2 81) H:0CC */                 /* Display current menu */
+void __rpl xSIN(void)                       void __rpl DispMenu.1(void)
+{                                           {
+  CK1&Dispatch();                             ...
+  cVar1 = args_are(1);                        ONE_DO();
+  if (cVar1 != '\0') {                        do {
+    %SIN();                                     INDEX@();
+    return;                                     GETDF();
+  }                                             DoLabel();
+  cVar1 = args_are(2);                          bVar1 = LOOP();
+  if (cVar1 != '\0') {                        } while (!bVar1);
+    C%SIN();                                  AddVertSync();
+    return;                                   return;
+  }                                         }
+  ...
+```
+
+No ROM images are included. You need a dump of your own calculator's ROM.
+
+## Requirements
+
+| | |
+|---|---|
+| **Ghidra 12.x** | [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases). Tested on 12.2, the HP48 part also on 12.1.3. |
+| **JDK** | The version Ghidra asks for: 25 for Ghidra 12.2, 21 for 12.1. |
+| **decomp48** by rs1n (HP48 only) | [github.com/rs1n/decomp48](https://github.com/rs1n/decomp48). Its `data` folder has the HP48GX symbols, formats and comments this module reads. Not needed for the HP-71B. |
+
+## Install
+
+1. Download [`ghidra_Saturn.zip`](ghidra_Saturn.zip). Do not unzip it.
+2. In Ghidra's project window choose **File > Install Extensions**, press **+**, select the zip, make
+   sure **Saturn** is ticked, and restart Ghidra.
+   The zip is labelled for 12.2. Another 12.x version warns about that. Accept it, or edit the
+   `version=` line in `Saturn/extension.properties` and run `python build.py`.
+3. For the HP48: download decomp48 (**Code > Download ZIP** on its page) and unpack it anywhere.
+
+Ghidra compiles the language the first time it is used, which takes a few seconds.
+
+Manual alternative: unzip and copy the `Saturn` folder to `<ghidra>/Ghidra/Processors/`, then restart.
+
+## Load an HP48GX ROM
+
+1. **File > Import File**, pick the ROM dump (the usual packed 512 KB file). Format **Raw Binary**,
+   language **Saturn**, compiler **default**. Leave the base address at 0.
+2. Open it in the CodeBrowser and answer **No** to "analyze now?".
+3. **Window > Script Manager**, category **HP48**, run **HP48SetupROM.java**. Select decomp48's `data`
+   folder when it asks. On revision R the rest takes about half a minute.
+4. Press **G** and go to a name (`xSIN`, `GETPTR`, `DispMenu.1`) or an address (`3188`).
+
+To skip the question, copy decomp48's three `.gx` files into `data/decomp48` of the installed extension.
+
+Auto-analysis is not needed. If you run it, keep the analyzers the script switched off switched off:
+Ghidra's guesses about non-returning functions and address tables wreck threaded code.
+
+Headless:
+
+```
+analyzeHeadless <projdir> HP48 -import gxrom-r -processor Saturn:LE:32:HP48 -noanalysis \
+    -postScript HP48SetupROM.java <decomp48>/data
+```
+
+### RAM variables
+
+Setup also runs **HP48LabelRAM.java**, which names the system variables at 80000-80AFF from the GX
+table in Mika Heiskanen's entry list. It is safe to run again.
+
+- decomp48's name stays in front and the entry list's name is a second label: `RSKTOP` / `RETTOP`.
+  **G** finds either. The decompiler shows the first one.
+- `IRAMBUFF+5h` is an address the ROM uses inside a larger variable.
+- The list's `RAMEND` (8000F) is left out because decomp48 uses that name for 807E8.
+- Some of the list's descriptions are its author's best guesses.
+
+### Supported entry points and extra ROM names
+
+On ROM R, setup also runs **HP48LabelROM.java**.
+
+- Functions at addresses HP promised not to move between revisions get the function tag
+  **supported**. See them all with **Window > Function Tags**.
+- It adds about 65 names from HP's list as shipped with Jazz, Mika Heiskanen's entry list and the SysRPL
+  book, nearly all as second labels next to decomp48's name.
+
+### Other HP48 ROM revisions
+
+decomp48's files describe revision R. For another G/GX revision the script asks for a revision R
+image too, lines the two ROMs up, and carries the entries over (headless: give it as a further script
+argument). On revision M, 96.5% of the ROM lined up and 338 of about 24,800 entries were dropped.
+
+The 256 KB S/SX ROMs are untested.
+
+## Load an HP-71B ROM
+
+1. Import the 64 KB operating system ROM the same way: **Raw Binary**, language **Saturn**, base
+   address 0, and **No** to "analyze now?".
+2. In the Script Manager, category **HP71**, run **HP71SetupROM.java**. It asks nothing and takes a few
+   seconds.
+3. Press **G** and go to a name (`MAINLP`, `kw_SIN`, `MSGTBL`) or an address (`BE53`).
+
+Tested with the operating system version that shows `2CDCC`. On other versions the script still names
+HP's supported entry points, which do not move, but leaves out keywords and messages.
+
+| You see | Meaning |
+|---|---|
+| `FINDA`, `MTHSTK`, ... | HP's own names for 868 ROM entry points and about 200 RAM and I/O locations. Entry points that are code have the function tag **supported**. |
+| `kw_SIN`, `kw_COPY_parse`, `kw_COPY_decompile` | Routines of a BASIC keyword, found through the ROM's keyword table: execution, parsing, decompiling. |
+| `poll pCAT` after a call to `POLL` | The poll number stored behind the call. |
+| `if F5 token ELSE` after `WRDSCN` or `FINDA` | One line of a branch table stored behind the call, with a reference to its target. |
+| `error 43: NEXT w/o FOR` | The message a routine is about to report, read from the ROM's message table. |
+| `goes on at ..., inside the instruction at ...` | Deliberate overlap: the ROM jumps into the middle of an instruction to save space. |
+
+About 84% of the ROM is accounted for as code or known tables. The rest stays undefined: mostly the
+character and key tables and code nothing known leads to. Branch tables behind a call are shown
+as data with references, not as a `switch`, and their targets are separate functions.
+
+Headless:
+
+```
+analyzeHeadless <projdir> HP71 -import hp71.bin -processor Saturn:LE:32:HP48 -noanalysis \
+    -postScript HP71SetupROM.java
+```
+
+## Reading the output
+
+| You see | Meaning |
+|---|---|
+| addresses | Real Saturn nibble addresses. Each nibble is stored in one Ghidra byte. |
+| `nib_pack(DSKTOP)` | Memory read: n nibbles packed into a number. `nib_unpack` is the reverse, for writes. |
+| `D1 = D1 + -1` on a 5-byte pointer | One stack level: 5 nibbles. |
+| `A`, `A_hi`, `A_s`, `A_b` | Nibbles 0-4 (the A field), 5-14, 15 (S field), 0-1 (B field). Same for B, C, D, R0-R4. |
+| return value of machine code | The carry flag. `return 0` is `RTNCC`, `return 1` is `RTNSC`. |
+| `bcd_add(x, y, n)` | Arithmetic in `SETDEC` mode on n digits. |
+| `(*pcVar)()` then `return` | The RPL inner loop `PC=(A)`: go on to the next object. |
+| `DOBINT(0x58)`, `DOCSTR(...)` | A literal in the thread. The comment above shows strings, reals and names. |
+| `if (case())`, `if (ITE())` | RPL conditional words, true when the next object runs. |
+| `args_are(1)` | Type test of a `CKn&Dispatch` table (1 real, 2 complex, 3 string, ...). |
+
+RPL stack effects are not modelled, so calls show no arguments.
+
+On the HP48GX, **ROM_HI** is an overlay holding the upper 256 KB, because system RAM sits at 80000 in the normal
+address space. The ROM nibbles hidden by the I/O registers are in **ROM_IOSHADOW**.
+
+The second compiler option, **register parameters**, treats registers as arguments. It looks more
+like C but drops results left in registers other than A, so use it only for single routines.
+
+## Known limits
+
+- D0/D1 additions do not wrap at FFFFF (carry is still right). This keeps pointers readable.
+- ROM blocks are flagged writable on purpose, otherwise table reads show raw spread-out nibbles.
+- P is assumed to be 0 on entry and preserved by calls, which is the HP convention.
+- Decimal mode is followed through the code statically. A routine called in both modes shows one.
+- Words that take arguments from their caller's thread in unusual ways are shown as plain calls.
+- Computed jumps (`PC=C`) are not resolved as switches: 24 HP48 routines show a warning.
+- HP48: two "Failed to create function" messages (1BC and 1FC6, the warm-start loop) are harmless.
+
+## Repository
+
+| File | Purpose |
+|---|---|
+| `ghidra_Saturn.zip` | The installable extension, built from the files below |
+| `build.py` | Builds the zip: `python build.py` |
+| `Saturn/data/languages/saturn.slaspec` | SLEIGH: registers, branches, system instructions, RPL elements |
+| `Saturn/data/languages/saturn_fields.sinc` | SLEIGH: arithmetic, tests and memory access for all nine fields (generated) |
+| `Saturn/data/languages/saturn.ldefs`, `.pspec`, `.cspec` | Language registration, processor defaults, calling conventions |
+| `Saturn/ghidra_scripts/HP48SetupROM.java` | HP48: ROM loading, symbols, RPL walker |
+| `Saturn/ghidra_scripts/HP48LabelRAM.java` | HP48: names and sizes of the RAM variables |
+| `Saturn/ghidra_scripts/HP48LabelROM.java` | HP48: extra ROM names, "supported" tags (revision R) |
+| `Saturn/ghidra_scripts/HP71SetupROM.java` | HP-71B: everything |
+| `Saturn/dev/gen_fields.py` | Generates `saturn_fields.sinc` |
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE). [`THIRD_PARTY.md`](THIRD_PARTY.md) lists what this project builds on.
+
+## Credits
+
+- rs1n's [decomp48](https://github.com/rs1n/decomp48): the HP48 names, formats and comments, the
+  strategy for walking the ROM, and the format syntax.
+- Jim Donnelly's *An Introduction to HP 48 System RPL and Assembly Language Programming* and Mika
+  Heiskanen's entry list: the behaviour of control words and the duplicate opcode encodings.
+- Jazz 6.8 by Mika Heiskanen and Jan Brittenson: HP's supported HP48 entry list.
+- HP's *HP71 Entry Points* list: the HP-71B names.

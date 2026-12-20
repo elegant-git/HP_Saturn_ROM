@@ -1,0 +1,399 @@
+# SPDX-License-Identifier: MIT
+#
+# HP Saturn (HP48 "Yorke"/1LT8 level) processor specification for Ghidra.
+#
+# MEMORY MODEL: the Saturn addresses nibbles, Ghidra addresses bytes.  Each Saturn nibble is
+# therefore stored in ONE Ghidra byte (value 0..15), so every Ghidra address equals the real
+# Saturn address.  A packed ROM dump has to be expanded first: HP48SetupROM.java does it.
+#
+# REGISTER MODEL: the 64-bit registers A B C D R0..R4 are kept in three parts
+#     A     nibbles 0-4   (the "A" address field, 20 bits)   A_b = nibbles 0-1 (the "B" field)
+#     A_hi  nibbles 5-14  (40 bits)
+#     A_s   nibble  15    (the "S" sign field)
+# because nearly all system code works on the A field only, and this keeps it clean.
+
+define endian=little;
+define alignment=1;
+
+define space ram      type=ram_space      size=4 default;
+define space rstk     type=ram_space      size=4;		# hardware return stack
+define space register type=register_space size=2;
+
+define register offset=0x000 size=4 [ A ];
+define register offset=0x000 size=1 [ A_b ];
+define register offset=0x004 size=1 [ A_s ];
+define register offset=0x008 size=8 [ A_hi ];
+define register offset=0x010 size=4 [ B ];
+define register offset=0x010 size=1 [ B_b ];
+define register offset=0x014 size=1 [ B_s ];
+define register offset=0x018 size=8 [ B_hi ];
+define register offset=0x020 size=4 [ C ];
+define register offset=0x020 size=1 [ C_b ];
+define register offset=0x024 size=1 [ C_s ];
+define register offset=0x028 size=8 [ C_hi ];
+define register offset=0x030 size=4 [ D ];
+define register offset=0x030 size=1 [ D_b ];
+define register offset=0x034 size=1 [ D_s ];
+define register offset=0x038 size=8 [ D_hi ];
+define register offset=0x040 size=4 [ R0 ];
+define register offset=0x040 size=1 [ R0_b ];
+define register offset=0x044 size=1 [ R0_s ];
+define register offset=0x048 size=8 [ R0_hi ];
+define register offset=0x050 size=4 [ R1 ];
+define register offset=0x050 size=1 [ R1_b ];
+define register offset=0x054 size=1 [ R1_s ];
+define register offset=0x058 size=8 [ R1_hi ];
+define register offset=0x060 size=4 [ R2 ];
+define register offset=0x060 size=1 [ R2_b ];
+define register offset=0x064 size=1 [ R2_s ];
+define register offset=0x068 size=8 [ R2_hi ];
+define register offset=0x070 size=4 [ R3 ];
+define register offset=0x070 size=1 [ R3_b ];
+define register offset=0x074 size=1 [ R3_s ];
+define register offset=0x078 size=8 [ R3_hi ];
+define register offset=0x080 size=4 [ R4 ];
+define register offset=0x080 size=1 [ R4_b ];
+define register offset=0x084 size=1 [ R4_s ];
+define register offset=0x088 size=8 [ R4_hi ];
+
+define register offset=0x100 size=4 [ D0 D1 ];
+define register offset=0x100 size=2 [ D0_w _ D1_w _ ];
+define register offset=0x100 size=1 [ D0_b _ _ _ D1_b ];
+define register offset=0x110 size=4 [ PC ];
+define register offset=0x118 size=1 [ P CARRY SB XM SR MP ];
+define register offset=0x120 size=2 [ ST ];
+define register offset=0x128 size=4 [ RSP ];
+define register offset=0x124 size=4 [ OBJ ];			# RPL: object handed to a prologue
+define register offset=0x140 size=8 [ contextreg ];
+
+# --- disassembly context ---------------------------------------------------------------
+# decm follows SETDEC/SETHEX through the code.  The other fields are set by HP48SetupROM.java
+# on threaded RPL; they do not flow from one instruction to the next.
+define context contextreg
+	rmode = (0,1)   noflow		# 0 Saturn code, 1 RPL thread, 2 primitive's address field
+	nact  = (2,3)   noflow		# what follows this RPL object: 0 next, 1 return, 2 goto ntgt
+					# (in Saturn code 1 = this GOC/GONC never falls through)
+	decm  = (4,4)			# 1 = decimal arithmetic
+	ntgt  = (8,28)  signed noflow	# offset of the successor (nact=2)
+	ftgt  = (32,52) signed noflow	# offset taken when a conditional word says no
+	rcls  = (53,57) noflow		# kind of RPL element, see the end of this file
+;
+
+define pcodeop nib_pack;	# n nibbles in n bytes -> n*4 bit value
+define pcodeop nib_unpack;	# n*4 bit value -> n nibbles in n bytes
+define pcodeop nib_load_wp;	# (address, P)         field WP = P+1 nibbles
+define pcodeop nib_store_wp;	# (address, value, P)
+define pcodeop bcd_add;		# (x, y, digits)
+define pcodeop bcd_sub;
+define pcodeop out_keys;	define pcodeop in_keys;
+define pcodeop config;		define pcodeop unconfig;	define pcodeop chip_id;
+define pcodeop bus_reset;	define pcodeop bus_cmd;		define pcodeop service_request;
+define pcodeop shutdown;	define pcodeop int_on;		define pcodeop int_off;
+define pcodeop reset_interrupt;	define pcodeop rti;
+define pcodeop args_are;		# (type code) true when the stack matches a CKn&Dispatch entry
+
+define token t0 (8)
+	n0=(0,3) n0s=(0,3) signed
+;
+define token t1 (8)
+	n1=(0,3) n1s=(0,3) signed
+	g1=(2,3) rn1=(0,1) rm1=(0,1) rq1=(0,1) sn1=(0,1) sm1=(0,1) en1=(0,1) fn1=(0,1)
+ r1a=(0,1) r1h=(0,1) r1s=(0,1) r1b=(0,1) s1a=(0,1) s1h=(0,1) s1s=(0,1) s1b=(0,1) e1a=(0,1) e1h=(0,1) e1s=(0,1) e1b=(0,1) f1a=(0,1) f1h=(0,1) f1s=(0,1) f1b=(0,1)
+;
+define token t2 (8)
+	n2=(0,3) n2s=(0,3) signed
+	g2=(2,3) rn2=(0,1) rm2=(0,1) rq2=(0,1) sn2=(0,1) sm2=(0,1) en2=(0,1) fn2=(0,1)
+ r2a=(0,1) r2h=(0,1) r2s=(0,1) r2b=(0,1) s2a=(0,1) s2h=(0,1) s2s=(0,1) s2b=(0,1) e2a=(0,1) e2h=(0,1) e2s=(0,1) e2b=(0,1) f2a=(0,1) f2h=(0,1) f2s=(0,1) f2b=(0,1)
+	hi2=(3,3) ld2=(1,1) ptr2=(0,0) dat2=(0,0) w2a=(2,2) w2h=(2,2) w2s=(2,2) w2b=(2,2) v2a=(3,3) k2a=(0,2) v2h=(3,3) k2h=(0,2) v2s=(3,3) k2s=(0,2) v2b=(3,3) k2b=(0,2) abcd2=(0,1)
+;
+define token t3 (8)
+	n3=(0,3) n3s=(0,3) signed
+	g3=(2,3) rn3=(0,1) rm3=(0,1) rq3=(0,1) sn3=(0,1) sm3=(0,1) en3=(0,1) fn3=(0,1)
+ r3a=(0,1) r3h=(0,1) r3s=(0,1) r3b=(0,1) s3a=(0,1) s3h=(0,1) s3s=(0,1) s3b=(0,1) e3a=(0,1) e3h=(0,1) e3s=(0,1) e3b=(0,1) f3a=(0,1) f3h=(0,1) f3s=(0,1) f3b=(0,1)
+;
+define token t4 (8)
+	n4=(0,3) n4s=(0,3) signed
+	g4=(2,3) sgn4=(3,3) rn4=(0,1) rm4=(0,1) rq4=(0,1) sn4=(0,1) sm4=(0,1) en4=(0,1) fn4=(0,1)
+ r4a=(0,1) r4h=(0,1) r4s=(0,1) r4b=(0,1) s4a=(0,1) s4h=(0,1) s4s=(0,1) s4b=(0,1) e4a=(0,1) e4h=(0,1) e4s=(0,1) e4b=(0,1) f4a=(0,1) f4h=(0,1) f4s=(0,1) f4b=(0,1)
+;
+define token t5 (8)
+	n5=(0,3) n5s=(0,3) signed
+	hi5=(3,3) ld5=(1,1) ptr5=(0,0) dat5=(0,0) w5a=(3,3) w5h=(3,3) w5s=(3,3) w5b=(3,3) v5a=(3,3) k5a=(0,2) v5h=(3,3) k5h=(0,2) v5s=(3,3) k5s=(0,2) v5b=(3,3) k5b=(0,2) abcd5=(0,1)
+;
+define token t6 (8)
+	n6=(0,3) n6s=(0,3) signed
+;
+define token ti0 (8) i0=(0,3) i0s=(0,3) signed;
+define token ti1 (8) i1=(0,3) i1s=(0,3) signed;
+define token ti2 (8) i2=(0,3) i2s=(0,3) signed;
+define token ti3 (8) i3=(0,3) i3s=(0,3) signed;
+define token ti4 (8) i4=(0,3) i4s=(0,3) signed;
+define token ti5 (8) i5=(0,3) i5s=(0,3) signed;
+define token ti6 (8) i6=(0,3) i6s=(0,3) signed;
+define token ti7 (8) i7=(0,3) i7s=(0,3) signed;
+define token ti8 (8) i8=(0,3) i8s=(0,3) signed;
+define token ti9 (8) i9=(0,3) i9s=(0,3) signed;
+define token ti10 (8) i10=(0,3) i10s=(0,3) signed;
+define token ti11 (8) i11=(0,3) i11s=(0,3) signed;
+define token ti12 (8) i12=(0,3) i12s=(0,3) signed;
+define token ti13 (8) i13=(0,3) i13s=(0,3) signed;
+define token ti14 (8) i14=(0,3) i14s=(0,3) signed;
+define token ti15 (8) i15=(0,3) i15s=(0,3) signed;
+define token ty0 (8) y0=(0,3);
+define token ty1 (8) y1=(0,3) y1s=(0,3) signed;
+
+attach variables [ r1a r2a r3a r4a ] [ A B C D ];
+attach variables [ r1h r2h r3h r4h ] [ A_hi B_hi C_hi D_hi ];
+attach variables [ r1s r2s r3s r4s ] [ A_s B_s C_s D_s ];
+attach variables [ r1b r2b r3b r4b ] [ A_b B_b C_b D_b ];
+attach variables [ s1a s2a s3a s4a ] [ B C A C ];
+attach variables [ s1h s2h s3h s4h ] [ B_hi C_hi A_hi C_hi ];
+attach variables [ s1s s2s s3s s4s ] [ B_s C_s A_s C_s ];
+attach variables [ s1b s2b s3b s4b ] [ B_b C_b A_b C_b ];
+attach variables [ e1a e2a e3a e4a ] [ A B A C ];
+attach variables [ e1h e2h e3h e4h ] [ A_hi B_hi A_hi C_hi ];
+attach variables [ e1s e2s e3s e4s ] [ A_s B_s A_s C_s ];
+attach variables [ e1b e2b e3b e4b ] [ A_b B_b A_b C_b ];
+attach variables [ f1a f2a f3a f4a ] [ B C C D ];
+attach variables [ f1h f2h f3h f4h ] [ B_hi C_hi C_hi D_hi ];
+attach variables [ f1s f2s f3s f4s ] [ B_s C_s C_s D_s ];
+attach variables [ f1b f2b f3b f4b ] [ B_b C_b C_b D_b ];
+attach variables [ w2a w5a v2a v5a ] [ A C ];
+attach variables [ k2a k5a ] [ R0 R1 R2 R3 R4 R1 R2 R3 ];
+attach variables [ w2h w5h v2h v5h ] [ A_hi C_hi ];
+attach variables [ k2h k5h ] [ R0_hi R1_hi R2_hi R3_hi R4_hi R1_hi R2_hi R3_hi ];
+attach variables [ w2s w5s v2s v5s ] [ A_s C_s ];
+attach variables [ k2s k5s ] [ R0_s R1_s R2_s R3_s R4_s R1_s R2_s R3_s ];
+attach variables [ w2b w5b v2b v5b ] [ A_b C_b ];
+attach variables [ k2b k5b ] [ R0_b R1_b R2_b R3_b R4_b R1_b R2_b R3_b ];
+attach variables [ ptr2 ptr5 ] [ D0 D1 ];
+attach names [ rn1 rn2 rn3 rn4 rm1 rm2 rm3 rm4 rq1 rq2 rq3 rq4 ] [ "A" "B" "C" "D" ];
+attach names [ sn1 sn2 sn3 sn4 sm1 sm2 sm3 sm4 ] [ "B" "C" "A" "C" ];
+attach names [ en1 en2 en3 en4 ] [ "A" "B" "A" "C" ];
+attach names [ fn1 fn2 fn3 fn4 ] [ "B" "C" "C" "D" ];
+attach names [ dat2 dat5 ] [ "DAT0" "DAT1" ];
+
+#---------------------------------------------------------------------------- helpers
+macro put_w(a, h, s, x) { a = x:4 & 0xfffff; h = (x >> 20) & 0xffffffffff; local t:8 = x >> 60; s = t:1; }
+macro put_m(a, h, x)    { a = (a & 0xfff) | ((x:4 & 0xff) << 12); h = x >> 8; }
+# Writers for fields selected by P touch each register part through its own mask.  P is nearly always
+# known, so the masks fold to constants and untouched parts drop out of the decompiled code
+macro put_mask(a, h, s, v, m) {
+	local ma:4 = m:4; local va:4 = v:4; local ms:8 = m >> 60; local vs:8 = v >> 60;
+	a = (a & (0xfffff ^ ma)) | (va & 0xfffff);
+	h = (h & ~(m >> 20)) | ((v >> 20) & 0xffffffffff);
+	s = (s & ~ms:1) | vs:1;
+}
+macro put_p(a, h, s, x)     { put_mask(a, h, s, x << (P * 4), 0xf << (P * 4)); }
+macro put_wp(a, h, s, x, m) { put_mask(a, h, s, x, m); }
+# LC/LA load upwards from nibble P and wrap from nibble 15 to nibble 0
+macro lc_at_p(a, h, s, v, m) {
+	local q:1 = P * 4;
+	put_mask(a, h, s, (v << q) | (v >> (64 - q)), (m << q) | (m >> (64 - q)));
+}
+macro push(v) { RSP = RSP - 4; *[rstk]:4 RSP = v; }
+macro pop(v)  { v = *[rstk]:4 RSP; RSP = RSP + 4; }
+
+con5: val is n5 [ val = n5 + 1; ] { export *[const]:8 val; }
+cnt2: val is n2 [ val = n2 + 1; ] { export *[const]:4 val; }
+
+# offset field of a test; offset 00 means RTNYES.  Offsets count from the offset field itself
+GOYES: "RTNYES" is y0=0; y1=0 { if (CARRY == 0:1) goto inst_next; local ra:4 = 0; pop(ra); return [ra]; }
+YES:   dest     is y0; y1s [ dest = inst_next - 2 + ((y1s << 4) | y0); ] { export *[ram]:4 dest; }
+GOYES: YES      is YES { if (CARRY) goto YES; }
+
+rel2: dest is n1; n2s [ dest = inst_start + 1 + ((n2s << 4) | n1); ]             { export *[ram]:4 dest; }
+rel3: dest is n1; n2; n3s [ dest = inst_start + 1 + ((n3s << 8) | (n2 << 4) | n1); ] { export *[ram]:4 dest; }
+sub3: dest is n1; n2; n3s [ dest = inst_start + 4 + ((n3s << 8) | (n2 << 4) | n1); ] { export *[ram]:4 dest; }
+rel4: dest is n2; n3; n4; n5s [ dest = inst_start + 2 + ((n5s << 12) | (n4 << 8) | (n3 << 4) | n2); ] { export *[ram]:4 dest; }
+sub4: dest is n2; n3; n4; n5s [ dest = inst_start + 6 + ((n5s << 12) | (n4 << 8) | (n3 << 4) | n2); ] { export *[ram]:4 dest; }
+abs5: dest is i0; i1; i2; i3; i4 [ dest = i0 | (i1 << 4) | (i2 << 8) | (i3 << 12) | (i4 << 16); ]     { export *[ram]:4 dest; }
+
+@include "saturn_fields.sinc"
+
+#---------------------------------------------------------------------------- 0x: returns, status
+:RTNSXM  is rmode=0 & n0=0; n1=0  { XM = 1; local ra:4 = 0; pop(ra); return [ra]; }
+:RTN     is rmode=0 & n0=0; n1=1  { local ra:4 = 0; pop(ra); return [ra]; }
+:RTNSC   is rmode=0 & n0=0; n1=2  { CARRY = 1; local ra:4 = 0; pop(ra); return [ra]; }
+:RTNCC   is rmode=0 & n0=0; n1=3  { CARRY = 0; local ra:4 = 0; pop(ra); return [ra]; }
+:SETHEX  is rmode=0 & n0=0; n1=4  [ decm=0; globalset(inst_next, decm); ] { }
+:SETDEC  is rmode=0 & n0=0; n1=5  [ decm=1; globalset(inst_next, decm); ] { }
+:"RSTK=C" is rmode=0 & n0=0; n1=6 { push(C); }
+:"C=RSTK" is rmode=0 & n0=0; n1=7 { pop(C); }
+:CLRST   is rmode=0 & n0=0; n1=8  { ST = ST & 0xf000; }
+:"C=ST"  is rmode=0 & n0=0; n1=9  { C = (C & 0xff000) | zext(ST & 0xfff); }
+:"ST=C"  is rmode=0 & n0=0; n1=10 { ST = (ST & 0xf000) | (C:2 & 0xfff); }
+:CSTEX   is rmode=0 & n0=0; n1=11 { local t:2 = C:2 & 0xfff; C = (C & 0xff000) | zext(ST & 0xfff); ST = (ST & 0xf000) | t; }
+:"P=P+1" is rmode=0 & n0=0; n1=12 { CARRY = P == 15; P = (P + 1) & 0xf; }
+:"P=P-1" is rmode=0 & n0=0; n1=13 { CARRY = P == 0; P = (P - 1) & 0xf; }
+:RTI     is rmode=0 & n0=0; n1=15 { rti(); local ra:4 = 0; pop(ra); return [ra]; }
+
+#---------------------------------------------------------------------------- 1x: scratch and data pointers
+:^k2a^"="^v2a   is rmode=0 & n0=1; n1=0; v2a & v2h & v2s & k2a & k2h & k2s { k2a = v2a; k2h = v2h; k2s = v2s; }
+:^v2a^"="^k2a   is rmode=0 & n0=1; n1=1; v2a & v2h & v2s & k2a & k2h & k2s { v2a = k2a; v2h = k2h; v2s = k2s; }
+:^v2a^k2a^"EX"  is rmode=0 & n0=1; n1=2; v2a & v2h & v2s & k2a & k2h & k2s {
+	local t:4 = v2a; v2a = k2a; k2a = t; local u:8 = v2h; v2h = k2h; k2h = u; local v:1 = v2s; v2s = k2s; k2s = v;
+}
+:^ptr2^"="^w2a     is rmode=0 & n0=1; n1=3; hi2=0 & ld2=0 & ptr2 & w2a { ptr2 = w2a; }
+:^w2a^ptr2^"EX"    is rmode=0 & n0=1; n1=3; hi2=0 & ld2=1 & ptr2 & w2a { local t:4 = ptr2; ptr2 = w2a; w2a = t; }
+:^ptr2^"="^w2a^"S" is rmode=0 & n0=1; n1=3; hi2=1 & ld2=0 & ptr2 & w2a { ptr2 = (ptr2 & 0xf0000) | (w2a & 0xffff); }
+:^w2a^ptr2^"XS"    is rmode=0 & n0=1; n1=3; hi2=1 & ld2=1 & ptr2 & w2a {
+	local t:4 = ptr2 & 0xffff; ptr2 = (ptr2 & 0xf0000) | (w2a & 0xffff); w2a = (w2a & 0xf0000) | t;
+}
+# D0/D1 arithmetic is deliberately not wrapped at 20 bits: it keeps pointer expressions readable
+:"D0=D0+" cnt2 is rmode=0 & n0=1; n1=6;  cnt2 { CARRY = D0 > 0xfffff - cnt2; D0 = D0 + cnt2; }
+:"D1=D1+" cnt2 is rmode=0 & n0=1; n1=7;  cnt2 { CARRY = D1 > 0xfffff - cnt2; D1 = D1 + cnt2; }
+:"D0=D0-" cnt2 is rmode=0 & n0=1; n1=8;  cnt2 { CARRY = D0 < cnt2; D0 = D0 - cnt2; }
+:"D1=D1-" cnt2 is rmode=0 & n0=1; n1=12; cnt2 { CARRY = D1 < cnt2; D1 = D1 - cnt2; }
+:"D0=(2)" im2 is rmode=0 & n0=1; n1=9;  im2 { D0_b = im2:1; }
+:"D0=(4)" im4 is rmode=0 & n0=1; n1=10; im4 { D0_w = im4:2; }
+:"D0=(5)" im5 is rmode=0 & n0=1; n1=11; im5 { D0 = im5; }
+:"D1=(2)" im2 is rmode=0 & n0=1; n1=13; im2 { D1_b = im2:1; }
+:"D1=(4)" im4 is rmode=0 & n0=1; n1=14; im4 { D1_w = im4:2; }
+:"D1=(5)" im5 is rmode=0 & n0=1; n1=15; im5 { D1 = im5; }
+
+#---------------------------------------------------------------------------- 2x 4x 5x 6x 7x
+:"P=" n1     is rmode=0 & n0=2; n1 { P = n1; }
+:RTNC        is rmode=0 & n0=4; n1=0; n2=0 { if (CARRY == 0) goto inst_next; local ra:4 = 0; pop(ra); return [ra]; }
+:GOC rel2    is rmode=0 & n0=4; rel2 { if (CARRY) goto rel2; }
+:RTNNC       is rmode=0 & n0=5; n1=0; n2=0 { if (CARRY) goto inst_next; local ra:4 = 0; pop(ra); return [ra]; }
+:GONC rel2   is rmode=0 & n0=5; rel2 { if (CARRY == 0) goto rel2; }
+# Objects often end in a GOC/GONC that is always taken; the setup script marks those with nact=1
+:GOC rel2    is rmode=0 & nact=1 & n0=4; rel2 { goto rel2; }
+:GONC rel2   is rmode=0 & nact=1 & n0=5; rel2 { goto rel2; }
+:GOTO rel3   is rmode=0 & n0=6; rel3 { goto rel3; }
+:GOSUB sub3  is rmode=0 & n0=7; sub3 { local ra:4 = inst_next; push(ra); call sub3; }
+
+#---------------------------------------------------------------------------- 80x: system control
+:"OUT=CS"  is rmode=0 & n0=8; n1=0; n2=0  { out_keys(C & 0xf); }
+:"OUT=C"   is rmode=0 & n0=8; n1=0; n2=1  { out_keys(C & 0xfff); }
+:"A=IN"    is rmode=0 & n0=8; n1=0; n2=2  { local t:2 = in_keys(); A = (A & 0xf0000) | zext(t); }
+:"C=IN"    is rmode=0 & n0=8; n1=0; n2=3  { local t:2 = in_keys(); C = (C & 0xf0000) | zext(t); }
+:UNCNFG    is rmode=0 & n0=8; n1=0; n2=4  { unconfig(C); }
+:CONFIG    is rmode=0 & n0=8; n1=0; n2=5  { config(C); }
+:"C=ID"    is rmode=0 & n0=8; n1=0; n2=6  { C = chip_id(); }
+:SHUTDN    is rmode=0 & n0=8; n1=0; n2=7  { shutdown(); }
+:INTON     is rmode=0 & n0=8; n1=0; n2=8; n3=0 { int_on(); }
+:RSI       is rmode=0 & n0=8; n1=0; n2=8; n3=1; n4=0 { reset_interrupt(); }
+:BUSCB     is rmode=0 & n0=8; n1=0; n2=8; n3=3 { bus_cmd(0xb:1); }
+:"ABIT=0" n4 is rmode=0 & n0=8; n1=0; n2=8; n3=4; n4 { A = A & ~(1 << n4); }
+:"ABIT=1" n4 is rmode=0 & n0=8; n1=0; n2=8; n3=5; n4 { A = A | (1 << n4); }
+:"?ABIT=0" n4, GOYES is rmode=0 & n0=8; n1=0; n2=8; n3=6;  n4; GOYES { CARRY = (A & (1 << n4)) == 0; build GOYES; }
+:"?ABIT=1" n4, GOYES is rmode=0 & n0=8; n1=0; n2=8; n3=7;  n4; GOYES { CARRY = (A & (1 << n4)) != 0; build GOYES; }
+:"CBIT=0" n4 is rmode=0 & n0=8; n1=0; n2=8; n3=8; n4 { C = C & ~(1 << n4); }
+:"CBIT=1" n4 is rmode=0 & n0=8; n1=0; n2=8; n3=9; n4 { C = C | (1 << n4); }
+:"?CBIT=0" n4, GOYES is rmode=0 & n0=8; n1=0; n2=8; n3=10; n4; GOYES { CARRY = (C & (1 << n4)) == 0; build GOYES; }
+:"?CBIT=1" n4, GOYES is rmode=0 & n0=8; n1=0; n2=8; n3=11; n4; GOYES { CARRY = (C & (1 << n4)) != 0; build GOYES; }
+# PC=(A)/PC=(C) is the RPL inner loop running the next object: a tail call
+:"PC=(A)"  is rmode=0 & n0=8; n1=0; n2=8; n3=12 { local v:5 = *:5 A; local t:4 = nib_pack(v); call [t]; return [t]; }
+:BUSCD     is rmode=0 & n0=8; n1=0; n2=8; n3=13 { bus_cmd(0xd:1); }
+:"PC=(C)"  is rmode=0 & n0=8; n1=0; n2=8; n3=14 { local v:5 = *:5 C; local t:4 = nib_pack(v); call [t]; return [t]; }
+:INTOFF    is rmode=0 & n0=8; n1=0; n2=8; n3=15 { int_off(); }
+:"C+P+1"   is rmode=0 & n0=8; n1=0; n2=9  { local r:4 = C + zext(P) + 1; CARRY = r > 0xfffff; C = r & 0xfffff; }
+:RESET     is rmode=0 & n0=8; n1=0; n2=10 { bus_reset(); }
+:BUSCC     is rmode=0 & n0=8; n1=0; n2=11 { bus_cmd(0xc:1); }
+:"SREQ?"   is rmode=0 & n0=8; n1=0; n2=14 { local t:1 = service_request(); C = (C & 0xffff0) | zext(t); SR = SR | (t != 0); }
+
+#---------------------------------------------------------------------------- 81x: whole register shifts, PC moves
+:ASLC is rmode=0 & n0=8; n1=1; n2=0 { local t:4 = zext(A_s); local u:8 = (A_hi >> 36) & 0xf; A_s = u:1; A_hi = ((A_hi << 4) & 0xffffffffff) | zext(A >> 16); A = ((A << 4) & 0xfffff) | t; }
+:ASRC is rmode=0 & n0=8; n1=1; n2=4 { local t:1 = A:1 & 0xf; SB = SB | (t != 0); local u:4 = A_hi:4 & 0xf; A = (A >> 4) | (u << 16); A_hi = (A_hi >> 4) | (zext(A_s) << 36); A_s = t; }
+:ASRB is rmode=0 & n0=8; n1=1; n2=12 { SB = SB | ((A & 1) != 0); local u:4 = A_hi:4 & 1; A = (A >> 1) | (u << 19); local w:1 = A_s & 1; A_hi = (A_hi >> 1) | (zext(w) << 39); A_s = A_s >> 1; }
+:BSLC is rmode=0 & n0=8; n1=1; n2=1 { local t:4 = zext(B_s); local u:8 = (B_hi >> 36) & 0xf; B_s = u:1; B_hi = ((B_hi << 4) & 0xffffffffff) | zext(B >> 16); B = ((B << 4) & 0xfffff) | t; }
+:BSRC is rmode=0 & n0=8; n1=1; n2=5 { local t:1 = B:1 & 0xf; SB = SB | (t != 0); local u:4 = B_hi:4 & 0xf; B = (B >> 4) | (u << 16); B_hi = (B_hi >> 4) | (zext(B_s) << 36); B_s = t; }
+:BSRB is rmode=0 & n0=8; n1=1; n2=13 { SB = SB | ((B & 1) != 0); local u:4 = B_hi:4 & 1; B = (B >> 1) | (u << 19); local w:1 = B_s & 1; B_hi = (B_hi >> 1) | (zext(w) << 39); B_s = B_s >> 1; }
+:CSLC is rmode=0 & n0=8; n1=1; n2=2 { local t:4 = zext(C_s); local u:8 = (C_hi >> 36) & 0xf; C_s = u:1; C_hi = ((C_hi << 4) & 0xffffffffff) | zext(C >> 16); C = ((C << 4) & 0xfffff) | t; }
+:CSRC is rmode=0 & n0=8; n1=1; n2=6 { local t:1 = C:1 & 0xf; SB = SB | (t != 0); local u:4 = C_hi:4 & 0xf; C = (C >> 4) | (u << 16); C_hi = (C_hi >> 4) | (zext(C_s) << 36); C_s = t; }
+:CSRB is rmode=0 & n0=8; n1=1; n2=14 { SB = SB | ((C & 1) != 0); local u:4 = C_hi:4 & 1; C = (C >> 1) | (u << 19); local w:1 = C_s & 1; C_hi = (C_hi >> 1) | (zext(w) << 39); C_s = C_s >> 1; }
+:DSLC is rmode=0 & n0=8; n1=1; n2=3 { local t:4 = zext(D_s); local u:8 = (D_hi >> 36) & 0xf; D_s = u:1; D_hi = ((D_hi << 4) & 0xffffffffff) | zext(D >> 16); D = ((D << 4) & 0xfffff) | t; }
+:DSRC is rmode=0 & n0=8; n1=1; n2=7 { local t:1 = D:1 & 0xf; SB = SB | (t != 0); local u:4 = D_hi:4 & 0xf; D = (D >> 4) | (u << 16); D_hi = (D_hi >> 4) | (zext(D_s) << 36); D_s = t; }
+:DSRB is rmode=0 & n0=8; n1=1; n2=15 { SB = SB | ((D & 1) != 0); local u:4 = D_hi:4 & 1; D = (D >> 1) | (u << 19); local w:1 = D_s & 1; D_hi = (D_hi >> 1) | (zext(w) << 39); D_s = D_s >> 1; }
+
+:"PC=A"  is rmode=0 & n0=8; n1=1; n2=11; n3=2 { goto [A]; }
+:"PC=C"  is rmode=0 & n0=8; n1=1; n2=11; n3=3 { goto [C]; }
+:"A=PC"  is rmode=0 & n0=8; n1=1; n2=11; n3=4 { A = inst_next; }
+:"C=PC"  is rmode=0 & n0=8; n1=1; n2=11; n3=5 { C = inst_next; }
+:APCEX   is rmode=0 & n0=8; n1=1; n2=11; n3=6 { local t:4 = A; A = inst_next; goto [t]; }
+:CPCEX   is rmode=0 & n0=8; n1=1; n2=11; n3=7 { local t:4 = C; C = inst_next; goto [t]; }
+
+#---------------------------------------------------------------------------- 82x 83x: hardware status
+:"HST=0" n2 is rmode=0 & n0=8; n1=2; n2 {
+	local k:1 = n2; XM = XM & ((k & 1) == 0); SB = SB & ((k & 2) == 0); SR = SR & ((k & 4) == 0); MP = MP & ((k & 8) == 0);
+}
+:"XM=0"  is rmode=0 & n0=8; n1=2; n2=1 { XM = 0; }
+:"SB=0"  is rmode=0 & n0=8; n1=2; n2=2 { SB = 0; }
+:"SR=0"  is rmode=0 & n0=8; n1=2; n2=4 { SR = 0; }
+:"MP=0"  is rmode=0 & n0=8; n1=2; n2=8 { MP = 0; }
+:CLRHST  is rmode=0 & n0=8; n1=2; n2=15 { XM = 0; SB = 0; SR = 0; MP = 0; }
+:"?HST=0" n2, GOYES is rmode=0 & n0=8; n1=3; n2; GOYES {
+	local k:1 = n2;
+	CARRY = !(((k & 1) != 0 && XM) || ((k & 2) != 0 && SB) || ((k & 4) != 0 && SR) || ((k & 8) != 0 && MP));
+	build GOYES;
+}
+:"?XM=0" GOYES is rmode=0 & n0=8; n1=3; n2=1; GOYES { CARRY = XM == 0; build GOYES; }
+:"?SB=0" GOYES is rmode=0 & n0=8; n1=3; n2=2; GOYES { CARRY = SB == 0; build GOYES; }
+:"?SR=0" GOYES is rmode=0 & n0=8; n1=3; n2=4; GOYES { CARRY = SR == 0; build GOYES; }
+:"?MP=0" GOYES is rmode=0 & n0=8; n1=3; n2=8; GOYES { CARRY = MP == 0; build GOYES; }
+
+#---------------------------------------------------------------------------- 84x-89x: program status, P tests
+:"ST=0" n2 is rmode=0 & n0=8; n1=4; n2 { ST = ST & ~(1 << n2); }
+:"ST=1" n2 is rmode=0 & n0=8; n1=5; n2 { ST = ST | (1 << n2); }
+:"?ST=0" n2, GOYES is rmode=0 & n0=8; n1=6; n2; GOYES { CARRY = (ST & (1 << n2)) == 0; build GOYES; }
+:"?ST=1" n2, GOYES is rmode=0 & n0=8; n1=7; n2; GOYES { CARRY = (ST & (1 << n2)) != 0; build GOYES; }
+:"?P#" n2, GOYES   is rmode=0 & n0=8; n1=8; n2; GOYES { local k:1 = n2; CARRY = P != k; build GOYES; }
+:"?P=" n2, GOYES   is rmode=0 & n0=8; n1=9; n2; GOYES { local k:1 = n2; CARRY = P == k; build GOYES; }
+
+#---------------------------------------------------------------------------- 8C-8F: long jumps and calls
+:GOLONG rel4 is rmode=0 & n0=8; n1=12; rel4 { goto rel4; }
+:GOVLNG abs5 is rmode=0 & n0=8; n1=13; abs5 { goto abs5; }
+:GOSUBL sub4 is rmode=0 & n0=8; n1=14; sub4 { local ra:4 = inst_next; push(ra); call sub4; }
+:GOSBVL abs5 is rmode=0 & n0=8; n1=15; abs5 { local ra:4 = inst_next; push(ra); call abs5; }
+
+#============================================================================ System RPL
+# A secondary is a list of 5-nibble object addresses with literal objects embedded between them.
+# HP48SetupROM.java walks it and marks every element with a class (rcls) and its successor, so
+# the disassembler and decompiler can treat a secondary as a function whose words are calls.
+
+NXT: is nact=0 { }
+NXT: is nact=1 { local z:4 = 0; return [z]; }
+RGO: dest is ntgt [ dest = inst_start + ntgt; ] { export *[ram]:4 dest; }
+NXT: is nact=2 & RGO { goto RGO; }
+NO:   dest is ftgt [ dest = inst_start + ftgt; ] { export *[ram]:4 dest; }
+TV:   ntgt is ntgt { export *[const]:4 ntgt; }
+W5:   dest is n0; n1; n2; n3; n4 [ dest = n0 | (n1 << 4) | (n2 << 8) | (n3 << 12) | (n4 << 16); ] { export *[ram]:4 dest; }
+X5:   dest is i0; i1; i2; i3; i4 [ dest = i0 | (i1 << 4) | (i2 << 8) | (i3 << 12) | (i4 << 16); ] { export *[ram]:4 dest; }
+XV:   val  is i0; i1; i2; i3; i4 [ val = i0 | (i1 << 4) | (i2 << 8) | (i3 << 12) | (i4 << 16); ] { export *[const]:4 val; }
+CH:   val  is i0; i1             [ val = i0 | (i1 << 4); ] { export *[const]:4 val; }
+LIBN: val  is i0; i1; i2         [ val = i0 | (i1 << 4) | (i2 << 8); ] { export *[const]:4 val; }
+CMDN: val  is i3; i4; i5         [ val = i3 | (i4 << 4) | (i5 << 8); ] { export *[const]:4 val; }
+
+# address field of a primitive ("CON(5) *+5"): executing the object jumps through it, to the next nibble
+:CON5 W5      is (rmode=2 & nact=0) ... & W5 { }
+# same, with the code somewhere else
+:CON5 W5      is (rmode=2 & nact=2) ... & W5 { goto W5; }
+
+# 0 ordinary word
+:RPL W5       is (rmode=1 & rcls=0 & NXT) ... & W5 { call W5; build NXT; }
+# 1 delimiter or pure control flow: DOCOL, SEMI, BEGIN, REPEAT, AGAIN, SKIP, COLA
+:RPL.CTL W5   is (rmode=1 & rcls=1 & NXT) ... & W5 { build NXT; }
+# 2 embedded literal object: its prologue runs with OBJ = address of the object
+:RPL.OBJ W5   is (rmode=1 & rcls=2 & NXT) ... & W5 { OBJ = inst_start; call W5; build NXT; }
+# 3 conditional word, returns true when the following object is to be run (or to exit)
+:RPL.IF W5, NO is (rmode=1 & rcls=3 & NXT & NO) ... & W5 { call W5; if (CARRY == 0) goto NO; build NXT; }
+# 4 quote of an embedded object, 5 quote of an object address
+:RPL.QUOTE W5, NO is (rmode=1 & rcls=4 & NXT & NO) ... & W5 { OBJ = &NO; call W5; build NXT; }
+:RPL.QUOTE W5, X5 is (rmode=1 & rcls=5 & NXT) ... & W5; X5 { OBJ = &X5; call W5; build NXT; }
+# 6 binary integer, 7 character
+:RPL.BINT W5, XV is (rmode=1 & rcls=6 & NXT) ... & W5; XV { OBJ = XV; call W5; build NXT; }
+:RPL.CHAR W5, CH is (rmode=1 & rcls=7 & NXT) ... & W5; CH { OBJ = CH; call W5; build NXT; }
+# 8 ROMPTR library,command
+:RPL.ROMPTR W5, LIBN, CMDN is (rmode=1 & rcls=8 & NXT) ... & W5; LIBN; CMDN { OBJ = (LIBN << 12) | CMDN; call W5; build NXT; }
+# 9 embedded CODE object, NO = its first instruction
+:RPL.CODE W5, NO is (rmode=1 & rcls=9 & NXT & NO) ... & W5 { call NO; build NXT; }
+# 10 GOTO address, 11 ?GOTO address (conditional word)
+:RPL.GOTO W5, X5 is (rmode=1 & rcls=10) ... & W5; X5 { goto X5; }
+:RPL.IFGO W5, X5 is (rmode=1 & rcls=11 & NXT) ... & W5; X5 { call W5; if (CARRY) goto X5; build NXT; }
+# 12, 13 type code in a CKn&Dispatch table (literal, or a named integer whose value is in ntgt)
+:RPL.TYPE W5, XV, NO is (rmode=1 & rcls=12 & NO) ... & W5; XV { CARRY = args_are(XV); if (CARRY == 0) goto NO; }
+:RPL.TYPE W5, TV, NO is (rmode=1 & rcls=13 & TV & NO) ... & W5 { CARRY = args_are(TV); if (CARRY == 0) goto NO; }
+# 14 conditional word that also takes the next object address as a quoted argument (REQcase)
+:RPL.IF W5, X5, NO is (rmode=1 & rcls=14 & NXT & NO) ... & W5; X5 { OBJ = &X5; call W5; if (CARRY == 0) goto NO; build NXT; }
