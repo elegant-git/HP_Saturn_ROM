@@ -20,6 +20,18 @@ setup script's summary in the console.*
 
 No ROM images are included. You need a dump of your own calculator's ROM.
 
+## Documented and inferred names
+
+Of the 11,871 functions in HP48GX ROM R, 10,134 (85%) have a documented name, from decomp48 or the entry
+lists. The other 1,737 (15%) have names inferred by this project:
+
+| Exact | High | Medium | Low | Purpose unknown |
+|---|---|---|---|---|
+| 1,052 | 449 | 120 | 54 | 62 |
+
+**[See the table of inferred names (CSV)](Saturn/data/inferred/hp48gx_r_inferred_names.csv)**, with the evidence
+for each. [Inferred names](#inferred-names) explains the levels and how to correct a name.
+
 ## Decompiled code
 
 All of this is the decompiler's own output; only the `...` mark cuts. [Reading the
@@ -248,7 +260,7 @@ On ROM R, setup also runs **HP48LabelROM.java**.
 | `exact` | 1,052 | Follows from the ROM's structure or from the routine's complete code: `ToByteMenu.key` is the key action in `ToByteMenu`, `j_SAVPTR` jumps to `SAVPTR`, `SPLITC_DIVF` does just those two. |
 | `high` | 449 | Read from the routine's complete code, or from rs1n's comment on it. |
 | `medium` | 120 | The purpose is inferred from code and callers. |
-| `low` | 54 | A guess, with `maybe_` in front of most names. |
+| `low` | 54 | A guess, with `maybe_` in front of the name. |
 | `unknown` | 62 | The purpose is not known. The name only tells where it belongs: `PRINTarry.sub2`. |
 
 None of them has been checked by running the code. To correct one, edit the CSV in `data/inferred` of the
