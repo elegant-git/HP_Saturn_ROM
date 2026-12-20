@@ -2,17 +2,16 @@
 //
 // 1. expands the packed dump to one nibble per byte, so Ghidra addresses equal Saturn addresses
 // 2. builds the HP48 memory map (ROM, I/O registers, RAM, the bank-switched upper ROM half)
-// 3. reads symbols.gx, formats.gx and comments.gx (from https://github.com/rs1n/decomp48, a separate download)
+// 3. reads symbols.gx, formats.gx and comments.gx (rs1n's decomp48 data, included in data/decomp48)
 // 4. walks the ROM, telling Saturn code, System RPL and data apart
 // 5. marks every RPL element with its control flow, so secondaries decompile as functions
 //
 // Import the ROM as "Raw Binary" with language "Saturn", answer No to "analyze now?", run this.
 // Headless: -noanalysis -postScript HP48SetupROM.java [data folder] [revision R image]
-// Data folder: decomp48's data folder, not needed if its three files were put in the extension's
-// data/decomp48 folder.  The image is only needed when the ROM being analysed is not
-// revision R.
+// Both are optional: a folder replaces the included data files; the image is only needed when the ROM
+// being analysed is not revision R.
 //
-// SPDX-License-Identifier: MIT (the ROM walker is modelled on rs1n's decomp48: see THIRD_PARTY.md)
+// SPDX-License-Identifier: MIT (the ROM walker is modelled on rs1n's decomp48, also MIT: see THIRD_PARTY.md)
 //
 //@category HP48
 //@menupath Tools.HP48.Set up ROM

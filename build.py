@@ -8,7 +8,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "ghidra_Saturn.zip")
-SKIP = (".sla", ".gx", ".pyc")
+SKIP = (".sla", ".pyc")
 WHEN = (2026, 12, 20, 0, 0, 0)      # fixed, so that the same sources give the same zip
 TEXT = (".java", ".py", ".md", ".txt", ".slaspec", ".sinc", ".ldefs", ".pspec", ".cspec", ".properties", ".manifest", "LICENSE")
 

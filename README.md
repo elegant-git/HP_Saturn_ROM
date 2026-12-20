@@ -181,7 +181,9 @@ void CURSRT(void)
 |---|---|
 | **Ghidra 12.x** | [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases). Tested on 12.2, the HP48 part also on 12.1.3. |
 | **JDK** | The version Ghidra asks for: 25 for Ghidra 12.2, 21 for 12.1. |
-| **decomp48** by rs1n (HP48 only) | [github.com/rs1n/decomp48](https://github.com/rs1n/decomp48). Its `data` folder has the HP48GX symbols, formats and comments this module reads. Not needed for the HP-71B. |
+
+Nothing else is needed. The HP48GX names, formats and comments from rs1n's
+[decomp48](https://github.com/rs1n/decomp48) are included, under its MIT licence.
 
 ## Install
 
@@ -190,7 +192,6 @@ void CURSRT(void)
    sure **Saturn** is ticked, and restart Ghidra.
    The zip is labelled for 12.2. Another 12.x version warns about that. Accept it, or edit the
    `version=` line in `Saturn/extension.properties` and run `python build.py`.
-3. For the HP48: download decomp48 (**Code > Download ZIP** on its page) and unpack it anywhere.
 
 Ghidra compiles the language the first time it is used, which takes a few seconds.
 
@@ -201,11 +202,11 @@ Manual alternative: unzip and copy the `Saturn` folder to `<ghidra>/Ghidra/Proce
 1. **File > Import File**, pick the ROM dump (the usual packed 512 KB file). Format **Raw Binary**,
    language **Saturn**, compiler **default**. Leave the base address at 0.
 2. Open it in the CodeBrowser and answer **No** to "analyze now?".
-3. **Window > Script Manager**, category **HP48**, run **HP48SetupROM.java**. Select decomp48's `data`
-   folder when it asks. On revision R the rest takes about half a minute.
+3. **Window > Script Manager**, category **HP48**, run **HP48SetupROM.java**.
+   On revision R it asks nothing and takes about half a minute.
 4. Press **G** and go to a name (`xSIN`, `GETPTR`, `DispMenu.1`) or an address (`3188`).
 
-To skip the question, copy decomp48's three `.gx` files into `data/decomp48` of the installed extension.
+To use newer decomp48 files, replace the three `.gx` files in `data/decomp48` of the installed extension.
 
 Auto-analysis is not needed. If you run it, keep the analyzers the script switched off switched off:
 Ghidra's guesses about non-returning functions and address tables wreck threaded code.
@@ -235,8 +236,7 @@ On ROM R, setup also runs **HP48LabelROM.java**.
 ### Other HP48 ROM revisions
 
 decomp48's files describe revision R. For another G/GX revision the script asks for a revision R
-image too, lines the two ROMs up, and carries the entries over (headless: give it as a further script
-argument). On revision M, 96.5% of the ROM lined up and 338 of about 24,800 entries were dropped.
+image too, lines the two ROMs up, and carries the entries over (headless: give it as a script argument). On revision M, 96.5% of the ROM lined up and 338 of about 24,800 entries were dropped.
 
 The 256 KB S/SX ROMs are untested.
 
@@ -265,13 +265,16 @@ About 84% of the ROM is accounted for as code or known tables. The rest stays un
 character and key tables and code nothing known leads to. Branch tables behind a call are shown
 as data with references, not as a `switch`, and their targets are separate functions.
 
+The HP-71B part does not use decomp48's files or engine. Its ROM is machine code without System RPL, so
+there are no object prologues or format entries to look up: the script traces the code from the entry
+points and from the ROM's own tables.
+
 Without the GUI: see [Headless use](#headless-use).
 
 ## Headless use
 
 `analyzeHeadless` is in Ghidra's `support` folder. On Windows it is `analyzeHeadless.bat`; put each
-command on one line, without the `\`. The project folder must exist. `<decomp48>` is where you
-unpacked decomp48.
+command on one line, without the `\`. The project folder must exist.
 
 ### HP48G/GX
 
@@ -279,15 +282,17 @@ Set up revision R:
 
 ```
 analyzeHeadless <projdir> HP48 -import gxrom-r -processor Saturn:LE:32:HP48 -noanalysis \
-    -postScript HP48SetupROM.java <decomp48>/data
+    -postScript HP48SetupROM.java
 ```
 
 Another revision, here M, with the revision R image as reference:
 
 ```
 analyzeHeadless <projdir> HP48 -import gxrom-m -processor Saturn:LE:32:HP48 -noanalysis \
-    -postScript HP48SetupROM.java <decomp48>/data gxrom-r
+    -postScript HP48SetupROM.java gxrom-r
 ```
+
+A folder as first argument replaces the included decomp48 files, for example a checkout's `data` folder.
 
 List all functions of the finished program with a script that comes with Ghidra 12.2:
 
@@ -353,6 +358,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/data/languages/saturn.slaspec` | SLEIGH: registers, branches, system instructions, RPL elements |
 | `Saturn/data/languages/saturn_fields.sinc` | SLEIGH: arithmetic, tests and memory access for all nine fields (generated) |
 | `Saturn/data/languages/saturn.ldefs`, `.pspec`, `.cspec` | Language registration, processor defaults, calling conventions |
+| `Saturn/data/decomp48/` | rs1n's symbols, formats and comments for HP48GX ROM R, unmodified, with their licence |
 | `Saturn/ghidra_scripts/HP48SetupROM.java` | HP48: ROM loading, symbols, RPL walker |
 | `Saturn/ghidra_scripts/HP48LabelRAM.java` | HP48: names and sizes of the RAM variables |
 | `Saturn/ghidra_scripts/HP48LabelROM.java` | HP48: extra ROM names, "supported" tags (revision R) |
@@ -361,7 +367,9 @@ like C but drops results left in registers other than A, so use it only for sing
 
 ## Licence
 
-MIT, see [`LICENSE`](LICENSE). [`THIRD_PARTY.md`](THIRD_PARTY.md) lists what this project builds on.
+MIT, see [`LICENSE`](LICENSE). The files in `Saturn/data/decomp48` are rs1n's, also under MIT, with their own
+[licence file](Saturn/data/decomp48/LICENSE.txt). [`THIRD_PARTY.md`](THIRD_PARTY.md) has the details and lists
+the other sources.
 
 ## Credits
 

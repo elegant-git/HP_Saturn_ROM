@@ -1,15 +1,26 @@
 # Third-party material
 
-The MIT licence in `LICENSE` covers this project's own work. This file lists what it builds on.
+The MIT licence in `LICENSE` covers this project's own work. This file lists what it includes and builds on.
 
 ## decomp48, by rs1n
 
 <https://github.com/rs1n/decomp48>
 
-- The HP48 ROM names, formats and comments (`symbols.gx`, `formats.gx`, `comments.gx`) are **not
-  included here**. Download them from that project; its terms apply to them.
-- The part of `HP48SetupROM.java` that walks the ROM is a Java implementation modelled on
-  decomp48's `engine.py` (commit 66f47e3).
+Licence: MIT. The project's licence file is included, unmodified, as
+[`Saturn/data/decomp48/LICENSE.txt`](Saturn/data/decomp48/LICENSE.txt). Keep it with the files below when
+you pass them on.
+
+- `Saturn/data/decomp48/symbols.gx`, `formats.gx` and `comments.gx`: the HP48GX ROM names, formats and
+  comments, copied unmodified from commit 8d6d6ee (20 December 2026).
+- `Saturn/ghidra_scripts/HP48SetupROM.java`: the part that walks the ROM is a Java implementation
+  modelled on decomp48's `engine.py`.
+
+Notes:
+
+- These files are rs1n's work, whatever name the copyright line of that licence file shows.
+- rs1n's README says that some of the comments were taken from SADHP, an earlier HP48 disassembler.
+  No separate licence for those is known here.
+- The files describe ROM revision R and contain names and descriptions, not the ROM itself.
 
 ## Entry point names
 

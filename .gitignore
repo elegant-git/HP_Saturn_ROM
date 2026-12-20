@@ -6,9 +6,6 @@
 gxrom*
 sxrom*
 
-# decomp48's data files: get them from its own project
-*.gx
-
 # compiled by Ghidra
 *.sla
 

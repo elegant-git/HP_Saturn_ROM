@@ -7,7 +7,7 @@
 // Tag "supported": HP promised these addresses would not move between ROM revisions.  Taken from the
 // "=" entries of decomp48's symbols.gx plus those that only HP's list in Jazz marks as supported.
 //
-// Can be run again at any time.  Argument (optional): decomp48's data folder
+// Can be run again at any time.  Argument (optional): folder to use instead of the included data
 //
 // SPDX-License-Identifier: MIT (name sources: see THIRD_PARTY.md)
 //
