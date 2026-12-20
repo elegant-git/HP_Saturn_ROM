@@ -1217,7 +1217,6 @@
 0BC36=inferred name (high): saves D0 and D1 in FUNCD0 and the stack pointer, then issues the poll pCMPLX (FPOLL)
 0BC60:poll pCMPLX
 0BC78=inferred name (exact): called only from kw_FOR (0865A)
-0BDB1=inferred name (medium): reads the 3 nibbles at 2F6DB into status bits (CSTEX), keeping C(A) and D1
 0BDCF=BASIC function ASIN (token 99): execution
 0BDCF=BASIC function ASN (XROM 01 token 07): execution
 0BDE9=BASIC function ACOS (token 9A): execution

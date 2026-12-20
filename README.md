@@ -36,13 +36,13 @@ Of the 2,530 functions in the HP-71B operating system 2CDCC:
 
 | Named by | Functions |
 |---|---|
-| HP's list of supported entry points | 1,038 |
+| HP's *HP71 Entry Points* list (868 supported entry points, and `uMODES`) | 1,039 |
 | HP's *Internal Design Specification* Vol. II (entry points HP did not support) | 105 |
 | The ROM's own keyword tables (`kw_SIN`, `kw_COPY_parse`, ...) | 229 |
 | This project: continuations such as `COLDST_cont` | 2 |
-| This project: inferred names | 1,151 (45%) |
+| This project: inferred names | 1,150 (45%) |
 
-Ghidra also names 209 short jump stubs after their target. Of the inferred names, 792 describe what the routine
+Ghidra also names 209 short jump stubs after their target. Of the inferred names, 791 describe what the routine
 does or who uses it; the other 359 only say where it is. See [HP-71B inferred names](#hp-71b-inferred-names).
 
 The Volume II names come without addresses, so this project placed them in the ROM.
@@ -356,7 +356,7 @@ in this version. The script applies the table to version 2CDCC only. To correct 
 
 ### HP-71B inferred names
 
-The 1,151 functions that still had no name after setup get one from **HP71LabelInferred.java**, which
+The 1,150 functions that still had no name after setup get one from **HP71LabelInferred.java**, which
 setup runs at the end on version 2CDCC. As for the HP48, these names are **this project's own analysis,
 not documentation**: function tags **inferred** and **inferred: exact / high / medium**, a comment with the
 evidence, and one table, [`hp71b_cdcc_inferred_names.csv`](Saturn/data/inferred/hp71b_cdcc_inferred_names.csv),
@@ -367,19 +367,21 @@ with method, confidence, evidence, callers and a code excerpt.
 | `caller` | 334 | `FILFIL.sub1` | Called (`.sub`) or jumped to (`.part`) only from that routine and its own parts. |
 | `body` | 185 | `C=C4_OUTBYT`, `D=D+4`, `D1=FIRSTC` | The whole routine, written out: loads C with C4, then goes to OUTBYT. |
 | `tail` | 96 | `pre_PRSC00` | Up to eight instructions that then fall into (`pre_`) or go to (`to_`) a named routine; the evidence lists them. |
-| `reading` | 85 | `TRCLIN`, `DELFIB`, `CURFIL`, `MEMCKD` | Read from the code by hand; a few take a name that Volume II lists among a routine's calls. |
+| `reading` | 84 | `TRCLIN`, `DELFIB`, `CURFIL`, `MEMCKD` | Read from the code by hand; a few take a name that Volume II lists among a routine's calls. |
 | `RAM` | 73 | `rd_CURSOR`, `wr_TIMLST` | A short routine that only reads or writes one system RAM location. |
 | `poll`, `error`, `flag`, `jump` | 19 | `poll_pFILDC`, `rtnerr_InvalidFileType`, `setflag-48`, `j_KEYSCN` | Issues that poll, returns or reports that error, tests or sets that flag, only jumps. |
 | `position` | 359 | `BLDLCD.pos1` | Nothing above applies: named after the closest name before it. The evidence lists the named routines it calls and the RAM it uses. |
 
-Confidence: 997 `exact` (follows from the code or the structure), 98 `high`, 56 `medium`. The names were made in
+Confidence: 997 `exact` (follows from the code or the structure), 98 `high`, 55 `medium`. The names were made in
 passes (column `pass`): each pass could use the names of the one before, so `kw_SUB_decompile.sub3.sub1` is
 called only from `kw_SUB_decompile.sub3`. Column `based_on` lists the inferred names a row relies on.
 
 A reading pass went through all the `position` names once: 47 got a name from their code (`reading`), and the
 names they gave let 96 more be described as `tail` and a few as `caller`. The 359 left are mostly steps inside
 long routines (the expression parser and decompiler, the math library, the card reader, the BASIC
-statement executors) whose purpose only shows in context; they are the ones to work on next. To correct a name, edit the CSV and run **HP71LabelInferred.java** again, with `ok` or `wrong`
+statement executors) whose purpose only shows in context; they are the ones to work on next.
+
+To correct a name, edit the CSV and run **HP71LabelInferred.java** again, with `ok` or `wrong`
 in the `review` column as for the HP48.
 
 ## Headless use
@@ -494,7 +496,9 @@ the other sources.
 - Jim Donnelly's *An Introduction to HP 48 System RPL and Assembly Language Programming* and Mika
   Heiskanen's entry list: the behaviour of control words and the duplicate opcode encodings.
 - Jazz 6.8 by Mika Heiskanen and Jan Brittenson: HP's supported HP48 entry list.
-- HP's *HP71 Entry Points* list: the HP-71B names.
+- HP's *HP71 Entry Points* list (`hp71ep.a`): the HP-71B names. A copy is published with J-F Garnier's Emu71
+  at <https://www.jeffcalc.hp41.eu/emu71/files/hp71ep.txt>; its 1,856 symbols and addresses are identical
+  to the list this project was built from.
 - *HP-71 Software Internal Design Specification, Volume II: Entry Point and Poll Interfaces (1BBBB)*,
   Hewlett-Packard, December 1983, part 00071-90069: titles and the names of HP-71B routines that HP did
   not support. The scan was retrieved from [literature.hpcalc.org](https://literature.hpcalc.org/).

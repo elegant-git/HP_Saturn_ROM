@@ -464,7 +464,6 @@ address,name,kind,method,confidence,evidence,callers,size_nibbles,excerpt,pass,b
 0B581,C=-C-1.P_DATLEN,subroutine,body,exact,the whole routine is: C=-C-1 P; then falls into DATLEN (0B584),SPACE,3,C=-C-1 P,1,,,
 0BC36,poll_pCMPLX,subroutine,reading,high,"saves D0 and D1 in FUNCD0 and the stack pointer, then issues the poll pCMPLX (FPOLL)","STORE, kw_RES",64,R1=A; AD0EX; D0=(5) 2F8BB FUNCD0; DAT0=A A; D0=D0+ 5; DAT0=C B,1,,,
 0BC78,kw_FOR.sub3,subroutine,caller,exact,called only from kw_FOR (0865A),kw_FOR,6,GOSUBL 0C65F INVNaN,5,,,
-0BDB1,rdST_2F6DB,subroutine,reading,medium,"reads the 3 nibbles at 2F6DB into status bits (CSTEX), keeping C(A) and D1","0E21C, MPOP1N, MPOP2N, kw_NEXT.sub2, uRND>P",27,D=C A; CD1EX; D1=(5) 2F6DB; CSTEX; C=DAT1 XS; CSTEX,1,,,
 0C196,kw_RAD.pos1,subroutine,position,exact,"21 nibbles after kw_RAD (0C181), the closest name before it; calls GETCON","kw_DEG, kw_RAD",20,P= 7; GOSUBL 0DAA3 GETCON; D=C W; C=0 W; C=C-1 A; C=C-1 A,12,,,
 0C344,DXP100.sub1,subroutine,caller,exact,called only from DXP100 (0CF7F),DXP100,11,C=0 W; D=0 W; P= 14; D=D+1 P,5,,,
 0C34F,BRTF.sub1,subroutine,caller,exact,called only from BRTF (0DC15),BRTF,16,BCEX W; CDEX W; BCEX W; ACEX W; GOTO 0C4B2 DV15S,5,,,

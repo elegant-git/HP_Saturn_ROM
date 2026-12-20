@@ -27,7 +27,9 @@ Notes:
 Names and addresses in the scripts were taken from:
 
 - *HP71 Entry Points* (`hp71ep.a`): HP's supported entry points, RAM and I/O locations of the HP-71B
-  (also in `decomp48_hp71b/`)
+  (also in `decomp48_hp71b/`). The same list is published with J-F Garnier's Emu71 at
+  <https://www.jeffcalc.hp41.eu/emu71/files/hp71ep.txt>; checked identical (1,856 symbols, same names and
+  addresses). From its non-entry symbols the scripts also use `uMODES` (#0BDB1), a ROM routine.
 - HP's supported HP48 entry list, as shipped with Jazz 6.8 by Mika Heiskanen and Jan Brittenson
 - Mika Heiskanen's sorted HP48 entry list
 - Jim Donnelly, *An Introduction to HP 48 System RPL and Assembly Language Programming*
