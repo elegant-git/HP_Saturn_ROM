@@ -53,7 +53,7 @@ come from HP's list *HP71 Entry Points* (`hp71ep.a`).
 - In some places the ROM jumps into the middle of an instruction. Such a target can't be shown on a line of
   its own, so `CMOSTV` (0168F) and `kw_MIN` (0E8C5) have no label in the listing.
 
-Compared with the Ghidra result, the listing has the same 29,003 instructions at the same addresses.
+Compared with the Ghidra result, the listing has the same 31,052 instructions at the same addresses.
 
 ## Licence
 

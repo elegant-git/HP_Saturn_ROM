@@ -33,8 +33,9 @@ Names and addresses in the scripts were taken from:
 - Jim Donnelly, *An Introduction to HP 48 System RPL and Assembly Language Programming*
 - *HP-71 Software Internal Design Specification, Volume II: Entry Point and Poll Interfaces (1BBBB)*,
   Hewlett-Packard, December 1983, part 00071-90069. The scan was retrieved from
-  <https://literature.hpcalc.org/>. Only names, addresses and short titles are taken from it; the
-  document and its text are not included.
+  <https://literature.hpcalc.org/>. Only names and short titles are taken from it (in
+  `Saturn/data/hp71b/hp71b_cdcc_ids_names.csv`); their addresses in version 2CDCC are this project's work.
+  The document and its text are not included.
 
 ## ROM images
 

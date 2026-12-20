@@ -26,7 +26,39 @@
 0107E:if 29 ')'
 01083:if 26 '&'
 01088:end of table; falls out here when nothing matched
+01151=FLDEV+ - Make Device Code Explicit (HP IDS Vol. II, page 242, not supported by HP)
+01151=placed here by this project, exact: D(0) and D(4-1) hold the device code; DSRC turns them into FLDEVX's D(S), D(3-0)
+012A7=MEMCK+ - Check Avail Memory With, Without Leeway (HP IDS Vol. II, page 712, not supported by HP)
+012A7=placed here by this project, exact: amount in B(A), P selects leeway; MEMCKL copies C to B then continues here
+012AE=CHKSPC - Check Available Memory With Leeway (HP IDS Vol. II, page 712, not supported by HP)
+012AE=placed here by this project, exact: leeway always added to C(A)
+012C2=CHKSPF - Check Available Memory Without Leeway (HP IDS Vol. II, page 712, not supported by HP)
+012C2=placed here by this project, exact: no leeway, D1 at the available-memory end pointer
+01448=CLCOLL - Collapse Buffer Pointers to CLCSTK (HP IDS Vol. II, page 714, not supported by HP)
+01448=placed here by this project, exact: collapse buffer pointers to CLCSTK (D1=2F585, P=12)
+01455=SYCOLL - Collapse Buffer Pointers to SYSEN (HP IDS Vol. II, page 714, not supported by HP)
+01455=placed here by this project, exact: collapse buffer pointers to SYSEN (D1=2F58A, P=13)
+01462=BBCOLL - Collapse Input, Output Buffer Pointers (HP IDS Vol. II, page 714, not supported by HP)
+01462=placed here by this project, exact: collapses to SYSEN (01455) and stores C in INBS
+01466=INBS=C - Set INBS to the Value in C (HP IDS Vol. II, page 714, not supported by HP)
+01466=placed here by this project, exact: stores C(A) at INBS (2F6C6)
+01472=D1=IBS - Set D1 to Start of Input Buffer (HP IDS Vol. II, page 714, not supported by HP)
+01472=placed here by this project, exact: D1 = contents of INBS (2F6C6)
+01481=OBPRD - Read Output Buffer Pointers (HP IDS Vol. II, page 714, not supported by HP)
+01481=placed here by this project, exact: reads OUTBS (2F58F) and AVMEMS
+0148C=OBLCHP - Compute Output Buffer Length (HP IDS Vol. II, page 714, not supported by HP)
+0148C=placed here by this project, exact: output buffer length = AVMEMS - OUTBS
+01497=AVS=C - Set AVMEMS to Value in C (HP IDS Vol. II, page 714, not supported by HP)
+01497=placed here by this project, exact: stores C(A) at AVMEMS (2F594); AVS=D0 continues here after CD0EX
+015B3=SNAPLC - Save Snapshot of CPU in Any Buffer (HP IDS Vol. II, page 727, not supported by HP)
+015B3=placed here by this project, high: saves into a caller-chosen buffer; SNAPSV continues here after setting D1; called by MESSG as the volume lists
+015E5=RLINFO - Release File Info Block From Save Stack (HP IDS Vol. II, page 729, not supported by HP)
+015E5=placed here by this project, exact: loads the file-info size (32) and falls into SRLEAS
 01627:command line prompt sequence: "\x0D\x0A\x1B<\x1BR\\x1B>"
+01663=CMDS00 - Display Cmd Stack Entry (HP IDS Vol. II, page 398, not supported by HP)
+01663=placed here by this project, exact: initialises to the first command stack entry (CMD1ST), then the prompt and CMDS20
+01667=CMDS10 - Display Cmd Stack Entry (HP IDS Vol. II, page 398, not supported by HP)
+01667=placed here by this project, exact: puts up the command stack prompt, then CMDS20
 01C5B:return to 01C72
 01C86:case P=0
 01C89:case P=1
@@ -64,16 +96,29 @@
 027F3:end of table; falls out here when nothing matched
 029F6=GOSUB: parse
 029F6=GOTO: parse
+02A52=RESTRP - RESTORE Statement Parse (HP IDS Vol. II, page 761, not supported by HP)
+02A52=placed here by this project, exact: parse routine of RESTORE in the keyword table
 02A52=RESTORE: parse
 02A6E=WAIT: parse
+02A6E=FIX: parse
+02A6E=SCI: parse
+02A6E=ENG: parse
+02A6E=CONTRAST: parse
+02A6E=WIDTH: parse
+02A6E=PWIDTH: parse
 02A82:if F5 token ELSE
 02A87:end of table; falls out here when nothing matched
+02AAB=BEEPP - BEEP Statement Parse (HP IDS Vol. II, page 762, not supported by HP)
+02AAB=placed here by this project, exact: parse routine of BEEP in the keyword table
 02AAB=BEEP: parse
 02AB6:if E0 token ON
 02ABB:if E1 token OFF
 02AC0:end of table; falls out here when nothing matched
 02AC6=DELAY: parse
+02AC6=WINDOW: parse
 02AD8=LET: parse
+02B28=ONP - ON Statement Parse (HP IDS Vol. II, page 764, not supported by HP)
+02B28=placed here by this project, exact: parse routine of ON in the keyword table
 02B28=ON: parse
 02B2C:if E3 token ERROR
 02B31:if E4 token TIMER
@@ -82,6 +127,7 @@
 02B84:if DD token GOTO
 02B89:if DE token RESTORE
 02B8E:end of table; falls out here when nothing matched
+02BB0=UNPROTEC: parse
 02D4E=OPTION: parse
 02D52:if E9 token BASE
 02D57:if token XFN, LEX file 01, word 06
@@ -95,14 +141,22 @@
 02D97:if token XWORD, LEX file 01, word 3D
 02DA0:if token XWORD, LEX file 01, word 1C
 02DA9:end of table; falls out here when nothing matched
+03067=GNXCR+ - Get Next Non-blank Character (HP IDS Vol. II, page 509, not supported by HP)
+03067=placed here by this project, exact: D1 two nibbles before the scan; GNXTCR backs up D1 then continues here
 03093=DEF: parse
 03097:if E5 token KEY
 0309C:end of table; falls out here when nothing matched
+031F7=LINPTP - LINPUT Statement Parse (HP IDS Vol. II, page 766, not supported by HP)
+031F7=placed here by this project, exact: parse routine of LINPUT in the keyword table
 031F7=LINPUT: parse
+031FA=INPUTP - INPUT Statement Parse (HP IDS Vol. II, page 766, not supported by HP)
+031FA=placed here by this project, exact: parse routine of INPUT in the keyword table
 031FA=INPUT: parse
 03214:if F2 token IN
 03219:if F1 token COMMA
 0321E:end of table; falls out here when nothing matched
+03237=READP - READ, READ# Statement Parse (HP IDS Vol. II, page 766, not supported by HP)
+03237=placed here by this project, exact: parse routine of READ in the keyword table
 03237=READ: parse
 0328F=INTEGER: parse
 0328F=REAL: parse
@@ -132,6 +186,10 @@
 034C9:if 22 '"'
 034CE:if 27 '''
 034D3:end of table; falls out here when nothing matched
+03512=VARP05 - Variable Parse (HP IDS Vol. II, page 514, not supported by HP)
+03512=placed here by this project, exact: token already in A after NTOKEN; VARP calls NTOKEN then continues here
+0352C=R3=D1C - Save C(A) & D1 in R3 (HP IDS Vol. II, page 342, not supported by HP)
+0352C=placed here by this project, exact: saves C(A) and D1 in R3; R3=D10 continues here after CD0EX
 03548=ALL: parse
 03548=BASE: parse
 03548=ERROR: parse
@@ -142,38 +200,82 @@
 03548=TIMER: parse
 03548=USING: parse
 03568=DATA: parse
+03599=PRTP - PRINT Statement Parse (HP IDS Vol. II, page 769, not supported by HP)
+03599=placed here by this project, exact: parse routine of PRINT in the keyword table
 03599=PRINT: parse
 035A4=DISP: parse
+035A7=DSPP02 - Implied DISP Statement Parse (HP IDS Vol. II, page 769, not supported by HP)
+035A7=placed here by this project, exact: implied DISP with S8 already set; DISPP clears S8 then continues here
 035B9:if F1 token COMMA
 035BE:if F2 token IN
 035C3:if F7 token TAB
 035C8:end of table; falls out here when nothing matched
 0362C:if FD token USING
 03631:end of table; falls out here when nothing matched
+03699=NUMK0 - Output Byte, Check for Valid Numeric Expr (HP IDS Vol. II, page 517, not supported by HP)
+03699=placed here by this project, exact: outputs the byte in A(B), then NUMCK
+036D1=COMCK1 - Comma Check (HP IDS Vol. II, page 519, not supported by HP)
+036D1=placed here by this project, exact: checks whether A(B) is tCOMMA; COMCK calls NTOKEN then continues here
+036DE=DATACK - Output Literal Delimited by Quotes (HP IDS Vol. II, page 521, not supported by HP)
+036DE=placed here by this project, exact: skips blanks, accepts single or double quote, then OUTLIT
 0375B=KEY: parse
+03784=ENDLINE: parse
+0378E=POKEP - POKE Statement Parse (HP IDS Vol. II, page 771, not supported by HP)
+0378E=placed here by this project, exact: parse routine of POKE in the mainframe XROM 01 keyword table
+0378E=POKE: parse
+0379D=CHARSET: parse
+0379D=GDISP: parse
+0379D=LOCK: parse
+0379D=PUT: parse
+0379D=STARTUP: parse
+037A5=ADJABS: parse
+037A5=ADJUST: parse
+037A5=SETDATE: parse
+037A5=SETTIME: parse
 037B2=SUB: parse
 0389C=CALL: parse
 039C6=LR: parse
 03A03=ADD: parse
+03A03=DROP: parse
 03A0E=STAT: parse
 03A24=END: parse
 03A28:if B9 token DEF
 03A2D:if C1 token SUB
 03A32:if F8 token ALL
 03A37:end of table; falls out here when nothing matched
+03A4E=CREATE: parse
+03A6E=RANDOMIZ: parse
 03A89=PURGE: parse
 03A8C=CAT: parse
+03ADB=ASSIGN: parse
+03AF7:if 83 token *
+03AFC:end of table; falls out here when nothing matched
 03B0C=COPY: parse
+03B1C=RENAME: parse
 03B51:if F3 token TO
 03B56:end of table; falls out here when nothing matched
 03B6E=NAME: parse
+03B82=PRIVATE: parse
+03B85=MERGE: parse
+03B8F=SECURE: parse
+03B8F=UNSECURE: parse
 03B92=LIST: parse
+03B92=PLIST: parse
+03C4B=RENUMBER: parse
 03C62=RETURN: parse
+03C69=RESET: parse
+03C6D:if token XWORD, LEX file 01, word 15
+03C76:end of table; falls out here when nothing matched
 03C7B=CFLAG: parse
 03C7B=SFLAG: parse
 03C7F:if F8 token ALL
 03C84:if token XWORD, LEX file 01, word 36
 03C8D:end of table; falls out here when nothing matched
+03CA4=DEFAULT: parse
+03CA8:if E0 token ON
+03CAD:if E1 token OFF
+03CB2:if token XWORD, LEX file 01, word 26
+03CBB:end of table; falls out here when nothing matched
 03D23:poll pFSPCp
 03D39:if D2 token MAIN
 03D3E:if D1 token PORT
@@ -182,10 +284,15 @@
 03D51:end of table; falls out here when nothing matched
 03D5B:poll pDEVCp
 03D9A=USER: parse
+03D9A=LC: parse
 03D9E:if E0 token ON
 03DA3:if E1 token OFF
 03DA8:end of table; falls out here when nothing matched
+03DAE=CHAIN: parse
 03DB1=RUN: parse
+03E0B=TRANSFOR: parse
+03E61:if token XWORD, LEX file 01, word 2E
+03E6A:end of table; falls out here when nothing matched
 03EBB:if F3 token TO
 03EC0:if F8 token ALL
 03EC5:if CF token KEYS
@@ -196,10 +303,34 @@
 03FB2=PAUSE: parse
 03FB2=RADIANS: parse
 03FB2=STOP: parse
+03FB2=BYE: parse
+03FB2=STD: parse
+03FB2=CLSTAT: parse
+03FB2=EXACT: parse
+03FB2=POP: parse
+03FB2=PROTECT: parse
+03FB4=CNV2UC - Converts 8 chars to uppercase (HP IDS Vol. II, page 97, not supported by HP)
+03FB4=placed here by this project, exact: skips blanks, then CNVWUC
 04B31=BASIC statement FN (token 00): execution
+04BE6=SHFTKN - Lex Analysis (HP IDS Vol. II, page 488, not supported by HP)
+04BE6=placed here by this project, exact: places the token in C(B) in front of the tokens in A (ASL W twice, A=C B), then ALLDUN
+04BF2=HOWARD - Lex Analysis (HP IDS Vol. II, page 488, not supported by HP)
+04BF2=placed here by this project, high: like ALLDUN but with the lexbuffer pointer already in C(A); output pointer reloaded from RAM
+0508B=GTEXTM - Get Text for Keyword/Function (HP IDS Vol. II, page 147, not supported by HP)
+0508B=placed here by this project, high: text of a main-table token: loads the main table address (LC 1E59F)
+0509B=GTEXTX - Get Text for Keyword/Function (HP IDS Vol. II, page 147, not supported by HP)
+0509B=placed here by this project, high: text of an XWORD or XFN token (XMTADR)
+05109=LIN#CK - Line number decompile (HP IDS Vol. II, page 149, not supported by HP)
+05109=placed here by this project, exact: returns if A(B) is not tLINE#, else falls into LIN#D+
+05125=LIN#A+ - Line number decompile (HP IDS Vol. II, page 149, not supported by HP)
+05125=placed here by this project, exact: as LIN#AU with the line number already in B(3-0)
+0515A=ASCO2 - Ascii Stream Decompiler (HP IDS Vol. II, page 151, not supported by HP)
+0515A=placed here by this project, medium: as ASCICK with the first character already known in C(B); this point outputs C(B) and continues the ASCICK loop
 05216=DEF: decompile
 0526E=LET: decompile
 05280=DESTROY: decompile
+05287=DECDC - Decompiles Variable Declarations (HP IDS Vol. II, page 730, not supported by HP)
+05287=placed here by this project, exact: decompile routine of DIM, REAL, INTEGER and SHORT in the keyword table
 05287=DIM: decompile
 05287=INTEGER: decompile
 05287=REAL: decompile
@@ -211,13 +342,24 @@
 052D2:if 0F / token LINE#
 052D7:if FC / token !
 052DC:end of table; falls out here when nothing matched
+052F8=ENDDC - Decompile END Statement (HP IDS Vol. II, page 154, not supported by HP)
+052F8=placed here by this project, exact: decompile routine of END in the keyword table
 052F8=END: decompile
 052FC=TRACE: decompile
+052FC=DEFAULT: decompile
 05303=DEGREES: decompile
 05303=PAUSE: decompile
 05303=RADIANS: decompile
 05303=RETURN: decompile
 05303=STOP: decompile
+05303=BYE: decompile
+05303=STD: decompile
+05303=CLSTAT: decompile
+05303=EXACT: decompile
+05303=POP: decompile
+05303=PROTECT: decompile
+05352=REMDC - REMark or DATA Statement Decompile (HP IDS Vol. II, page 154, not supported by HP)
+05352=placed here by this project, exact: decompile routine of REM and DATA in the keyword table
 05352=ALL: decompile
 05352=BASE: decompile
 05352=DATA: decompile
@@ -228,27 +370,59 @@
 05352=TAB: decompile
 05352=TIMER: decompile
 05352=USING: decompile
+053F4=RANDOMIZ: decompile
 05445=INPUT: decompile
 05445=LINPUT: decompile
 05450=DISP: decompile
 05450=PRINT: decompile
 05470=ADD: decompile
+05470=DROP: decompile
+05470=ENDLINE: decompile
 0548A=READ: decompile
 05493=DELAY: decompile
 05493=LR: decompile
 05493=WAIT: decompile
+05493=ADJABS: decompile
+05493=ADJUST: decompile
+05493=FIX: decompile
+05493=SCI: decompile
+05493=ENG: decompile
+05493=CHARSET: decompile
+05493=CONTRAST: decompile
+05493=GDISP: decompile
+05493=LOCK: decompile
+05493=WIDTH: decompile
+05493=POKE: decompile
+05493=PUT: decompile
+05493=PWIDTH: decompile
+05493=WINDOW: decompile
+05493=SETDATE: decompile
+05493=SETTIME: decompile
+05493=STARTUP: decompile
 054AF=CFLAG: decompile
 054AF=SFLAG: decompile
+054C9=ASSIGN: decompile
 054E5=NAME: decompile
+054E5=PRIVATE: decompile
+054ED=ONDC - ON..GOTO,..GOSUB,..RESTORE Decompile (HP IDS Vol. II, page 732, not supported by HP)
+054ED=placed here by this project, exact: decompile routine of ON in the keyword table
 054ED=ON: decompile
 05508=RUN: decompile
+05508=CHAIN: decompile
 0552E=GOSUB: decompile
 0552E=GOTO: decompile
 0552E=RESTORE: decompile
 0557D=OFF: decompile
 05585=OPTION: decompile
 055E0=KEY: decompile
+05621=TRANSFOR: decompile
+0564E=CREATE: decompile
+05722=COPYDC - PURGE, COPY Decompile (HP IDS Vol. II, page 733, not supported by HP)
+05722=placed here by this project, exact: decompile routine of COPY in the keyword table
 05722=COPY: decompile
+05726=RENMDC - PURGE, COPY Decompile (HP IDS Vol. II, page 733, not supported by HP)
+05726=placed here by this project, exact: decompile routine of RENAME in the mainframe XROM 01 keyword table
+05726=RENAME: decompile
 05745=CAT: decompile
 05745=PURGE: decompile
 05760:if C4 / token NEXT
@@ -261,14 +435,22 @@
 05783:end of table; falls out here when nothing matched
 057C9:poll pFILDC
 05839=LIST: decompile
+05839=PLIST: decompile
+05839=RENUMBER: decompile
+05839=SECURE: decompile
+05839=UNSECURE: decompile
+05844=MERGE: decompile
 0584C=BEEP: decompile
 0584C=USER: decompile
+0584C=LC: decompile
 05850:if E0 / token ON
 05855:if E1 / token OFF
 0585A:end of table; falls out here when nothing matched
 0586A=SUB: decompile
 058BC=CALL: decompile
 058F2=STAT: decompile
+05902=UNPROTEC: decompile
+05911=RESET: decompile
 05C79:if B3 / token XFN
 05C7E:if 7D '}' / token ARRAY
 05C83:if 7C '|' / token FN
@@ -280,6 +462,8 @@
 05CA1:end of table; falls out here when nothing matched
 06422:-> decompile routine of CAT
 06427:-> parse routine of CAT
+0642C=CAT - Executes CAT Command (HP IDS Vol. II, page 758, not supported by HP)
+0642C=placed here by this project, exact: execution routine of CAT in the keyword table
 0642C=BASIC statement CAT (token EC): execution
 064EA:if 33 '3'
 064EF:if 32 '2'
@@ -289,15 +473,37 @@
 06503:if 6B 'k' / token FP
 06508:end of table; falls out here when nothing matched
 065CF:poll pCAT
+06668=CAT$ - CATalog Function (HP IDS Vol. II, page 327, not supported by HP)
+06668=placed here by this project, exact: execution address of the CAT$ function in the mainframe XROM 01 keyword table
+06668=BASIC function CAT$ (XROM 01 token 0B): execution
+066F2:poll pCAT$
 066FC:error 58: Invalid Filespec
 0695E=BASIC statement DELETE (token B7): execution
 0699B=BASIC statement AUTO (token EE): execution
+06A36:-> decompile routine of PLIST
+06A3B:-> parse routine of PLIST
+06A40=BASIC statement PLIST (XROM 01 token 1A): execution
 06A51:poll pLIST
 06A5F:poll pLIST2
 06A6C:-> decompile routine of LIST
 06A71:-> parse routine of LIST
 06A76=BASIC statement LIST (token BB): execution
+06BF8=GETPR - Get File Protection of Specified File (HP IDS Vol. II, page 318, not supported by HP)
+06BF8=placed here by this project, exact: A(A) points to the file header; D1=A then GETPR1
+06C70:poll pMERGE
+06C7E:poll pMRGE2
 06C88:error 63: Invalid File Type
+06C9C:-> decompile routine of MERGE
+06CA1:-> parse routine of MERGE
+06CA6=BASIC statement MERGE (XROM 01 token 39): execution
+06F19=FLSKPB - File Skip (HP IDS Vol. II, page 319, not supported by HP)
+06F19=placed here by this project, exact: B(A) at the file header; C=B A then FILSKP
+06F1B=FILSKP - File Skip (HP IDS Vol. II, page 319, not supported by HP)
+06F1B=placed here by this project, exact: C(A) at the file header; A=C A then FILSK+
+06F2F:-> decompile routine of CHAIN
+06F34:-> parse routine of CHAIN
+06F39=BASIC statement CHAIN (XROM 01 token 11): execution
+06F5A=BASIC statement CONT (XROM 01 token 18): execution
 06F64:-> decompile routine of RUN
 06F69:-> parse routine of RUN
 06F6E=BASIC statement RUN (token FE): execution
@@ -312,15 +518,33 @@
 07617:poll pBSCex
 07635:-> decompile routine of END
 0763A:-> parse routine of END
+0763F=END - END, END ALL, END SUB, END DEF Statements (HP IDS Vol. II, page 739, not supported by HP)
+0763F=placed here by this project, exact: execution routine of END in the keyword table
 0763F=BASIC statement END (token DA): execution
+0764B=END10 - STOP Statement Execute (HP IDS Vol. II, page 739, not supported by HP)
+0764B=placed here by this project, medium: STOP and END both go to ENDBIN, which checks for END SUB / END DEF; no separate entry in this ROM, so the same address as ENDBIN
 0768C:-> decompile routine of STOP
 07691:-> parse routine of STOP
+07696=STOP - STOP Statement Execute (HP IDS Vol. II, page 739, not supported by HP)
+07696=placed here by this project, exact: execution routine of STOP in the keyword table
 07696=BASIC statement STOP (token D9): execution
 076C8:-> decompile routine of PAUSE
 076CD:-> parse routine of PAUSE
 076D2=BASIC statement PAUSE (token D7): execution
+0771D=GETPeF - Check protection & get file start/EOF (HP IDS Vol. II, page 263, not supported by HP)
+0771D=placed here by this project, high: checks file protection (GETPRO, error if protected) and falls into GETSTC
+0775F=GETSTe - Get start/EOF Curr File/Error exit not BASIC (HP IDS Vol. II, page 263, not supported by HP)
+0775F=placed here by this project, high: GETSTC, then error exit (MFERR) if the file is not BASIC
+077D7=ATCHK - Find Label in Current Program (HP IDS Vol. II, page 179, not supported by HP)
+077D7=placed here by this project, high: late entry of FINDLB that checks for @ or end of line; FINDLB's loop ends here
+0788A=CPL#15 - Compute Line # with C anywhere in stmt (HP IDS Vol. II, page 268, not supported by HP)
+0788A=placed here by this project, exact: address in C; CPL#10 does CD0EX then continues here
+07932=PFNDL* - Find Line# Within Program (HP IDS Vol. II, page 269, not supported by HP)
+07932=placed here by this project, high: line-number search with D at the end of the range; called from RENUMBER
 079B0:-> decompile routine of RESTORE
 079B5:-> parse routine of RESTORE
+079BA=RESTOR - Statement Execution (HP IDS Vol. II, page 742, not supported by HP)
+079BA=placed here by this project, exact: execution routine of RESTORE in the keyword table
 079BA=BASIC statement RESTORE (token DE): execution
 079DF:-> decompile routine of GOSUB
 079E4:-> parse routine of GOSUB
@@ -328,6 +552,12 @@
 079F0:-> decompile routine of GOTO
 079F5:-> parse routine of GOTO
 079FA=BASIC statement GOTO (token DD): execution
+07B80=PRSCOP - Compute Program Scope (HP IDS Vol. II, page 181, not supported by HP)
+07B80=placed here by this project, high: calls GETSTC to position in the file, then PRSC00
+07B88=PRSCKB - Compute Program Scope; Return if SUSP (HP IDS Vol. II, page 181, not supported by HP)
+07B88=placed here by this project, high: returns if the program is suspended (calls 07B71, RTNC), then falls into PRSC00
+07C31=CHAIN* - Chain Subprograms, Labels, DEF FNs (HP IDS Vol. II, page 272, not supported by HP)
+07C31=placed here by this project, exact: D1 at the sub-link of the file, D at end of file; CHAIN- falls into it after setting D1 and D
 07C8C:if F6 / token STEP
 07C91:if B9 / token DEF
 07C96:if BA / token ENDDF
@@ -335,6 +565,9 @@
 07CA0:if C2 / token ENDSB
 07CA5:end of table; falls out here when nothing matched
 07D8D:poll pZERPG
+07DDC:-> decompile routine of LC
+07DE1:-> parse routine of LC
+07DE6=BASIC statement LC (XROM 01 token 31): execution
 07DEE:-> decompile routine of USER
 07DF3:-> parse routine of USER
 07DF8=BASIC statement USER (token E2): execution
@@ -345,13 +578,28 @@
 07F86:-> decompile routine of OFF
 07F8B:-> parse routine of OFF
 07F90=BASIC statement OFF (token E1): execution
-07FB5:goes on at 07FE2, inside the instruction at 07FE0 (overlapping code)
-08073:goes on at 08075, inside the instruction at 08074 (overlapping code)
+07FD5:goes on at 07FD8, inside the instruction at 07FD8 (overlapping code)
+07FD8:-> decompile routine of BYE
+07FDD:-> parse routine of BYE
+07FE2=BASIC statement BYE (XROM 01 token 0A): execution
+07FF7=ONERR - Execute branch of ON TIMER/ERROR (HP IDS Vol. II, page 737, not supported by HP)
+07FF7=placed here by this project, high: sets sONERR (S4), skips the line and falls into ONTIMR
 080E1:poll pTIMR#
+081B0:-> decompile routine of RENAME
+081B5:-> parse routine of RENAME
+081BA=BASIC statement RENAME (XROM 01 token 49): execution
 081C1:-> decompile routine of COPY
 081C6:-> parse routine of COPY
 081CB=BASIC statement COPY (token B5): execution
 08278:poll pCOPYx
+08461=RDINFS - Read Source File Info (HP IDS Vol. II, page 718, not supported by HP)
+08461=placed here by this project, exact: clears S3 (source) and goes to RDINFO
+08468=RDINFD - Read Dest File Info (HP IDS Vol. II, page 718, not supported by HP)
+08468=placed here by this project, exact: sets S3 (destination) and falls into RDINFO
+084C1=CREATF - Create File in MAIN (HP IDS Vol. II, page 254, not supported by HP)
+084C1=placed here by this project, exact: D(S)=0 (create in MAIN), falls into CRETF+
+0862A=EXCADR - Compute Exec Addr of Token (HP IDS Vol. II, page 63, not supported by HP)
+0862A=placed here by this project, exact: like EXCAD+ but assumes the main table in the mainframe; code loads LC(5) 1E5A2 (main table) and falls into EXCAD+
 08648:error 31: Data Type
 08650:-> decompile routine of FOR
 08655:-> parse routine of FOR
@@ -376,11 +624,24 @@
 08A48=BASIC statement TAB (token F7): execution
 08A48=BASIC statement TIMER (token E4): execution
 08A48=BASIC statement USING (token FD): execution
+08A71=TKSCN4 - Token Scan (HP IDS Vol. II, page 231, not supported by HP)
+08A71=placed here by this project, high: D0 at a statement length byte; TKSCN+ skips tEOL and line number to reach it
+08AB9=EOLSN7 - tEOL Scan (HP IDS Vol. II, page 232, not supported by HP)
+08AB9=placed here by this project, high: D0 at t@ with C(B)=tEOL; skips the statement with LINSKP and joins EOLSN5
 08AC0:goes on at 08AC3, inside the instruction at 08AC3 (overlapping code)
 08AC3:-> decompile routine of KEY
 08AC8:-> parse routine of KEY
 08ACD=BASIC statement KEY (token E5): execution
 08AFD:error 44: RTN w/o GOSUB
+08B9F=KYMRG+ - Key Merge (HP IDS Vol. II, page 304, not supported by HP)
+08B9F=placed here by this project, medium: keycode in C(B) and entry length in C(6-2) already built; KEYMRG builds C then continues here
+08CD4=KYFND+ - Key Assignment Find (HP IDS Vol. II, page 233, not supported by HP)
+08CD4=placed here by this project, high: keycode and keys-file header already in registers; KEYFND reaches this point after FILEF
+08F3E=POPGSB - Pop Stack (HP IDS Vol. II, page 372, not supported by HP)
+08F3E=placed here by this project, medium: described together with POPUPD (pop the GOSUB stack); no separate entry in this ROM, so the same address as POPUPD
+08FC5:-> decompile routine of POP
+08FCA:-> parse routine of POP
+08FCF=BASIC statement POP (XROM 01 token 41): execution
 08FD6:-> decompile routine of RETURN
 08FDB:-> parse routine of RETURN
 08FE0=BASIC statement RETURN (token DB): execution
@@ -393,9 +654,19 @@
 091E9:if F4 / token THEN
 091EE:if FC / token !
 091F3:end of table; falls out here when nothing matched
+09210=BASIC function KEYDOWN (XROM 01 token 30): execution
+092B7:-> decompile routine of PUT
+092BC:-> parse routine of PUT
+092C1=BASIC statement PUT (XROM 01 token 45): execution
+092FA=BASIC function KEYDEF$ (XROM 01 token 2F): execution
 093CB:poll pWARN
 093F5:poll pERROR
 09471:poll pMEM
+097FC=BASIC function ERRM$ (XROM 01 token 21): execution
+0999D=MsgAvs - Build message from table, in AvMemSt (HP IDS Vol. II, page 240, not supported by HP)
+0999D=placed here by this project, exact: algorithm 'MsgAvs: set D0=AvMemSt, copy ERRN' (D0=AVS, read 2F7E4) then TBMSG$
+099AD=TBMSTX - Find and Build Message From Lex Table (HP IDS Vol. II, page 240, not supported by HP)
+099AD=placed here by this project, exact: algorithm 'TBMSTX: save message number in B' (B=C A) after TBMSG$ sets P=15
 09CBE:poll pFILXQ
 09D75:if D0 / token CARD
 09D7A:if D1 / token PORT
@@ -404,7 +675,15 @@
 09D89:if EF / token XWORD
 09D8E:if C4 / token NEXT
 09D93:end of table; falls out here when nothing matched
+09E9B=PDEV+ - Evaluate Num Expression as Port Device (HP IDS Vol. II, page 307, not supported by HP)
+09E9B=placed here by this project, exact: D0 2 nibbles before the expression; D0+2 and falls into PDEV
+09EA4=PDEV1 - Evaluate Num Expression as Port Device (HP IDS Vol. II, page 307, not supported by HP)
+09EA4=placed here by this project, high: expression already evaluated on the math stack; PDEV's code after EXPEX+ (ARGSTA)
 09F51:poll pFSPCx
+09FA9=FINDWF - Find a file (HP IDS Vol. II, page 310, not supported by HP)
+09FA9=placed here by this project, exact: loads the workfile name and falls into FILEF
+09FB3=FILEMF - Find a file (HP IDS Vol. II, page 310, not supported by HP)
+09FB3=placed here by this project, exact: as FILEF with the file name already in B(W)
 0A03F:-> decompile routine of PURGE
 0A044:-> parse routine of PURGE
 0A049=BASIC statement PURGE (token EB): execution
@@ -415,11 +694,27 @@
 0A328:-> decompile routine of NAME
 0A32D:-> parse routine of NAME
 0A332=BASIC statement NAME (token BD): execution
+0A386:-> decompile routine of UNSECURE
+0A38B:-> parse routine of UNSECURE
+0A390=BASIC statement UNSECURE (XROM 01 token 5A): execution
+0A397:-> decompile routine of SECURE
+0A39C:-> parse routine of SECURE
+0A3A1=BASIC statement SECURE (XROM 01 token 4F): execution
+0A430:poll pFPROT
+0A436:-> decompile routine of PRIVATE
+0A43B:-> parse routine of PRIVATE
+0A440=BASIC statement PRIVATE (XROM 01 token 43): execution
 0A459:error 64: Device Not Found
+0A466=BASIC statement SHOW (XROM 01 token 53): execution
 0A52C=BASIC statement EDIT (token B8): execution
 0A5C0:poll pEDIT
 0A5CA:error 63: Invalid File Type
+0A6F8=RFADJ+ - Adjusts Refs When Mem Moves=>Higher Addr (HP IDS Vol. II, page 709, not supported by HP)
+0A6F8=placed here by this project, exact: start of source in A(A); R0=A and falls into RFAD++
+0A93B=BASIC function VER$ (XROM 01 token 22): execution
+0A994:poll pVER$
 0A9BE=BASIC function NUM (token A3): execution
+0A9F8=BASIC function CHARSET$ (XROM 01 token 12): execution
 0AA4D=BASIC function UPRC$ (token AB): execution
 0AA83:revision letter 'D'
 0ABF8:-> decompile routine of SHORT
@@ -439,9 +734,17 @@
 0B215:-> parse routine of DESTROY
 0B21A=BASIC statement DESTROY (token BE): execution
 0B660=BASIC statement NOT (token 81): execution
+0B70D=BASIC function EXPONENT (XROM 01 token 25): execution
+0B721=BASIC function CLASS (XROM 01 token 14): execution
+0B736=SMALL - Create Special Consts (HP IDS Vol. II, page 447, not supported by HP)
+0B736=placed here by this project, exact: returns EPS in C(W) with P=14
+0B744=BIG+ - Create Special Consts (HP IDS Vol. II, page 447, not supported by HP)
+0B744=placed here by this project, exact: clears the sign and falls into BIG (+9.99999999999E499)
 0B76E=BASIC function MAXREAL (token 6C): execution
+0B777=BASIC function MINREAL (XROM 01 token 3A): execution
 0B7A1=BASIC function EPS (token 71): execution
 0B7AA=BASIC function INF (token 70): execution
+0B7B3=BASIC function NAN (XROM 01 token 3B): execution
 0B877=BASIC statement AND (token 8B): execution
 0B891=BASIC statement OR (token 8D): execution
 0B8A5=BASIC statement EXOR (token 8C): execution
@@ -450,8 +753,12 @@
 0B91F=BASIC function RES (token 7F): execution
 0BC60:poll pCMPLX
 0BDCF=BASIC function ASIN (token 99): execution
+0BDCF=BASIC function ASN (XROM 01 token 07): execution
 0BDE9=BASIC function ACOS (token 9A): execution
+0BDE9=BASIC function ACS (XROM 01 token 01): execution
 0BDFD=BASIC function ATAN (token 9B): execution
+0BDFD=BASIC function ATN (XROM 01 token 09): execution
+0BE12=BASIC function ANGLE (XROM 01 token 06): execution
 0BE26=BASIC function CHR$ (token A4): execution
 0BE53=BASIC function SIN (token 96): execution
 0BE67=BASIC function COS (token 97): execution
@@ -459,32 +766,64 @@
 0BE8E=BASIC function ERRN (token 76): execution
 0BED0=BASIC function ERRL (token 75): execution
 0BEEE=BASIC function EXP (token 94): execution
+0BF02=BASIC function EXPM1 (XROM 01 token 24): execution
 0BF1B:error 11: Invalid Arg
 0BF28=BASIC function LEN (token A9): execution
 0BF4A=BASIC function LN (token 91): execution
 0BF4A=BASIC function LOG (token 90): execution
 0BF62=BASIC function LOG10 (token 93): execution
+0BF62=BASIC function LGT (XROM 01 token 32): execution
+0BF76=BASIC function LOGP1 (XROM 01 token 34): execution
+0BF87:error 64: Device Not Found
+0BF92=BASIC function MEM (XROM 01 token 38): execution
 0C000=BASIC function PI (token 79): execution
+0C01B=BASIC function POS (XROM 01 token 42): execution
 0C104=BASIC function RMD (token 6D): execution
 0C117=BASIC function MOD (token 74): execution
+0C12A=BASIC function RED (XROM 01 token 48): execution
 0C143=BASIC statement DIV (token 86): execution
 0C155=BASIC function DEG (token 6F): execution
 0C16F=BASIC function SQR (token 92): execution
+0C16F=BASIC function SQRT (XROM 01 token 54): execution
 0C181=BASIC function RAD (token 6E): execution
 0C31F:error 34: XFN Not Found
+0D52D=BIASA- - Remove Exp bias from A (HP IDS Vol. II, page 479, not supported by HP)
+0D52D=placed here by this project, high: note 'BIASA+ = BIASA-' (adding 50000 twice); same address as BIASA+
+0D540=BIASC- - Remove Exp bias from C (HP IDS Vol. II, page 479, not supported by HP)
+0D540=placed here by this project, high: same address as BIASC+, as for BIASA-
+0DBBA=ATAN12 - ArcTan Inv Trig (12-dig argument) (HP IDS Vol. II, page 424, not supported by HP)
+0DBBA=placed here by this project, exact: like ASIN12/ACOS12, calls 0D706 (12-digit to 15-digit) and falls into ATAN15
+0DE2F:-> decompile routine of DROP
+0DE34:-> parse routine of DROP
+0DE39=BASIC statement DROP (XROM 01 token 1E): execution
+0DE44:-> decompile routine of CLSTAT
+0DE49:-> parse routine of CLSTAT
+0DE4E=BASIC statement CLSTAT (XROM 01 token 16): execution
 0DE68:-> decompile routine of ADD
 0DE6D:-> parse routine of ADD
 0DE72=BASIC statement ADD (token D5): execution
+0E2C8=BASIC function TOTAL (XROM 01 token 56): execution
 0E2D1=BASIC function MEAN (token 9D): execution
+0E2D1=BASIC function MEAN (XROM 01 token 37): execution
 0E2EF=BASIC function SDEV (token 9E): execution
+0E2EF=BASIC function SDEV (XROM 01 token 4D): execution
 0E31D=BASIC function PREDV (token 9F): execution
+0E35B=BASIC function CORR (XROM 01 token 19): execution
 0E3F2:-> decompile routine of LR
 0E3F7:-> parse routine of LR
 0E3FC=BASIC statement LR (token B6): execution
+0E54A=GETSD0 - Tests current statistical array (HP IDS Vol. II, page 472, not supported by HP)
+0E54A=placed here by this project, exact: saves D0 (SAVD0) and falls into GETSA
+0E64C:-> decompile routine of RANDOMIZ
+0E651:-> parse routine of RANDOMIZ
+0E656=BASIC statement RANDOMIZ (XROM 01 token 47): execution
 0E6BF=BASIC function RND (token A0): execution
+0E73D=FACTF - Internal Factorial (HP IDS Vol. II, page 416, not supported by HP)
+0E73D=placed here by this project, medium: internal factorial between FAC15S and FCSTRT; this point calls INFR15 as listed
 0E843=BASIC function FACT (token A8): execution
 0E851=BASIC function FP (token 6B): execution
 0E862=BASIC function INT (token 9C): execution
+0E862=BASIC function FLOOR (XROM 01 token 28): execution
 0E87B=BASIC function CEIL (token 72): execution
 0E894=BASIC function IP (token 6A): execution
 0E8AA=BASIC function MAX (token AD): execution
@@ -493,18 +832,53 @@
 0EA64:-> decompile routine of BEEP
 0EA69:-> parse routine of BEEP
 0EA6E=BASIC statement BEEP (token E8): execution
+0EADF=BP - Machine-level Beep (HP IDS Vol. II, page 348, not supported by HP)
+0EADF=placed here by this project, medium: frequency and duration as decimal numbers; converts them to hex (RJUST, DCHXW) and falls into BP+C
 0ED4E:-> decompile routine of WAIT
 0ED53:-> parse routine of WAIT
 0ED58=BASIC statement WAIT (token D8): execution
+0EDA1:-> decompile routine of RESET
+0EDA6:-> parse routine of RESET
+0EDAB=BASIC statement RESET (XROM 01 token 4B): execution
+0EDF4:-> decompile routine of WINDOW
+0EDF9:-> parse routine of WINDOW
+0EDFE=BASIC statement WINDOW (XROM 01 token 4E): execution
 0EE9C:-> decompile routine of DELAY
 0EEA1:-> parse routine of DELAY
 0EEA6=BASIC statement DELAY (token D6): execution
+0EF99:-> decompile routine of WIDTH
+0EF9E:-> parse routine of WIDTH
+0EFA3=BASIC statement WIDTH (XROM 01 token 35): execution
+0EFAF:-> decompile routine of PWIDTH
+0EFB4:-> parse routine of PWIDTH
+0EFB9=BASIC statement PWIDTH (XROM 01 token 46): execution
+0EFED:-> decompile routine of STD
+0EFF2:-> parse routine of STD
+0EFF7=BASIC statement STD (XROM 01 token 0C): execution
+0F002:-> decompile routine of ENG
+0F007:-> parse routine of ENG
+0F00C=BASIC statement FIX (XROM 01 token 0D): execution
+0F00C=BASIC statement SCI (XROM 01 token 0E): execution
+0F00C=BASIC statement ENG (XROM 01 token 0F): execution
+0F069:-> decompile routine of CONTRAST
+0F06E:-> parse routine of CONTRAST
+0F073=BASIC statement CONTRAST (XROM 01 token 17): execution
 0F1DD=BASIC statement THEN (token F4): execution
+0F276=DYNAMC - Variable Recall (HP IDS Vol. II, page 819, not supported by HP)
+0F276=placed here by this project, exact: execution address of the letter-digit variable tokens 60-69 in the keyword table
+0F27A=STATIC - Variable Recall (HP IDS Vol. II, page 819, not supported by HP)
+0F27A=placed here by this project, exact: execution address of the single-letter variable tokens 41-5A in the keyword table
+0F5ED=ASNST0 - Perform Variable Assignment (HP IDS Vol. II, page 735, not supported by HP)
+0F5ED=placed here by this project, high: like ASNMNT but without evaluating the destination; calls DEST, then the expression and STORE
 0F84C:error 31: Data Type
 0FA47:-> decompile routine of TRACE
 0FA4C:-> parse routine of TRACE
 0FA51=BASIC statement TRACE (token EA): execution
+0FE8F=TRTO- - Generate Trace Message (HP IDS Vol. II, page 228, not supported by HP)
+0FE8F=placed here by this project, high: D0 in the middle of a statement; computes the line number with CPL#10 inside TRTO+
 10076:poll pCURSR
+10DDB=LEXBUF - Set Up LEX Files Buffer (HP IDS Vol. II, page 88, not supported by HP)
+10DDB=placed here by this project, medium: power-on entry that also creates the statement buffer; calls 10DC7 (buffer #801 when S0) then falls into LEXBF+
 10EC4:buffer 801
 10EC7:buffer 808
 10ECA:buffer 809
@@ -520,24 +894,69 @@
 113FF:poll pWRCBF
 1141F:poll pRDCBF
 11467:error 41: Chnl# Not Found
+1159D:-> decompile routine of CREATE
+115A2:-> parse routine of CREATE
+115A7=BASIC statement CREATE (XROM 01 token 1B): execution
 115B5:error 63: Invalid File Type
 116DE:poll pCRT=8
 1174B:poll pCREAT
+11925=IOCNDO - I/O Buffer Contract From Buffer Middle (HP IDS Vol. II, page 68, not supported by HP)
+11925=placed here by this project, high: second entry of I/OCON with D0 already at the block to delete; I/OCON clears D0 (A=0, D0=A) then this point calls I/OFND
+11B11=OPENF* - Open File (HP IDS Vol. II, page 296, not supported by HP)
+11B11=placed here by this project, high: registers as on exit from FSPECx; OPENF calls the file-spec parser then continues here
 11B1C:poll pFINDF
+11B3F=OPNF+ - Open File (HP IDS Vol. II, page 296, not supported by HP)
+11B3F=placed here by this project, medium: D1 at the file header; the point after FINDF found the file
+11B54=OPENF- - Open File (HP IDS Vol. II, page 296, not supported by HP)
+11B54=placed here by this project, medium: STMTR0/STMTR1 already hold the information; reached after the code that stores them (GOTO to the next instruction marks a label)
 11E0B:poll pDIDST
 11E6F:poll pDATLN
+11F29:-> decompile routine of ASSIGN
+11F2E:-> parse routine of ASSIGN
+11F33=BASIC statement ASSIGN (XROM 01 token 08): execution
+11FAA:poll pFINDF
+12071=CLOSE# - Close File (HP IDS Vol. II, page 299, not supported by HP)
+12071=placed here by this project, high: channel number in B(B); finds the FIB and falls into CLOSEF
+1212B=FIBON - Reset Devices, Buffers at Power On/Off (HP IDS Vol. II, page 300, not supported by HP)
+1212B=placed here by this project, exact: sets S0 (power on) and joins FIBOFF
 12230:poll pWRCBF
 1223B:error 64: Device Not Found
+12825=SETIME - Set And Normal Adjust Routine (HP IDS Vol. II, page 798, not supported by HP)
+12825=placed here by this project, exact: 'SETIME, ADJN are two names for the same entry point'
 12B8D=BASIC function TIME (token 7B): execution
 12BD4=BASIC function DATE (token 77): execution
 12BFF=BASIC function TIME$ (token 95): execution
 12C3A=BASIC function DATE$ (token 78): execution
+12C90:-> decompile routine of SETTIME
+12C95:-> parse routine of SETTIME
+12C9A=BASIC statement SETTIME (XROM 01 token 52): execution
+12CFE:-> decompile routine of ADJABS
+12D03:-> parse routine of ADJABS
+12D08=BASIC statement ADJABS (XROM 01 token 03): execution
+12D22:-> decompile routine of ADJUST
+12D27:-> parse routine of ADJUST
+12D2C=BASIC statement ADJUST (XROM 01 token 04): execution
+12D92:-> decompile routine of SETDATE
+12D97:-> parse routine of SETDATE
+12D9C=BASIC statement SETDATE (XROM 01 token 51): execution
+12DCC:-> decompile routine of EXACT
+12DD1:-> parse routine of EXACT
+12DD6=BASIC statement EXACT (XROM 01 token 23): execution
+12DDF:error 27: Invalid AF
+12DEC=BASIC function AF (XROM 01 token 05): execution
 13449:-> decompile routine of SFLAG
 1344E:-> parse routine of SFLAG
 13453=BASIC statement SFLAG (token FB): execution
 13488:-> decompile routine of CFLAG
 1348D:-> parse routine of CFLAG
 13492=BASIC statement CFLAG (token FA): execution
+13517=BASIC function FLAG (XROM 01 token 27): execution
+1356D=UPDANX - Update Annunciator (HP IDS Vol. II, page 109, not supported by HP)
+1356D=placed here by this project, medium: entry just before UPDANN that stores A(XS) first
+136F4=BASIC function TRAP (XROM 01 token 58): execution
+13770:-> decompile routine of DEFAULT
+13775:-> parse routine of DEFAULT
+1377A=BASIC statement DEFAULT (XROM 01 token 1D): execution
 137B4:-> decompile routine of OPTION
 137B9:-> parse routine of OPTION
 137BE=BASIC statement OPTION (token ED): execution
@@ -552,9 +971,17 @@
 13893=BASIC function OVF (token AF): execution
 1389A=BASIC function DVZ (token B1): execution
 138A1=BASIC function IVL (token AE): execution
+13A07=RDLNFX - Read String Length from a DATA File. (HP IDS Vol. II, page 284, not supported by HP)
+13A07=placed here by this project, high: reads the two length bytes with RDBYTA in the reverse order of RDLNAS (fixed-length DATA file); found from the routine the volume says it calls
 13A55:poll pRDNBF
+13A6D=WRBYTD - Write a Byte to an Opened File (HP IDS Vol. II, page 286, not supported by HP)
+13A6D=placed here by this project, exact: D1 at the byte to write; reads it (C=DAT1 B, D1+2) and falls into WRBYTC
 13AB2:poll pRDNBF
 13B63:poll pRDCBF
+13DA3=MFLG=X - Set MLFFLG nibble (HP IDS Vol. II, page 368, not supported by HP)
+13DA3=placed here by this project, exact: stores C(P) at MLFFLG (2F870); MFLG=0 clears C then continues here
+13E4C=NXTVAR - Get next Variable from READ list (HP IDS Vol. II, page 221, not supported by HP)
+13E4C=placed here by this project, high: SVTRC, EXPEX- on the variable, then NXTVA- (DEST)
 13ED5:poll pREAD#
 13FEE:poll pEOFIL
 13FF0:error 54: End of File
@@ -595,8 +1022,17 @@
 15C3F:if 82 / token -
 15C44:if F1 / token COMMA
 15C49:end of table; falls out here when nothing matched
+16AAE:-> decompile routine of TRANSFOR
+16AB3:-> parse routine of TRANSFOR
+16AB8=BASIC statement TRANSFOR (XROM 01 token 57): execution
 17046:poll pTRFMx
+17219=LOCFIN - Locate File With FIB (HP IDS Vol. II, page 245, not supported by HP)
+17219=placed here by this project, high: FIB number in R4(15,14); 1713D reads R4 into A(B), then LOCFIL
+1730C=STATR+ - Restore Status (HP IDS Vol. II, page 722, not supported by HP)
+1730C=placed here by this project, exact: C(X) bits to keep; calls STATRS and merges
 1737A:poll pPURGE
+17A38=BASIC statement FREE (XROM 01 token 2A): execution
+17B33=BASIC statement CLAIM (XROM 01 token 13): execution
 17BC7:-> decompile routine of READ
 17BCC:-> parse routine of READ
 17BD1=BASIC statement READ (token C7): execution
@@ -614,8 +1050,13 @@
 17F71:end of table; falls out here when nothing matched
 1809E:return to 08A48
 18156=BASIC function STR$ (token A6): execution
+18507=STKCH+ - Add a Character to a Stack Item (HP IDS Vol. II, page 477, not supported by HP)
+18507=placed here by this project, exact: STKCHR without moving the stack pointer first
 1859D:poll pPRTIS
 185CC:poll pPRTCL
+185D8=BASIC function DISP$ (XROM 01 token 50): execution
+18660=BF2ST+ - Buffer To Stack (HP IDS Vol. II, page 439, not supported by HP)
+18660=placed here by this project, exact: clears S0 and falls into BF2STK
 18699:-> decompile routine of INPUT
 1869E:-> parse routine of INPUT
 186A3=BASIC statement INPUT (token C9): execution
@@ -633,6 +1074,9 @@
 18BDE:-> decompile routine of LINPUT
 18BE3:-> parse routine of LINPUT
 18BE8=BASIC statement LINPUT (token BF): execution
+18C58:-> decompile routine of LOCK
+18C5D:-> parse routine of LOCK
+18C62=BASIC statement LOCK (XROM 01 token 33): execution
 18D72:-> decompile routine of SUB
 18D77:-> parse routine of SUB
 18D7C=BASIC statement SUB (token C1): execution
@@ -647,6 +1091,18 @@
 198F9=BASIC statement DEF (token B9): execution
 1999D:error 33: FN Not Found
 19EC0:poll pFNOUT
+1A3DA:-> decompile routine of ENDLINE
+1A3DF:-> parse routine of ENDLINE
+1A3E4=BASIC statement ENDLINE (XROM 01 token 20): execution
+1A484:-> decompile routine of STARTUP
+1A489:-> parse routine of STARTUP
+1A48E=BASIC statement STARTUP (XROM 01 token 55): execution
+1A4C4:-> decompile routine of CHARSET
+1A4C9:-> parse routine of CHARSET
+1A4CE=BASIC statement CHARSET (XROM 01 token 10): execution
+1A57C:-> decompile routine of RENUMBER
+1A581:-> parse routine of RENUMBER
+1A586=BASIC statement RENUMBER (XROM 01 token 4A): execution
 1A798:if DC / token GOSUB
 1A79D:if DD / token GOTO
 1A7A2:if DE / token RESTORE
@@ -750,6 +1206,8 @@
 1BB7B:if D4 / token RADIANS
 1BB80:end of table; falls out here when nothing matched
 1BB93:poll pIMXCH
+1BCF8=USGnum - Evaluate and execute numeric IMAGE field (HP IDS Vol. II, page 197, not supported by HP)
+1BCF8=placed here by this project, medium: numeric IMAGE field; this code calls GetEXP and falls into USnm05
 1BD05:poll pIMcpw
 1BE5E:if 44 'D'
 1BE63:if D1 / token PORT
@@ -763,6 +1221,22 @@
 1BE8B:if 50 'P'
 1BE90:if 52 'R'
 1BE95:end of table; falls out here when nothing matched
+1C056=CA2D1+ - Recompute offset from RAM storage (HP IDS Vol. II, page 347, not supported by HP)
+1C056=placed here by this project, exact: listed in the volume's own code as 'CA2D1+ D1=D1+ 5'
+1C3C7=BASIC function GDISP$ (XROM 01 token 2C): execution
+1C458:-> decompile routine of GDISP
+1C45D:-> parse routine of GDISP
+1C462=BASIC statement GDISP (XROM 01 token 2B): execution
+1C50D=BASIC function PEEK$ (XROM 01 token 3F): execution
+1C61F:-> decompile routine of POKE
+1C624:-> parse routine of POKE
+1C629=BASIC statement POKE (XROM 01 token 40): execution
+1C776:error 60: Illegal Access
+1C7AF:error 61: File Protect
+1C801=BASIC function ADDR$ (XROM 01 token 02): execution
+1C85F=BASIC function DTH$ (XROM 01 token 1F): execution
+1C866:goes on at 1C878, inside the instruction at 1C872 (overlapping code)
+1C869=BASIC function HTD (XROM 01 token 2D): execution
 1C9A7:poll pWCRD8
 1CB19:poll pWCRD
 1D06D:if 26 '&'
@@ -771,7 +1245,198 @@
 1D07C:end of table; falls out here when nothing matched
 1D4C9:poll pRCRD
 1D4F7:poll pCRDAB
+1D70B:-> decompile routine of PROTECT
+1D710:-> parse routine of PROTECT
+1D715=BASIC statement PROTECT (XROM 01 token 44): execution
+1D71B:goes on at 1D71E, inside the instruction at 1D71E (overlapping code)
+1D71E:-> decompile routine of UNPROTEC
+1D723:-> parse routine of UNPROTEC
+1D728=BASIC statement UNPROTEC (XROM 01 token 59): execution
 1DBA8:revision letter 'C'
+1DD63=BASIC keyword table of the mainframe's XROM 01 (RENAME, POKE, CAT$ ...), 9 nibbles per token:
+1DD63=text offset from XLEXTBL text (3), execution address relative to this field (5), type (1)
+1DD6C:XROM 01 01 ACS -> 0BDE9, type F
+1DD75:XROM 01 02 ADDR$ -> 1C801, type F
+1DD7E:XROM 01 03 ADJABS -> 12D08, type D
+1DD87:XROM 01 04 ADJUST -> 12D2C, type D
+1DD90:XROM 01 05 AF -> 12DEC, type F
+1DD99:XROM 01 06 ANGLE -> 0BE12, type F
+1DDA2:XROM 01 07 ASN -> 0BDCF, type F
+1DDAB:XROM 01 08 ASSIGN -> 11F33, type D
+1DDB4:XROM 01 09 ATN -> 0BDFD, type F
+1DDBD:XROM 01 0A BYE -> 07FE2, type D
+1DDC6:XROM 01 0B CAT$ -> 06668, type F
+1DDCF:XROM 01 0C STD -> 0EFF7, type D
+1DDD8:XROM 01 0D FIX -> 0F00C, type D
+1DDE1:XROM 01 0E SCI -> 0F00C, type D
+1DDEA:XROM 01 0F ENG -> 0F00C, type D
+1DDF3:XROM 01 10 CHARSET -> 1A4CE, type D
+1DDFC:XROM 01 11 CHAIN -> 06F39, type D
+1DE05:XROM 01 12 CHARSET$ -> 0A9F8, type F
+1DE0E:XROM 01 13 CLAIM -> 17B33, type 7
+1DE17:XROM 01 14 CLASS -> 0B721, type F
+1DE20:XROM 01 15 CLOCK, type 0
+1DE29:XROM 01 16 CLSTAT -> 0DE4E, type D
+1DE32:XROM 01 17 CONTRAST -> 0F073, type D
+1DE3B:XROM 01 18 CONT -> 06F5A, type 7
+1DE44:XROM 01 19 CORR -> 0E35B, type F
+1DE4D:XROM 01 1A PLIST -> 06A40, type D
+1DE56:XROM 01 1B CREATE -> 115A7, type D
+1DE5F:XROM 01 1C ZERO, type 0
+1DE68:XROM 01 1D DEFAULT -> 1377A, type D
+1DE71:XROM 01 1E DROP -> 0DE39, type D
+1DE7A:XROM 01 1F DTH$ -> 1C85F, type F
+1DE83:XROM 01 20 ENDLINE -> 1A3E4, type D
+1DE8C:XROM 01 21 ERRM$ -> 097FC, type F
+1DE95:XROM 01 22 VER$ -> 0A93B, type F
+1DE9E:XROM 01 23 EXACT -> 12DD6, type D
+1DEA7:XROM 01 24 EXPM1 -> 0BF02, type F
+1DEB0:XROM 01 25 EXPONENT -> 0B70D, type F
+1DEB9:XROM 01 26 EXTEND, type 0
+1DEC2:XROM 01 27 FLAG -> 13517, type F
+1DECB:XROM 01 28 FLOOR -> 0E862, type F
+1DED4:XROM 01 29 FLOW, type 0
+1DEDD:XROM 01 2A FREE -> 17A38, type 7
+1DEE6:XROM 01 2B GDISP -> 1C462, type D
+1DEEF:XROM 01 2C GDISP$ -> 1C3C7, type F
+1DEF8:XROM 01 2D HTD -> 1C869, type F
+1DF01:XROM 01 2E INTO, type 0
+1DF0A:XROM 01 2F KEYDEF$ -> 092FA, type F
+1DF13:XROM 01 30 KEYDOWN -> 09210, type F
+1DF1C:XROM 01 31 LC -> 07DE6, type D
+1DF25:XROM 01 32 LGT -> 0BF62, type F
+1DF2E:XROM 01 33 LOCK -> 18C62, type D
+1DF37:XROM 01 34 LOGP1 -> 0BF76, type F
+1DF40:XROM 01 35 WIDTH -> 0EFA3, type D
+1DF49:XROM 01 36 MATH, type 0
+1DF52:XROM 01 37 MEAN -> 0E2D1, type F
+1DF5B:XROM 01 38 MEM -> 0BF92, type F
+1DF64:XROM 01 39 MERGE -> 06CA6, type D
+1DF6D:XROM 01 3A MINREAL -> 0B777, type F
+1DF76:XROM 01 3B NAN -> 0B7B3, type F
+1DF7F:XROM 01 3C NEAR, type 0
+1DF88:XROM 01 3D NEG, type 0
+1DF91:XROM 01 3E PCRD, type 0
+1DF9A:XROM 01 3F PEEK$ -> 1C50D, type F
+1DFA3:XROM 01 40 POKE -> 1C629, type D
+1DFAC:XROM 01 41 POP -> 08FCF, type D
+1DFB5:XROM 01 42 POS -> 0C01B, type F
+1DFBE:XROM 01 43 PRIVATE -> 0A440, type D
+1DFC7:XROM 01 44 PROTECT -> 1D715, type D
+1DFD0:XROM 01 45 PUT -> 092C1, type D
+1DFD9:XROM 01 46 PWIDTH -> 0EFB9, type D
+1DFE2:XROM 01 47 RANDOMIZ -> 0E656, type D
+1DFEB:XROM 01 48 RED -> 0C12A, type F
+1DFF4:XROM 01 49 RENAME -> 081BA, type D
+1DFFD:XROM 01 4A RENUMBER -> 1A586, type D
+1E006:XROM 01 4B RESET -> 0EDAB, type D
+1E00F:XROM 01 4C ROUND, type 0
+1E018:XROM 01 4D SDEV -> 0E2EF, type F
+1E021:XROM 01 4E WINDOW -> 0EDFE, type D
+1E02A:XROM 01 4F SECURE -> 0A3A1, type D
+1E033:XROM 01 50 DISP$ -> 185D8, type F
+1E03C:XROM 01 51 SETDATE -> 12D9C, type D
+1E045:XROM 01 52 SETTIME -> 12C9A, type D
+1E04E:XROM 01 53 SHOW -> 0A466, type 7
+1E057:XROM 01 54 SQRT -> 0C16F, type F
+1E060:XROM 01 55 STARTUP -> 1A48E, type D
+1E069:XROM 01 56 TOTAL -> 0E2C8, type F
+1E072:XROM 01 57 TRANSFOR -> 16AB8, type D
+1E07B:XROM 01 58 TRAP -> 136F4, type F
+1E084:XROM 01 59 UNPROTEC -> 1D728, type D
+1E08D:XROM 01 5A UNSECURE -> 0A390, type D
+1E096:XROM 01 5B VARS, type 0
+1E09F:"ACS" XROM 01 token 01
+1E0A8:"ADDR$" XROM 01 token 02
+1E0B5:"ADJABS" XROM 01 token 03
+1E0C4:"ADJUST" XROM 01 token 04
+1E0D3:"AF" XROM 01 token 05
+1E0DA:"ANGLE" XROM 01 token 06
+1E0E7:"ASN" XROM 01 token 07
+1E0F0:"ASSIGN" XROM 01 token 08
+1E0FF:"ATN" XROM 01 token 09
+1E108:"BYE" XROM 01 token 0A
+1E111:"CAT$" XROM 01 token 0B
+1E11C:"CHAIN" XROM 01 token 11
+1E129:"CHARSET$" XROM 01 token 12
+1E13C:"CHARSET" XROM 01 token 10
+1E14D:"CLAIM" XROM 01 token 13
+1E15A:"CLASS" XROM 01 token 14
+1E167:"CLOCK" XROM 01 token 15
+1E174:"CLSTAT" XROM 01 token 16
+1E183:"CONTRAST" XROM 01 token 17
+1E196:"CONT" XROM 01 token 18
+1E1A1:"CORR" XROM 01 token 19
+1E1AC:"CREATE" XROM 01 token 1B
+1E1BB:"DEFAULT" XROM 01 token 1D
+1E1CC:"DISP$" XROM 01 token 50
+1E1D9:"DROP" XROM 01 token 1E
+1E1E4:"DTH$" XROM 01 token 1F
+1E1EF:"ENDLINE" XROM 01 token 20
+1E200:"ENG" XROM 01 token 0F
+1E209:"ERRM$" XROM 01 token 21
+1E216:"EXACT" XROM 01 token 23
+1E223:"EXPM1" XROM 01 token 24
+1E230:"EXPONENT" XROM 01 token 25
+1E243:"EXTEND" XROM 01 token 26
+1E252:"FIX" XROM 01 token 0D
+1E25B:"FLAG" XROM 01 token 27
+1E266:"FLOOR" XROM 01 token 28
+1E273:"FLOW" XROM 01 token 29
+1E27E:"FREE" XROM 01 token 2A
+1E289:"GDISP$" XROM 01 token 2C
+1E298:"GDISP" XROM 01 token 2B
+1E2A5:"HTD" XROM 01 token 2D
+1E2AE:"INTO" XROM 01 token 2E
+1E2B9:"KEYDEF$" XROM 01 token 2F
+1E2CA:"KEYDOWN" XROM 01 token 30
+1E2DB:"LC" XROM 01 token 31
+1E2E2:"LGT" XROM 01 token 32
+1E2EB:"LOCK" XROM 01 token 33
+1E2F6:"LOGP1" XROM 01 token 34
+1E303:"MATH" XROM 01 token 36
+1E30E:"MEAN" XROM 01 token 37
+1E319:"MEM" XROM 01 token 38
+1E322:"MERGE" XROM 01 token 39
+1E32F:"MINREAL" XROM 01 token 3A
+1E340:"NAN" XROM 01 token 3B
+1E349:"NEAR" XROM 01 token 3C
+1E354:"NEG" XROM 01 token 3D
+1E35D:"PCRD" XROM 01 token 3E
+1E368:"PEEK$" XROM 01 token 3F
+1E375:"PLIST" XROM 01 token 1A
+1E382:"POKE" XROM 01 token 40
+1E38D:"POP" XROM 01 token 41
+1E396:"POS" XROM 01 token 42
+1E39F:"PRIVATE" XROM 01 token 43
+1E3B0:"PROTECT" XROM 01 token 44
+1E3C1:"PUT" XROM 01 token 45
+1E3CA:"PWIDTH" XROM 01 token 46
+1E3D9:"RANDOMIZ" XROM 01 token 47
+1E3EC:"RED" XROM 01 token 48
+1E3F5:"RENAME" XROM 01 token 49
+1E404:"RENUMBER" XROM 01 token 4A
+1E417:"RESET" XROM 01 token 4B
+1E424:"ROUND" XROM 01 token 4C
+1E431:"SCI" XROM 01 token 0E
+1E43A:"SDEV" XROM 01 token 4D
+1E445:"SECURE" XROM 01 token 4F
+1E454:"SETDATE" XROM 01 token 51
+1E465:"SETTIME" XROM 01 token 52
+1E476:"SHOW" XROM 01 token 53
+1E481:"SQRT" XROM 01 token 54
+1E48C:"STARTUP" XROM 01 token 55
+1E49D:"STD" XROM 01 token 0C
+1E4A6:"TOTAL" XROM 01 token 56
+1E4B3:"TRANSFOR" XROM 01 token 57
+1E4C6:"TRAP" XROM 01 token 58
+1E4D1:"UNPROTEC" XROM 01 token 59
+1E4E4:"UNSECURE" XROM 01 token 5A
+1E4F7:"VARS" XROM 01 token 5B
+1E502:"VER$" XROM 01 token 22
+1E50D:"WIDTH" XROM 01 token 35
+1E51A:"WINDOW" XROM 01 token 4E
+1E529:"ZERO" XROM 01 token 1C
 1E59F=BASIC keyword table, 9 nibbles per token: text offset into LXTXTT (3),
 1E59F=execution address relative to this field (5), type (1)
 1E59F:00 FN -> 04B31, type 0

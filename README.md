@@ -7,7 +7,7 @@ Disassembles and decompiles ROM code of HP calculators with the
 | Calculator | What you get |
 |---|---|
 | **HP48G/GX** | Saturn machine code **and** the System RPL threads that make up most of the ROM. RPL secondaries become functions with real control flow. |
-| **HP-71B** | The operating system ROM, with HP's 868 supported entry points, system RAM, BASIC keywords and error messages named. |
+| **HP-71B** | The operating system ROM, with HP's 868 supported entry points, 105 more routines from HP's internal documentation, system RAM, BASIC keywords and error messages named. |
 
 ![HP48GX routine 5ROLL in Ghidra: listing on the left, decompiled code on the right](48g_5ROLL.png)
 
@@ -31,6 +31,20 @@ lists. The other 1,737 (15%) have names inferred by this project:
 
 **[See the table of inferred names (CSV)](Saturn/data/inferred/hp48gx_r_inferred_names.csv)**, with the evidence
 for each. [Inferred names](#inferred-names) explains the levels and how to correct a name.
+
+Of the 2,530 functions in the HP-71B operating system 2CDCC:
+
+| Named by | Functions |
+|---|---|
+| HP's list of supported entry points | 1,038 |
+| HP's *Internal Design Specification* Vol. II (entry points HP did not support) | 105 |
+| The ROM's own keyword tables (`kw_SIN`, `kw_COPY_parse`, ...) | 229 |
+| This project (continuations such as `COLDST_cont`) | 2 |
+| Nobody yet (`FUN_...`) | 1,151 (45%) |
+
+The Volume II names come without addresses, so this project placed them in the ROM.
+**[See the table of these names (CSV)](Saturn/data/hp71b/hp71b_cdcc_ids_names.csv)**, with the page, the
+confidence and the evidence for each. [HP-71B names from Volume II](#hp-71b-names-from-volume-ii) has the details.
 
 ## Decompiled code
 
@@ -292,19 +306,20 @@ The 256 KB S/SX ROMs are untested.
 3. Press **G** and go to a name (`MAINLP`, `kw_SIN`, `MSGTBL`) or an address (`BE53`).
 
 Tested with the operating system version that shows `2CDCC`. On other versions the script still names
-HP's supported entry points, which do not move, but leaves out keywords and messages.
+HP's supported entry points, which do not move, but leaves out keywords, messages and the Volume II names.
 
 | You see | Meaning |
 |---|---|
 | `FINDA`, `MTHSTK`, ... | HP's own names for 868 ROM entry points and about 200 RAM and I/O locations. Entry points that are code have the function tag **supported**. |
-| `kw_SIN`, `kw_COPY_parse`, `kw_COPY_decompile` | Routines of a BASIC keyword, found through the ROM's keyword table: execution, parsing, decompiling. |
+| `EXCADR`, `POKEP`, `FILSKP`, ... | HP's names from the *Internal Design Specification* Vol. II for routines HP did not support. Function tags **IDS** and **IDS: exact / high / medium**; the comment above each one gives the page and why it is at this address. |
+| `kw_SIN`, `kw_COPY_parse`, `kw_COPY_decompile` | Routines of a BASIC keyword, found through the ROM's keyword tables (the main one and the mainframe's XROM 01 one with `RENAME`, `MERGE`, `CAT$` ...): execution, parsing, decompiling. |
 | `poll pCAT` after a call to `POLL` | The poll number stored behind the call. |
 | `if F5 token ELSE` after `WRDSCN` or `FINDA` | One line of a branch table stored behind the call, with a reference to its target. |
 | `error 43: NEXT w/o FOR` | The message a routine is about to report, read from the ROM's message table. |
 | `return to 001EE` | The address is put on the return stack, and the next return goes there. `COLDST_cont` is such a continuation. |
 | `goes on at ..., inside the instruction at ...` | Deliberate overlap: the ROM jumps into the middle of an instruction to save space. |
 
-About 84% of the ROM is accounted for as code or known tables. The rest stays undefined: mostly the
+About 92% of the ROM is accounted for as code or known tables. The rest stays undefined: mostly the
 character and key tables and code nothing known leads to. Branch tables behind a call are shown
 as data with references, not as a `switch`, and their targets are separate functions.
 
@@ -314,6 +329,27 @@ points and from the ROM's own tables. The other way round works: [`decomp48_hp71
 the results in decomp48's format (`.71b` files), so that decomp48 can list the HP-71B ROM.
 
 Without the GUI: see [Headless use](#headless-use).
+
+### HP-71B names from Volume II
+
+HP's *Internal Design Specification* Volume II (entry points of version 1BBBB, 1983) also documents
+routines that HP did not support for outside use. Those entries name the routine and say what it expects,
+but give no address, and unsupported routines can move between versions. This project placed them in
+version 2CDCC by reading each entry's description against the code. Most are second entry points of a
+documented routine, such as `FLSKPB` and `FILSKP` two instructions before `FILSK+`. Some come from the
+ROM's own keyword tables, such as `POKEP`, the parse routine of `POKE`.
+
+| Confidence | Names | Meaning |
+|---|---|---|
+| exact | 74 | The description matches the code exactly, or the ROM's keyword table gives the address. |
+| high | 25 | A clear match, with small doubts (for example about the entry conditions). |
+| medium | 11 | The best match found. |
+
+Five of these are a second name for an address that already has one. Volume II says so for `SETIME`/`ADJN`;
+for `BIASA-`, `BIASC-`, `POPGSB` and `END10` this project found no separate entry. Ten more names are in the
+table without an address: three are other spellings of names in HP's list, and seven have no separate entry
+in this version. The script applies the table to version 2CDCC only. To correct an entry, edit
+[the CSV](Saturn/data/hp71b/hp71b_cdcc_ids_names.csv) and run the setup again on a fresh import.
 
 ## Headless use
 
@@ -405,6 +441,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/data/languages/saturn.ldefs`, `.pspec`, `.cspec` | Language registration, processor defaults, calling conventions |
 | `Saturn/data/decomp48/` | rs1n's symbols, formats and comments for HP48GX ROM R, unmodified, with their licence |
 | `Saturn/data/inferred/` | Table of inferred HP48GX names with their evidence |
+| `Saturn/data/hp71b/` | HP-71B names from HP's Volume II, with their addresses in version 2CDCC and the evidence |
 | `Saturn/ghidra_scripts/HP48SetupROM.java` | HP48: ROM loading, symbols, RPL walker |
 | `Saturn/ghidra_scripts/HP48LabelRAM.java` | HP48: names and sizes of the RAM variables |
 | `Saturn/ghidra_scripts/HP48LabelROM.java` | HP48: extra ROM names, "supported" tags (revision R) |

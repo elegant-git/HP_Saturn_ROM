@@ -3,26 +3,33 @@
 // 1. expands the packed 64 KB dump to one nibble per byte, so Ghidra addresses equal Saturn addresses
 // 2. builds the HP-71B memory map (ROM, card reader, display and timer registers, RAM)
 // 3. names HP's supported ROM entry points and the system RAM and I/O locations
-// 4. reads the ROM's own tables: BASIC keywords (with their parse and decompile routines) and messages
-// 5. traces the machine code from all of these, telling code from inline tables, and makes functions
+// 4. reads the ROM's own tables: BASIC keywords (with their parse and decompile routines) of the main
+//    table and of the mainframe's XROM 01 table, and messages
+// 5. revision CDCC only: names routines that HP documented but did not support, from HP's Internal Design
+//    Specification Volume II, placed in this ROM by this project (data/hp71b/hp71b_cdcc_ids_names.csv)
+// 6. traces the machine code from all of these, telling code from inline tables, and makes functions
 //
 // Import the ROM as "Raw Binary" with language "Saturn", answer No to "analyze now?", run this.
 // Headless: -noanalysis -postScript HP71SetupROM.java
 //
-// Names and addresses come from the list "HP71 Entry Points" (hp71ep.a).  The names kw_*, MSG_*, LEXTBL
-// and MSGTBL are this script's own.
+// Names and addresses come from the list "HP71 Entry Points" (hp71ep.a).  The names kw_*, MSG_*, LEXTBL,
+// XLEXTBL and MSGTBL are this script's own.  The IDS names are HP's, but their addresses in this ROM are
+// this project's work: each one has a comment with the evidence and its confidence, and the tag "IDS".
 //
 // SPDX-License-Identifier: MIT (names from HP's list: see THIRD_PARTY.md)
 //
 //@category HP71
 //@menupath Tools.HP71.Set up ROM
 
-import java.io.ByteArrayInputStream;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.math.BigInteger;
 import java.util.*;
 
 import ghidra.app.cmd.function.CreateFunctionCmd;
 import ghidra.app.script.GhidraScript;
+import ghidra.framework.Application;
+import generic.jar.ResourceFile;
 import ghidra.program.disassemble.Disassembler;
 import ghidra.program.model.address.*;
 import ghidra.program.model.data.*;
@@ -195,6 +202,8 @@ public class HP71SetupROM extends GhidraScript {
 	static final Set<String> ERRORS = Set.of("MFERR", "BSERR", "MFERRS", "MFERR*", "MFERsp");
 
 	static final int TEXT = 0x1EE9F, LEX = 0x1E59F, MSG = 0x1F3EA, END = 0x20000;
+	/** The keyword table of the mainframe's own XROM 01 (RENAME, POKE, CAT$ ...): revision CDCC. */
+	static final int TEXT2 = 0x1E09F, LEX2 = 0x1DD63;
 
 	byte[] nib;
 	TreeMap<Integer, List<String>> entry = new TreeMap<>(), ramName = new TreeMap<>();
@@ -413,6 +422,90 @@ public class HP71SetupROM extends GhidraScript {
 	TreeMap<Integer, String> keyword = new TreeMap<>();	// routine -> label
 	TreeMap<Integer, String> plate = new TreeMap<>();
 	int words71;
+	/** The XROM 01 table: 9 nibbles per token as in the main table, text found through the entry. */
+	void keywords2() {
+		if (!text(TEXT2 + 1, 3).equals("ACS")) return;
+		for (int t = 1; t < 0x80; t++) {
+			int e = LEX2 + 9 * t, p = TEXT2 + val(e, 3), k = (nib[p] + 1) / 2;
+			if (k < 1 || k > 10 || val(p + 1 + 2 * k, 2) != t) continue;
+			String w = text(p + 1, k);
+			if (!w.matches("[A-Z][A-Z0-9$]*")) continue;
+			dat(p, 3 + 2 * k, "\"" + w + "\" XROM 01 token " + String.format("%02X", t), e);
+			int x = e + 3 + sval(e + 3, 5), ch = nib[e + 8];
+			boolean ok = x > 0x2000 && x < LEX2;
+			dat(e, 9, String.format("XROM 01 %02X %s", t, w) + (ok ? String.format(" -> %05X", x) : "") + String.format(", type %X", ch), ok ? x : null);
+			if (!ok) continue;
+			String kind = ch == 15 ? "function" : "statement";
+			keyword.putIfAbsent(x, "kw_" + w);
+			plate.merge(x, "BASIC " + kind + " " + w + String.format(" (XROM 01 token %02X): execution", t), (m, n) -> m + "\n" + n);
+			int d = x - 10 + sval(x - 10, 5), q = x - 5 + sval(x - 5, 5);
+			if (ch != 15 && d >= 0x2000 && d < 0x7000 && q >= 0x2000 && q < 0x7000) {
+				dat(x - 10, 5, "-> decompile routine of " + w, d);
+				dat(x - 5, 5, "-> parse routine of " + w, q);
+				keyword.putIfAbsent(d, "kw_" + w + "_decompile");
+				plate.merge(d, w + ": decompile", (m, n) -> m + "\n" + n);
+				keyword.putIfAbsent(q, "kw_" + w + "_parse");
+				plate.merge(q, w + ": parse", (m, n) -> m + "\n" + n);
+			}
+			words71++;
+		}
+	}
+
+	// ------------------------------------------------------------------ HP's unsupported entry points (IDS Vol II)
+	TreeMap<Integer, List<String[]>> idsName = new TreeMap<>();	// address -> {name, confidence, status, page, title, evidence}
+	File idsFile() {
+		ResourceFile f = Application.findDataFileInAnyModule("hp71b/hp71b_cdcc_ids_names.csv");
+		if (f == null) f = new ResourceFile(getSourceFile().getParentFile().getParentFile(), "data/hp71b/hp71b_cdcc_ids_names.csv");
+		return f.exists() ? f.getFile(false) : null;
+	}
+	/** One CSV record; quoted fields may hold commas and quotes. */
+	static List<String> record(BufferedReader r) throws IOException {
+		String line = r.readLine();
+		if (line == null) return null;
+		List<String> o = new ArrayList<>();
+		StringBuilder b = new StringBuilder();
+		boolean q = false;
+		for (int i = 0; i < line.length(); i++) {
+			char c = line.charAt(i);
+			if (q) {
+				if (c != '"') b.append(c);
+				else if (i + 1 < line.length() && line.charAt(i + 1) == '"') { b.append('"'); i++; }
+				else q = false;
+			}
+			else if (c == '"') q = true;
+			else if (c == ',') { o.add(b.toString()); b.setLength(0); }
+			else if (c != '\uFEFF') b.append(c);
+		}
+		o.add(b.toString());
+		return o;
+	}
+	void loadIds() throws IOException {
+		File f = idsFile();
+		if (f == null) { println("WARNING: data/hp71b/hp71b_cdcc_ids_names.csv not found: the IDS names are left out"); return; }
+		try (BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8))) {
+			List<String> h = record(r);
+			int ca = h.indexOf("address"), cn = h.indexOf("name"), cs = h.indexOf("status"), cc = h.indexOf("confidence"), cp = h.indexOf("page"),
+				ct = h.indexOf("title"), ce = h.indexOf("evidence");
+			for (List<String> x; (x = record(r)) != null;) {
+				if (x.size() < h.size() || x.get(ca).isBlank()) continue;
+				int a = Integer.parseInt(x.get(ca).trim(), 16);
+				idsName.computeIfAbsent(a, k -> new ArrayList<>()).add(new String[] { x.get(cn), x.get(cc), x.get(cs), x.get(cp), x.get(ct), x.get(ce) });
+			}
+		}
+	}
+	void namesIds() {
+		for (Map.Entry<Integer, List<String[]>> m : idsName.entrySet()) {
+			int a = m.getKey();
+			StringBuilder c = new StringBuilder();
+			for (String[] v : m.getValue()) {
+				label(a, v[0], !entry.containsKey(a));
+				if (c.length() > 0) c.append("\n");
+				c.append(String.format("%s - %s (HP IDS Vol. II, page %s, not supported by HP)\nplaced here by this project, %s: %s", v[0], v[4], v[3], v[1], v[5]));
+			}
+			plate.merge(a, c.toString(), (x, y) -> y + "\n" + x);
+			lst.setComment(at(a), CommentType.PLATE, plate.get(a));
+		}
+	}
 	void keywords() {
 		plate.clear();
 		words71 = 0;
@@ -442,6 +535,7 @@ public class HP71SetupROM extends GhidraScript {
 			p += 3 + 2 * k;
 		}
 		dat(p, 3, "end of keyword text", null);
+		keywords2();
 		Set<Integer> shown = new HashSet<>();
 		for (int t = 0; LEX + 9 * t + 9 <= TEXT; t++) {
 			int e = LEX + 9 * t, x = e + 3 + sval(e + 3, 5);
@@ -565,6 +659,10 @@ public class HP71SetupROM extends GhidraScript {
 		for (Map.Entry<Integer, String> m : keyword.entrySet()) label(m.getKey(), m.getValue(), !entry.containsKey(m.getKey()));
 		for (Map.Entry<Integer, String> m : plate.entrySet()) lst.setComment(at(m.getKey()), CommentType.PLATE, m.getValue());
 		label(LEX, "LEXTBL", true);
+		if (text(TEXT2 + 1, 3).equals("ACS") && !keyword.isEmpty()) {
+			label(LEX2, "XLEXTBL", true);
+			lst.setComment(at(LEX2), CommentType.PLATE, "BASIC keyword table of the mainframe's XROM 01 (RENAME, POKE, CAT$ ...), 9 nibbles per token:\ntext offset from XLEXTBL text (3), execution address relative to this field (5), type (1)");
+		}
 		label(MSG, "MSGTBL", true);
 		lst.setComment(at(LEX), CommentType.PLATE, "BASIC keyword table, 9 nibbles per token: text offset into LXTXTT (3),\nexecution address relative to this field (5), type (1)");
 		lst.setComment(at(TEXT), CommentType.PLATE, "BASIC keyword text: 2n-1 (1), n characters, token (2)");
@@ -749,6 +847,7 @@ public class HP71SetupROM extends GhidraScript {
 		String rev = text(num("R1REV"), 1) + text(num("R2REV"), 1) + text(num("R3REV"), 1) + text(num("R4REV"), 1);
 		println("HP-71B ROM, revision letters " + rev);
 		boolean tables = rev.equals("CDCC");
+		if (tables) loadIds();
 		if (!tables) println("WARNING: only CDCC is tested. The supported entry points hold for every revision; keyword and message names are left out.");
 
 		polls = set("POLL", "FPOLL", "POLLD+");
@@ -764,6 +863,7 @@ public class HP71SetupROM extends GhidraScript {
 		Collections.reverse(seeds);
 		fixed(tables);
 		seeds.addAll(keyword.keySet());
+		seeds.addAll(idsName.keySet());
 		trace(seeds);
 		for (int pass = 0, n = 0; pass < 5 && cut.size() > n; pass++) {	// again, with the jump tables cut where code was found
 			n = cut.size();
@@ -777,6 +877,7 @@ public class HP71SetupROM extends GhidraScript {
 		disassembleAll();
 		makeData();
 		names();
+		namesIds();
 		continuations();
 		int err = errors(), refs = pointers();
 		TreeSet<Integer> fn = new TreeSet<>();
@@ -791,6 +892,14 @@ public class HP71SetupROM extends GhidraScript {
 		for (int a : insns.keySet()) if (lst.getInstructionAt(at(a)) != null && currentProgram.getFunctionManager().getFunctionContaining(at(a)) == null) function(a);
 		int tagged = 0;
 		for (int a : entry.keySet()) { Function f = currentProgram.getFunctionManager().getFunctionAt(at(a)); if (f != null) { f.addTag("supported"); tagged++; } }
+		int idsTagged = 0;
+		for (Map.Entry<Integer, List<String[]>> m : idsName.entrySet()) {
+			Function f = function(m.getKey());
+			if (f == null) continue;
+			f.addTag("IDS");
+			f.addTag("IDS: " + m.getValue().get(0)[1]);
+			idsTagged++;
+		}
 
 		// Everything these would look for is already known, and they guess wrong on nibble-spread memory
 		Map<String, String> have = getCurrentAnalysisOptionsAndValues(currentProgram);
@@ -803,6 +912,7 @@ public class HP71SetupROM extends GhidraScript {
 		int covered = 0;
 		for (int x : own) if (x != 0) covered++;
 		println(String.format("Names: %d ROM entry points, %d BASIC keywords (%d routines), %d RAM and I/O locations", addr.size(), words71, keyword.size(), ramName.values().stream().mapToInt(List::size).sum()));
+		if (tables) println(String.format("IDS Vol. II: %d unsupported entry points placed at %d addresses, %d functions tagged IDS", idsName.values().stream().mapToInt(List::size).sum(), idsName.size(), idsTagged));
 		println(String.format("%d instructions, %d data items, %d%% of the ROM accounted for", insns.size(), data.size(), 100 * covered / END));
 		println(String.format("%d functions (%d tagged supported), %d references, %d error messages, %d tail calls, %d decimal-mode runs corrected", currentProgram.getFunctionManager().getFunctionCount(), tagged, refs, err, tails, decFixed));
 		if (failed + bad.size() > 0) println(failed + " items could not be created; " + bad.size() + " traces stopped at invalid code " + bad.stream().map(Integer::toHexString).toList());

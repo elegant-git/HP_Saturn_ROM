@@ -1,0 +1,121 @@
+address,name,status,confidence,method,page,title,evidence
+01151,FLDEV+,placed,exact,entry,242,Make Device Code Explicit,"D(0) and D(4-1) hold the device code; DSRC turns them into FLDEVX's D(S), D(3-0)"
+012A7,MEMCK+,placed,exact,entry,712,"Check Avail Memory With, Without Leeway","amount in B(A), P selects leeway; MEMCKL copies C to B then continues here"
+012AE,CHKSPC,placed,exact,entry,712,Check Available Memory With Leeway,leeway always added to C(A)
+012C2,CHKSPF,placed,exact,entry,712,Check Available Memory Without Leeway,"no leeway, D1 at the available-memory end pointer"
+01448,CLCOLL,placed,exact,entry,714,Collapse Buffer Pointers to CLCSTK,"collapse buffer pointers to CLCSTK (D1=2F585, P=12)"
+01455,SYCOLL,placed,exact,entry,714,Collapse Buffer Pointers to SYSEN,"collapse buffer pointers to SYSEN (D1=2F58A, P=13)"
+01462,BBCOLL,placed,exact,entry,714,"Collapse Input, Output Buffer Pointers",collapses to SYSEN (01455) and stores C in INBS
+01466,INBS=C,placed,exact,entry,714,Set INBS to the Value in C,stores C(A) at INBS (2F6C6)
+01472,D1=IBS,placed,exact,entry,714,Set D1 to Start of Input Buffer,D1 = contents of INBS (2F6C6)
+01481,OBPRD,placed,exact,entry,714,Read Output Buffer Pointers,reads OUTBS (2F58F) and AVMEMS
+0148C,OBLCHP,placed,exact,entry,714,Compute Output Buffer Length,output buffer length = AVMEMS - OUTBS
+01497,AVS=C,placed,exact,entry,714,Set AVMEMS to Value in C,stores C(A) at AVMEMS (2F594); AVS=D0 continues here after CD0EX
+015B3,SNAPLC,placed,high,entry,727,Save Snapshot of CPU in Any Buffer,saves into a caller-chosen buffer; SNAPSV continues here after setting D1; called by MESSG as the volume lists
+015E5,RLINFO,placed,exact,entry,729,Release File Info Block From Save Stack,loads the file-info size (32) and falls into SRLEAS
+01663,CMDS00,placed,exact,entry,398,Display Cmd Stack Entry,"initialises to the first command stack entry (CMD1ST), then the prompt and CMDS20"
+01667,CMDS10,placed,exact,entry,398,Display Cmd Stack Entry,"puts up the command stack prompt, then CMDS20"
+02A52,RESTRP,placed,exact,keyword,761,RESTORE Statement Parse,parse routine of RESTORE in the keyword table
+02AAB,BEEPP,placed,exact,keyword,762,BEEP Statement Parse,parse routine of BEEP in the keyword table
+02B28,ONP,placed,exact,keyword,764,ON Statement Parse,parse routine of ON in the keyword table
+03067,GNXCR+,placed,exact,entry,509,Get Next Non-blank Character,D1 two nibbles before the scan; GNXTCR backs up D1 then continues here
+031F7,LINPTP,placed,exact,keyword,766,LINPUT Statement Parse,parse routine of LINPUT in the keyword table
+031FA,INPUTP,placed,exact,keyword,766,INPUT Statement Parse,parse routine of INPUT in the keyword table
+03237,READP,placed,exact,keyword,766,"READ, READ# Statement Parse",parse routine of READ in the keyword table
+03512,VARP05,placed,exact,entry,514,Variable Parse,token already in A after NTOKEN; VARP calls NTOKEN then continues here
+0352C,R3=D1C,placed,exact,entry,342,Save C(A) & D1 in R3,saves C(A) and D1 in R3; R3=D10 continues here after CD0EX
+03599,PRTP,placed,exact,keyword,769,PRINT Statement Parse,parse routine of PRINT in the keyword table
+035A7,DSPP02,placed,exact,entry,769,Implied DISP Statement Parse,implied DISP with S8 already set; DISPP clears S8 then continues here
+03699,NUMK0,placed,exact,entry,517,"Output Byte, Check for Valid Numeric Expr","outputs the byte in A(B), then NUMCK"
+036D1,COMCK1,placed,exact,entry,519,Comma Check,checks whether A(B) is tCOMMA; COMCK calls NTOKEN then continues here
+036DE,DATACK,placed,exact,entry,521,Output Literal Delimited by Quotes,"skips blanks, accepts single or double quote, then OUTLIT"
+0378E,POKEP,placed,exact,keyword,771,POKE Statement Parse,parse routine of POKE in the mainframe XROM 01 keyword table
+03FB4,CNV2UC,placed,exact,entry,97,Converts 8 chars to uppercase,"skips blanks, then CNVWUC"
+04BE6,SHFTKN,placed,exact,entry,488,Lex Analysis,"places the token in C(B) in front of the tokens in A (ASL W twice, A=C B), then ALLDUN"
+04BF2,HOWARD,placed,high,entry,488,Lex Analysis,like ALLDUN but with the lexbuffer pointer already in C(A); output pointer reloaded from RAM
+0508B,GTEXTM,placed,high,entry,147,Get Text for Keyword/Function,text of a main-table token: loads the main table address (LC 1E59F)
+0509B,GTEXTX,placed,high,entry,147,Get Text for Keyword/Function,text of an XWORD or XFN token (XMTADR)
+05109,LIN#CK,placed,exact,entry,149,Line number decompile,"returns if A(B) is not tLINE#, else falls into LIN#D+"
+05125,LIN#A+,placed,exact,entry,149,Line number decompile,as LIN#AU with the line number already in B(3-0)
+0515A,ASCO2,placed,medium,entry,151,Ascii Stream Decompiler,as ASCICK with the first character already known in C(B); this point outputs C(B) and continues the ASCICK loop
+05287,DECDC,placed,exact,keyword,730,Decompiles Variable Declarations,"decompile routine of DIM, REAL, INTEGER and SHORT in the keyword table"
+052F8,ENDDC,placed,exact,keyword,154,Decompile END Statement,decompile routine of END in the keyword table
+05352,REMDC,placed,exact,keyword,154,REMark or DATA Statement Decompile,decompile routine of REM and DATA in the keyword table
+054ED,ONDC,placed,exact,keyword,732,"ON..GOTO,..GOSUB,..RESTORE Decompile",decompile routine of ON in the keyword table
+05722,COPYDC,placed,exact,keyword,733,"PURGE, COPY Decompile",decompile routine of COPY in the keyword table
+05726,RENMDC,placed,exact,keyword,733,"PURGE, COPY Decompile",decompile routine of RENAME in the mainframe XROM 01 keyword table
+0642C,CAT,placed,exact,keyword,758,Executes CAT Command,execution routine of CAT in the keyword table
+06668,CAT$,placed,exact,keyword,327,CATalog Function,execution address of the CAT$ function in the mainframe XROM 01 keyword table
+06BF8,GETPR,placed,exact,entry,318,Get File Protection of Specified File,A(A) points to the file header; D1=A then GETPR1
+06F19,FLSKPB,placed,exact,entry,319,File Skip,B(A) at the file header; C=B A then FILSKP
+06F1B,FILSKP,placed,exact,entry,319,File Skip,C(A) at the file header; A=C A then FILSK+
+0763F,END,placed,exact,keyword,739,"END, END ALL, END SUB, END DEF Statements",execution routine of END in the keyword table
+0764B,END10,same address as ENDBIN,medium,alias,739,STOP Statement Execute,"STOP and END both go to ENDBIN, which checks for END SUB / END DEF; no separate entry in this ROM, so the same address as ENDBIN"
+07696,STOP,placed,exact,keyword,739,STOP Statement Execute,execution routine of STOP in the keyword table
+0771D,GETPeF,placed,high,entry,263,Check protection & get file start/EOF,"checks file protection (GETPRO, error if protected) and falls into GETSTC"
+0775F,GETSTe,placed,high,entry,263,Get start/EOF Curr File/Error exit not BASIC,"GETSTC, then error exit (MFERR) if the file is not BASIC"
+077D7,ATCHK,placed,high,entry,179,Find Label in Current Program,late entry of FINDLB that checks for @ or end of line; FINDLB's loop ends here
+0788A,CPL#15,placed,exact,entry,268,Compute Line # with C anywhere in stmt,address in C; CPL#10 does CD0EX then continues here
+07932,PFNDL*,placed,high,entry,269,Find Line# Within Program,line-number search with D at the end of the range; called from RENUMBER
+079BA,RESTOR,placed,exact,keyword,742,Statement Execution,execution routine of RESTORE in the keyword table
+07B80,PRSCOP,placed,high,entry,181,Compute Program Scope,"calls GETSTC to position in the file, then PRSC00"
+07B88,PRSCKB,placed,high,entry,181,Compute Program Scope; Return if SUSP,"returns if the program is suspended (calls 07B71, RTNC), then falls into PRSC00"
+07C31,CHAIN*,placed,exact,entry,272,"Chain Subprograms, Labels, DEF FNs","D1 at the sub-link of the file, D at end of file; CHAIN- falls into it after setting D1 and D"
+07FF7,ONERR,placed,high,entry,737,Execute branch of ON TIMER/ERROR,"sets sONERR (S4), skips the line and falls into ONTIMR"
+08461,RDINFS,placed,exact,entry,718,Read Source File Info,clears S3 (source) and goes to RDINFO
+08468,RDINFD,placed,exact,entry,718,Read Dest File Info,sets S3 (destination) and falls into RDINFO
+084C1,CREATF,placed,exact,entry,254,Create File in MAIN,"D(S)=0 (create in MAIN), falls into CRETF+"
+0862A,EXCADR,placed,exact,entry,63,Compute Exec Addr of Token,like EXCAD+ but assumes the main table in the mainframe; code loads LC(5) 1E5A2 (main table) and falls into EXCAD+
+08A71,TKSCN4,placed,high,entry,231,Token Scan,D0 at a statement length byte; TKSCN+ skips tEOL and line number to reach it
+08AB9,EOLSN7,placed,high,entry,232,tEOL Scan,D0 at t@ with C(B)=tEOL; skips the statement with LINSKP and joins EOLSN5
+08B9F,KYMRG+,placed,medium,entry,304,Key Merge,keycode in C(B) and entry length in C(6-2) already built; KEYMRG builds C then continues here
+08CD4,KYFND+,placed,high,entry,233,Key Assignment Find,keycode and keys-file header already in registers; KEYFND reaches this point after FILEF
+08F3E,POPGSB,same address as POPUPD,medium,alias,372,Pop Stack,"described together with POPUPD (pop the GOSUB stack); no separate entry in this ROM, so the same address as POPUPD"
+0999D,MsgAvs,placed,exact,entry,240,"Build message from table, in AvMemSt","algorithm 'MsgAvs: set D0=AvMemSt, copy ERRN' (D0=AVS, read 2F7E4) then TBMSG$"
+099AD,TBMSTX,placed,exact,entry,240,Find and Build Message From Lex Table,algorithm 'TBMSTX: save message number in B' (B=C A) after TBMSG$ sets P=15
+09E9B,PDEV+,placed,exact,entry,307,Evaluate Num Expression as Port Device,D0 2 nibbles before the expression; D0+2 and falls into PDEV
+09EA4,PDEV1,placed,high,entry,307,Evaluate Num Expression as Port Device,expression already evaluated on the math stack; PDEV's code after EXPEX+ (ARGSTA)
+09FA9,FINDWF,placed,exact,entry,310,Find a file,loads the workfile name and falls into FILEF
+09FB3,FILEMF,placed,exact,entry,310,Find a file,as FILEF with the file name already in B(W)
+0A6F8,RFADJ+,placed,exact,entry,709,Adjusts Refs When Mem Moves=>Higher Addr,start of source in A(A); R0=A and falls into RFAD++
+0B736,SMALL,placed,exact,entry,447,Create Special Consts,returns EPS in C(W) with P=14
+0B744,BIG+,placed,exact,entry,447,Create Special Consts,clears the sign and falls into BIG (+9.99999999999E499)
+0D52D,BIASA-,same address as BIASA+,high,alias,479,Remove Exp bias from A,note 'BIASA+ = BIASA-' (adding 50000 twice); same address as BIASA+
+0D540,BIASC-,same address as BIASC+,high,alias,479,Remove Exp bias from C,"same address as BIASC+, as for BIASA-"
+0DBBA,ATAN12,placed,exact,entry,424,ArcTan Inv Trig (12-dig argument),"like ASIN12/ACOS12, calls 0D706 (12-digit to 15-digit) and falls into ATAN15"
+0E54A,GETSD0,placed,exact,entry,472,Tests current statistical array,saves D0 (SAVD0) and falls into GETSA
+0E73D,FACTF,placed,medium,entry,416,Internal Factorial,internal factorial between FAC15S and FCSTRT; this point calls INFR15 as listed
+0EADF,BP,placed,medium,entry,348,Machine-level Beep,"frequency and duration as decimal numbers; converts them to hex (RJUST, DCHXW) and falls into BP+C"
+0F276,DYNAMC,placed,exact,table,819,Variable Recall,execution address of the letter-digit variable tokens 60-69 in the keyword table
+0F27A,STATIC,placed,exact,table,819,Variable Recall,execution address of the single-letter variable tokens 41-5A in the keyword table
+0F5ED,ASNST0,placed,high,entry,735,Perform Variable Assignment,"like ASNMNT but without evaluating the destination; calls DEST, then the expression and STORE"
+0FE8F,TRTO-,placed,high,entry,228,Generate Trace Message,D0 in the middle of a statement; computes the line number with CPL#10 inside TRTO+
+10DDB,LEXBUF,placed,medium,entry,88,Set Up LEX Files Buffer,power-on entry that also creates the statement buffer; calls 10DC7 (buffer #801 when S0) then falls into LEXBF+
+11925,IOCNDO,placed,high,entry,68,I/O Buffer Contract From Buffer Middle,"second entry of I/OCON with D0 already at the block to delete; I/OCON clears D0 (A=0, D0=A) then this point calls I/OFND"
+11B11,OPENF*,placed,high,entry,296,Open File,registers as on exit from FSPECx; OPENF calls the file-spec parser then continues here
+11B3F,OPNF+,placed,medium,entry,296,Open File,D1 at the file header; the point after FINDF found the file
+11B54,OPENF-,placed,medium,entry,296,Open File,STMTR0/STMTR1 already hold the information; reached after the code that stores them (GOTO to the next instruction marks a label)
+12071,CLOSE#,placed,high,entry,299,Close File,channel number in B(B); finds the FIB and falls into CLOSEF
+1212B,FIBON,placed,exact,entry,300,"Reset Devices, Buffers at Power On/Off",sets S0 (power on) and joins FIBOFF
+12825,SETIME,same address as ADJN,exact,alias,798,Set And Normal Adjust Routine,"'SETIME, ADJN are two names for the same entry point'"
+1356D,UPDANX,placed,medium,entry,109,Update Annunciator,entry just before UPDANN that stores A(XS) first
+13A07,RDLNFX,placed,high,second pass,284,Read String Length from a DATA File.,reads the two length bytes with RDBYTA in the reverse order of RDLNAS (fixed-length DATA file); found from the routine the volume says it calls
+13A6D,WRBYTD,placed,exact,entry,286,Write a Byte to an Opened File,"D1 at the byte to write; reads it (C=DAT1 B, D1+2) and falls into WRBYTC"
+13DA3,MFLG=X,placed,exact,entry,368,Set MLFFLG nibble,stores C(P) at MLFFLG (2F870); MFLG=0 clears C then continues here
+13E4C,NXTVAR,placed,high,entry,221,Get next Variable from READ list,"SVTRC, EXPEX- on the variable, then NXTVA- (DEST)"
+17219,LOCFIN,placed,high,entry,245,Locate File With FIB,"FIB number in R4(15,14); 1713D reads R4 into A(B), then LOCFIL"
+1730C,STATR+,placed,exact,entry,722,Restore Status,C(X) bits to keep; calls STATRS and merges
+18507,STKCH+,placed,exact,entry,477,Add a Character to a Stack Item,STKCHR without moving the stack pointer first
+18660,BF2ST+,placed,exact,entry,439,Buffer To Stack,clears S0 and falls into BF2STK
+1BCF8,USGnum,placed,medium,entry,197,Evaluate and execute numeric IMAGE field,numeric IMAGE field; this code calls GetEXP and falls into USnm05
+1C056,CA2D1+,placed,exact,entry,347,Recompute offset from RAM storage,listed in the volume's own code as 'CA2D1+ D1=D1+ 5'
+,BP+,not found,,,348,Machine-level Beep,no separate entry found between BP and BP+C
+,CAT100,not found,,,758,Buffer of Nonreadable Chars to Display,no separate entry found in the CAT code
+,COMCK0,same routine as existing name at 032AA,,,511,Check Comma & Output Comma Token,"HP's entry list spells this COMCKO; the same routine, so no second name is added"
+,CRFSUB,not found,,,293,Create a File in Mainframe,no separate entry found: in this ROM CRETF+ and CRFSB- are called in line
+,EDIT20,not found,,,314,Collapses Stks; Spec. File Becomes Curr.,no separate entry found before EDIT80
+,ERR3,not found,,,504,"""Invalid Parameter"" Parse Error Exit",no separate entry found among the parse error exits
+,IMin01,not found,,,186,Backup to field delimiter (close field),no separate entry found in this ROM near IMinit
+,MVMEM,not found,,,389,Move File Memory W/Ref Adjust,no separate entry found: MVMEM+ computes D itself
+,NUM+0,same routine as existing name at 03696,,,517,"Move D1 1-Byte, Output Byte, Ck for Num Expr","HP's entry list has NUMC+O here, the entry the volume describes for this name; no second name is added"
+,PEDITN,same routine as existing name at 0FF70,,,258,Program Edit not collapsing stacks,"HP's entry list has PEDITM at this address, the MERGE entry described under this name; the same routine, so no second name is added"
