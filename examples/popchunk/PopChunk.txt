@@ -1,0 +1,40 @@
+PopChunk: HP48GX ROM R, 6B5F6-6B67C (an embedded secondary inside GetToken at 6B5E2)
+Nibbles are shown as stored, low nibble first: D9D20 is the address 02D9D (DOCOL).
+
+Addr   Nibbles  RPL                   ; comment (stack top on the right)
+-----  -------  --------------------  --------------------------------------------------
+6B5F6  D9D20    ::                    ; PopChunk: start of the secondary
+6B5FB  1F382      getstdprs           ; push parser state: 11GETLAM 10GETLAM 9GETLAM 8GETLAM
+6B600  44230      DROP                ; drop LAM 8      ( mask $buf #start )
+6B605  26162      GetNextToken        ; next word, spaces stripped
+                                      ;                 ( mask $buf #next $token )
+6B60A  A4352      nultrior            ; $token empty? then run the next object and exit,
+                                      ;   else skip it
+6B60F  D9D20      ::                  ; -- empty token: end of the buffer --
+6B614  85230        2DROP             ;                 ( mask $buf )
+6B619  B9F06        SWAPDROP          ;                 ( $buf )
+6B61E  BB726        DUPLEN$           ;                 ( $buf #len )
+6B623  FED30        #1+               ; position past the end  ( $buf #len+1 )
+6B628  0CA30        FALSE             ; no token        ( $buf #len+1 FALSE )
+6B62D  B2130      ;
+6B632  FE052      nonrmcase           ; DPRADIX? + nonrmcs10 test: if it holds, run the
+                                      ;   next object and exit, else skip it
+6B637  D9D20      ::
+6B63C  46826        4ROLLDROP         ; drop mask       ( $buf #next $token )
+6B641  18A30        TRUE              ; token found     ( $buf #next $token TRUE )
+6B646  B2130      ;
+6B64B  46826      4ROLLDROP           ; drop mask       ( $buf #next $token )
+6B650  EF116      3PICK               ;                 ( $buf #next $token $buf )
+6B655  63650      LEN$                ;                 ( $buf #next $token #len )
+6B65A  FDE26      3PICKSWAP           ;                 ( $buf #next $token #next #len )
+6B65F  38D30      #>                  ; past the end?   ( $buf #next $token flag )
+6B664  BC836      NOTcaseTRUE         ; no: push TRUE and exit
+                                      ;                 ( $buf #next $token TRUE )
+6B669  63650      LEN$                ; yes: token length  ( $buf #next #toklen )
+6B66E  0ED30      #-                  ; back to the token's start  ( $buf #start )
+6B673  0CA30      FALSE               ;                 ( $buf #start FALSE )
+6B678  B2130    ;                     ; end of PopChunk; GetToken goes on at 6B67D
+
+Source: the listing of HP48SetupROM.java on ROM revision R; names from rs1n's decomp48.
+The stack comments are a reading of the code, not HP documentation. nonrmcase's own test
+(nonrmcs10) was not read, so its comment only says what happens when the test holds.
