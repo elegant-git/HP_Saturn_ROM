@@ -544,6 +544,20 @@ statement executors) whose purpose only shows in context; they are the ones to w
 To correct a name, edit the CSV and run **HP71LabelInferred.java** again, with `ok` or `wrong`
 in the `review` column as for the HP48.
 
+## Named block flow graph
+
+**Graph → Named Block Flow** (the script **GraphNamedBlocks.java**, category **Saturn**) draws the function at the
+cursor like **Graph → Block Flow**, with names. Ghidra's Block Flow labels a block only by the label at its first
+address, so most blocks show just an address. In the named graph each block shows:
+
+- where it is: its label, or the function and the offset in nibbles (`norecCSseq+55  0202F`);
+- each call and jump in it, by name (`GOSUB WrtFailCode`, `GOTO Coldstart`). In RPL: each word it runs,
+  conditional words as `if nonrmcase`, type tests as `if args are #11`, and ROM pointers by name (`UT%Z`).
+
+A jump that leaves the function ends in a vertex named after its target (`→ Coldstart`). Clicking a block moves
+the Listing there. It works for both the HP48 and the HP-71B. Headless, it prints the graph instead: pass the function's
+name, for example `-postScript GraphNamedBlocks.java xZFACTOR`.
+
 ## Headless use
 
 `analyzeHeadless` is in Ghidra's `support` folder. On Windows it is `analyzeHeadless.bat`; put each
@@ -645,6 +659,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/ghidra_scripts/HP48LabelROM.java` | HP48: extra ROM names, "supported" tags (revision R) |
 | `Saturn/ghidra_scripts/HP48RplRegisters.java` | HP48: types D0 and D1 as RPL stack and thread pointers where code uses them that way |
 | `Saturn/ghidra_scripts/HP48LabelInferred.java` | HP48: applies the table of inferred names (revision R) |
+| `Saturn/ghidra_scripts/GraphNamedBlocks.java` | Graph → Named Block Flow: the block flow graph with routine names in every block |
 | `Saturn/ghidra_scripts/HP71SetupROM.java` | HP-71B: everything except the inferred names |
 | `Saturn/ghidra_scripts/HP71LabelInferred.java` | HP-71B: applies the table of inferred names (version 2CDCC) |
 | `Saturn/lib/Saturn.jar` | The Saturn data types (`saddr`, `hex5`, `sreal` ...), built from `Saturn/src/main/java` |
