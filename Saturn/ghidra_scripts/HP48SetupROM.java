@@ -1366,41 +1366,48 @@ public class HP48SetupROM extends GhidraScript {
 	}
 	Map<Integer, Integer> romCalls = new TreeMap<>();	// ROMPTR element -> lib<<12|cmd
 	/** Every ROMPTR call shows its target by name: the routine itself when it is code in this ROM,
-	 *  otherwise a stub named after the ROMPTR in block ROMPTR, at 0x1000000 + lib<<12|cmd
-	 *  (decomp48's own spelling), for an object that is data (a local name, a grob...) or not in this ROM. */
+	 *  otherwise a stub named after the ROMPTR, for an object that is data (a local name, a grob...) or not in
+	 *  this ROM. The stubs sit one byte each in block ROMPTR at 0x1000000, in ROM pointer order. */
 	void resolveRomptrs() throws Exception {
 		ReferenceManager rm = currentProgram.getReferenceManager();
 		FunctionManager fm = currentProgram.getFunctionManager();
-		Map<Integer, Address> stubs = new HashMap<>();
+		Map<Integer, Address> target = new HashMap<>();		// ROMPTR element -> routine, or null for a stub
+		Map<Integer, Integer> objectOf = new HashMap<>();
+		TreeSet<Integer> stubKeys = new TreeSet<>();
 		for (Map.Entry<Integer, Integer> m : romCalls.entrySet()) {
 			int k = m.getValue();
 			Integer t = romptrAddr.get(k);
 			if (t != null && fm.getFunctionAt(at(t)) == null && val(t, 5) == DOCODE && fm.getFunctionAt(at(t + 10)) != null) t = t + 10;	// a code object: its machine code
-			Address to = t != null && fm.getFunctionAt(at(t)) != null ? at(t) : null;
-			if (to == null) {
-				if (romptr.get(k) == null) continue;
-				to = stubs.get(k);
-				if (to == null) { to = romptrStub(k, t); stubs.put(k, to); }
-				if (to == null) continue;
-			}
+			if (t != null && fm.getFunctionAt(at(t)) != null) { target.put(m.getKey(), at(t)); continue; }
+			if (romptr.get(k) == null) continue;
+			target.put(m.getKey(), null);
+			stubKeys.add(k);
+			if (t != null) objectOf.put(k, t);
+		}
+		Map<Integer, Address> stubs = new HashMap<>();
+		if (!stubKeys.isEmpty()) {
+			Address base = ram.getAddress(0x1000000L);
+			MemoryBlock b = currentProgram.getMemory().createUninitializedBlock("ROMPTR", base, stubKeys.size(), false);
+			b.setRead(true); b.setWrite(false); b.setExecute(true);
+			b.setComment("ROMPTR stubs: one for each ROM pointer whose object is not code in this ROM");
+			int i = 0;
+			for (int k : stubKeys) stubs.put(k, romptrStub(k, objectOf.get(k), base.add(i++)));
+		}
+		for (Map.Entry<Integer, Integer> m : romCalls.entrySet()) {
+			if (!target.containsKey(m.getKey())) continue;
+			Address to = target.get(m.getKey());
+			boolean stub = to == null;
+			if (stub) to = stubs.get(m.getValue());
 			Address from = at(m.getKey());
 			// the decompiler takes the override only when the plain call to DOROMP is not the primary reference
 			for (Reference d : rm.getReferencesFrom(from)) if (d.isPrimary() && d.getReferenceType() != RefType.CALL_OVERRIDE_UNCONDITIONAL) rm.setPrimary(d, false);
 			Reference r = rm.addMemoryReference(from, to, RefType.CALL_OVERRIDE_UNCONDITIONAL, SourceType.ANALYSIS, Reference.MNEMONIC);
 			rm.setPrimary(r, true);
-			if (t != null && fm.getFunctionAt(at(t)) != null) romResolved++; else romStubbed++;
+			if (stub) romStubbed++; else romResolved++;
 		}
 	}
 	int romStubbed;
-	Address romptrStub(int k, Integer t) throws Exception {
-		Memory mem = currentProgram.getMemory();
-		Address base = ram.getAddress(0x1000000L);
-		if (mem.getBlock("ROMPTR") == null) {
-			MemoryBlock b = mem.createUninitializedBlock("ROMPTR", base, 0x1000000L, false);
-			b.setRead(true); b.setWrite(false); b.setExecute(true);
-			b.setComment("ROMPTR stubs: one for each ROM pointer whose object is not code in this ROM, at 0x1000000 + lib<<12|cmd");
-		}
-		Address a = base.add(k);
+	Address romptrStub(int k, Integer t, Address a) throws Exception {
 		String what;
 		if (t == null) what = "not in this ROM";
 		else {

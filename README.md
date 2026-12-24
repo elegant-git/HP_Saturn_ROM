@@ -291,9 +291,9 @@ Library dispatchers, such as `xZFACTOR`, read as a list of named routines:
 
 - A pointer to code calls the routine (`UT%Z`), or the machine code of a code object (`MFPutChr.code`).
 - A pointer to data, such as a local name or a grob, calls a stub named after the ROM pointer:
-  `~MFRclCellX()` recalls the local variable `'MF2`. The stubs are in block **ROMPTR** at
-  1000000 + library × 1000h + command (decomp48 writes ROM pointers the same way, `10E7037`), with a comment naming
-  the object. They hold no code, so decompiling a stub itself shows nothing useful.
+  `~MFRclCellX()` recalls the local variable `'MF2`. The stubs are in block **ROMPTR** at 1000000, one byte
+  each in ROM pointer order (401 on revision R), with a comment naming the ROM pointer and the object. They hold no
+  code, so decompiling a stub itself shows nothing useful.
 - On revision R, 3,601 ROM pointers go to a routine and 838 to a stub; none is left as `DOROMP`.
 
 The [MineHunt example](examples/minehunt/) follows one library from the decompiled routines to a playable web page.
@@ -539,6 +539,9 @@ RPL stack effects are not modelled, so calls show no arguments.
 
 On the HP48GX, **ROM_HI** is an overlay holding the upper 256 KB, because system RAM sits at 80000 in the normal
 address space. The ROM nibbles hidden by the I/O registers are in **ROM_IOSHADOW**.
+
+The black band in the overview bars beside the Listing is memory with no contents: the HP48's RAM, which a
+ROM image does not include, and the small ROMPTR stub block.
 
 The second compiler option, **register parameters**, treats registers as arguments. It looks more
 like C but drops results left in registers other than A, so use it only for single routines.
