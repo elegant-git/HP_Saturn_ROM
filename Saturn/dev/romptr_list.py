@@ -253,7 +253,7 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     for fname, data in (('hp48gx_r_romptrs.csv', plain), ('hp48gx_r_romptrs_described.csv', full)):
         with open(os.path.join(outdir, fname), 'w', newline='', encoding='utf-8') as f:
-            w = csv.DictWriter(f, fieldnames=list(data[0].keys()))
+            w = csv.DictWriter(f, fieldnames=list(data[0].keys()), lineterminator='\n')
             w.writeheader(); w.writerows(data)
         print(fname, len(data), 'rows')
 
