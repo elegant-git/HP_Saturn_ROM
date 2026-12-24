@@ -1515,6 +1515,8 @@ public class HP48SetupROM extends GhidraScript {
 				catch (Exception e) { println("Inferred names skipped: " + e); }
 			}
 		}
+		try { runScript("HP48RplRegisters.java"); }
+		catch (Exception e) { println("RPL register types skipped: " + e); }
 		if (!sat.isEmpty() && st("saddr") != null) println(String.format("Data types: %d data items typed (RPL objects under /HP48 RPL, Saturn types saddr, hex5, sreal, sstring, nibs ...)", dataTyped));
 		if (dataFail + fnFail > 0) println(dataFail + " data items and " + fnFail + " functions could not be created");
 	}

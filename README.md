@@ -272,6 +272,28 @@ to apply by hand, for example to RAM or to a library you load separately.
 Pointers in registers stay plain numbers: the decompiler keeps the processor's 4-byte pointer size, which fits
 the D0/D1 registers. A pointer stored in memory, in the ROM or in RAM, is a `saddr`.
 
+**RPL registers.** In System RPL, D1 points at the top of the data stack and D0 is I, the pointer to the next
+object of the running thread. Both point at 5-nibble slots that hold object addresses, so in machine code that uses
+them this way setup gives them the type `saddr *` (**HP48RplRegisters.java**). One step is then one slot:
+
+```c
+void __rpl 2DROP(void)            /* before: D1 = D1 + 10; */
+{
+  saddr *D0;
+  saddr *D1;
+
+  D1 = D1 + 2;                    /* two stack levels */
+  ...
+  A = (undefined5 *)nib_pack(*D0);   /* the next object of the thread */
+  D0 = D0 + 1;
+```
+
+Only routines that use D0 and D1 the RPL way from start to end are typed: they end in the RPL inner loop and never
+load D0 or D1 with a fixed address, never exchange them with A or C and never call `SAVPTR`. That is 584 routines on
+revision R, among them `DUP`, `SWAP`, `DROP` and most stack and object primitives. Elsewhere D0 and D1 are plain
+memory pointers (after `SAVPTR`, for example `D0 = &AVMEM`) and stay untyped. The other RPL registers are left as
+they are: B (the return stack) and D (free memory, counted in 5-nibble units) also hold other values in many routines.
+
 ### ROM pointers
 
 A ROM pointer (`ROMPTR 0E7 001`, an XLIB name) runs command 1 of library 0E7. Setup looks the command up in the
@@ -525,7 +547,7 @@ The language id ends in `HP48` for the HP-71B too: both use the same processor d
 |---|---|
 | addresses | Real Saturn nibble addresses. Each nibble is stored in one Ghidra byte. |
 | `nib_pack(DSKTOP)` | Memory read: n nibbles packed into a number. `nib_unpack` is the reverse, for writes. |
-| `D1 = D1 + -1` on a 5-byte pointer | One stack level: 5 nibbles. |
+| `D1 = D1 + -1` on a 5-byte pointer | One stack level: 5 nibbles. Where D1 is typed `saddr *`, `D1 + 2` is two levels. |
 | `A`, `A_hi`, `A_s`, `A_b` | Nibbles 0-4 (the A field), 5-14, 15 (S field), 0-1 (B field). Same for B, C, D, R0-R4. |
 | return value of machine code | The carry flag. `return 0` is `RTNCC`, `return 1` is `RTNSC`. |
 | `bcd_add(x, y, n)` | Arithmetic in `SETDEC` mode on n digits. |
@@ -573,6 +595,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/ghidra_scripts/HP48SetupROM.java` | HP48: ROM loading, symbols, RPL walker |
 | `Saturn/ghidra_scripts/HP48LabelRAM.java` | HP48: names and sizes of the RAM variables |
 | `Saturn/ghidra_scripts/HP48LabelROM.java` | HP48: extra ROM names, "supported" tags (revision R) |
+| `Saturn/ghidra_scripts/HP48RplRegisters.java` | HP48: types D0 and D1 as RPL stack and thread pointers where code uses them that way |
 | `Saturn/ghidra_scripts/HP48LabelInferred.java` | HP48: applies the table of inferred names (revision R) |
 | `Saturn/ghidra_scripts/HP71SetupROM.java` | HP-71B: everything except the inferred names |
 | `Saturn/ghidra_scripts/HP71LabelInferred.java` | HP-71B: applies the table of inferred names (version 2CDCC) |
