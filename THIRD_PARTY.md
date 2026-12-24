@@ -12,6 +12,9 @@ you pass them on.
 
 - `Saturn/data/decomp48/symbols.gx`, `formats.gx` and `comments.gx`: the HP48GX ROM names, formats and
   comments, copied unmodified from commit 8d6d6ee (20 December 2026).
+- `Saturn/data/romptr/hp48gx_r_romptrs*.csv`: the ROM pointer names (`~xASR`, `~MFmain` ...) and most entry
+  names are decomp48's, and so are the comments marked `decomp48`. The addresses, object kinds, summaries,
+  library notes and command descriptions are this project's work.
 - `Saturn/ghidra_scripts/HP48SetupROM.java`: the part that walks the ROM is a Java implementation
   modelled on decomp48's `engine.py`.
 

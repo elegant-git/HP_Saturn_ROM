@@ -298,6 +298,40 @@ Library dispatchers, such as `xZFACTOR`, read as a list of named routines:
 
 The [MineHunt example](examples/minehunt/) follows one library from the decompiled routines to a playable web page.
 
+### ROM pointer list
+
+Every ROM pointer of revision R, 3,564 in 42 libraries, is in two tables:
+
+- **[hp48gx_r_romptrs.csv](Saturn/data/romptr/hp48gx_r_romptrs.csv)**: each ROM pointer with its library,
+  `XLIB` number in decimal, entry address, kind of object, the name Ghidra shows, decomp48's ROM pointer name,
+  the user command it is (if any), where the name comes from (`decomp48` or `inferred`), whether HP supports
+  the entry, and where the machine code starts for a code object.
+- **[hp48gx_r_romptrs_described.csv](Saturn/data/romptr/hp48gx_r_romptrs_described.csv)**: the same, with
+  three more columns:
+  - `library_about`: what the library is for.
+  - `description`, with `description_source`: for the 527 user commands, a one-line description written for
+    this list (`command`); otherwise decomp48's comment (`decomp48`) or the evidence for an inferred name
+    (`inferred`). The other routines have none.
+  - `summary`: generated from the decompiled code or the object, for every entry. For a routine it gives the
+    argument check, the type dispatch, local and global variables, messages, errors it can raise, strings and
+    the routines it calls (`Takes 2 arguments. Dispatches on the argument types: real, real → UT%Z; ...`). For data
+    it says what the object is: `Local variable 'MF2: running it recalls the variable`, `Array of 9 ROM pointers:
+    ~xABS, ~xDOT, ...`, `Menu key "RECT": ...`. A summary lists what the code uses; it is not an explanation of
+    what the routine is for.
+
+Nearly all ROM pointer targets have decomp48 names; four get an inferred name instead of decomp48's
+placeholder (`~L_CABAC` becomes `AngUnitCode`). The library descriptions and command descriptions are in
+[`hp48_libraries.tsv`](Saturn/data/romptr/hp48_libraries.tsv) and
+[`hp48_commands.tsv`](Saturn/data/romptr/hp48_commands.tsv).
+
+To make the tables again, after setup on revision R:
+
+```sh
+analyzeHeadless ~/ghidra_projects HP48 -process -noanalysis -readOnly -scriptPath Saturn/dev \
+  -postScript ExportRomptrs.java /tmp/romptrs.tsv Saturn/data/decomp48/symbols.gx
+python3 Saturn/dev/romptr_list.py /tmp/romptrs.tsv
+```
+
 ### RAM variables
 
 Setup also runs **HP48LabelRAM.java**, which names the system variables at 80000-80AFF from the GX
@@ -531,6 +565,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/data/languages/saturn.ldefs`, `.pspec`, `.cspec` | Language registration, processor defaults, calling conventions |
 | `Saturn/data/decomp48/` | rs1n's symbols, formats and comments for HP48GX ROM R, unmodified, with their licence |
 | `Saturn/data/inferred/` | Tables of inferred HP48GX and HP-71B names with their evidence |
+| `Saturn/data/romptr/` | HP48GX ROM pointer tables: names and entry points, and a version with descriptions and summaries |
 | `Saturn/data/hp71b/` | HP-71B names from HP's Volume II, with their addresses in version 2CDCC and the evidence |
 | `Saturn/ghidra_scripts/HP48SetupROM.java` | HP48: ROM loading, symbols, RPL walker |
 | `Saturn/ghidra_scripts/HP48LabelRAM.java` | HP48: names and sizes of the RAM variables |
@@ -543,6 +578,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `examples/minehunt/` | MineHunt: a web version written from the decompiled ROM routines, and an outline of the ROM's code |
 | `Saturn/dev/gen_fields.py` | Generates `saturn_fields.sinc` |
 | `Saturn/dev/build_jar.sh` | Builds `Saturn.jar` against an installed Ghidra |
+| `Saturn/dev/ExportRomptrs.java`, `romptr_list.py` | Export the ROM pointers of a set-up ROM and build the tables in `Saturn/data/romptr` |
 | `Saturn/dev/MakeRplArchive.java` | Writes `saturn_rpl.gdt` (headless) |
 
 ## Licence

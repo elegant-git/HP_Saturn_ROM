@@ -1,0 +1,43 @@
+lib	description
+002	Built-in user commands (the main command set)
+0A1	Unshifted keyboard: what each key does
+0A2	Left-shifted keyboard
+0A3	Right-shifted keyboard
+0A4	Alpha keyboard, upper case
+0A5	Alpha keyboard, left-shifted (lower case)
+0A6	Alpha keyboard, right-shifted (Greek and special characters)
+0A7	Built-in menus: the top-level and unit menus
+0A8	Menu keys: labels and actions of built-in menu keys
+0A9	Built-in menus: the menu key arrays
+0AA	Menu key arrays for the plot, statistics and I/O applications
+0AB	GX user commands: 3D plots, coordinate modes, matrices, lists, solvers, input forms, equation library
+0B0	Input forms: display, fields, editing and keys
+0B1	Message boxes and the interactive stack
+0B2	Command line and the character map (CHARS)
+0B3	Choose boxes
+0B4	The built-in applications: solvers, plot, statistics, time, I/O, symbolic and memory browser
+0B5	Support routines for the built-in applications: field values, ranges, modes, alarms, transfers
+0B9	Messages of the miscellaneous input forms
+0BA	Messages of the I/O input forms
+0BB	Messages of the statistics input forms
+0BC	Messages of the time and alarm input forms
+0BD	Messages of the symbolic input forms
+0BE	Messages of the plot input forms
+0BF	Messages of the solver input forms
+0C0	Polynomial roots
+0C1	Differential equations: Runge-Kutta-Fehlberg and Rosenbrock methods
+0C2	Linear algebra: decompositions, eigenvalues, singular values
+0C3	Linear algebra: row and column operations, random matrices
+0C4	FFT, population statistics and polynomials
+0E0	Equation library browser
+0E1	Constants library
+0E2	Equation library: the equation sets, their titles and pictures
+0E3	Equation library: the application and its displays
+0E4	Multiple-equation solver
+0E6	Time value of money (TVM) solver and amortization
+0E7	Equation library utilities: ZFACTOR, FANNING, DARCY and other functions, and MineHunt
+0E8	GX helpers: list processing (SEQ, DOSUBS, DOLIST ...), TEACH and plot type names
+0EA	Matrix writer
+0F0	Symbolic algebra: integration, derivatives, rewriting rules
+0F1	3D plots and other plot types
+700	Program structure words and the compiler (IF, WHILE, << >> ...)

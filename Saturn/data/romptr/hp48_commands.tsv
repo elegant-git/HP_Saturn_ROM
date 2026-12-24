@@ -1,0 +1,527 @@
+name	description
+xASR	Arithmetic shift right of a binary integer by one bit, keeping the sign bit
+xRL	Rotate a binary integer left by one bit
+xRLB	Rotate a binary integer left by one byte
+xRR	Rotate a binary integer right by one bit
+xRRB	Rotate a binary integer right by one byte
+xSL	Shift a binary integer left by one bit
+xSLB	Shift a binary integer left by one byte
+xSR	Shift a binary integer right by one bit
+xSRB	Shift a binary integer right by one byte
+xR>B	Real number to binary integer
+xB>R	Binary integer to real number
+xCONVERT	Convert a unit object to other, compatible units
+xUVAL	Numeric value of a unit object, without its units
+x>UNIT	Combine a number and units into a unit object
+xUBASE	Convert a unit object to SI base units
+xUFACT	Factor a unit out of a unit object
+xTIME	Current time as a number H.MMSS
+xDATE	Current date as a number
+xTICKS	Current clock value in ticks (1/8192 s) as a binary integer
+xWSLOG	List of the last warm starts with their causes
+xACKALL	Acknowledge all past-due alarms
+xACK	Acknowledge the oldest past-due alarm
+xSETDATE	Set the system date
+xSETTIME	Set the system time
+xCLKADJ	Adjust the clock by a number of ticks
+xSTOALARM	Store an alarm in the alarm list
+xRCLALARM	Recall an alarm by its index
+xFINDALARM	Find the first alarm due after a date and time
+xDELALARM	Delete an alarm
+xTSTR	Date and time as a string
+xDDAYS	Number of days between two dates
+xDATE+	Date a number of days after a date
+xCRDIR	Create a subdirectory
+xPATH	List of directories from HOME to the current one
+xHOME	Make HOME the current directory
+xUPDIR	Move up to the parent directory
+xVARS	List of the variables in the current directory
+xTVARS	List of the variables of a given object type
+xBYTES	Checksum and size in bytes of an object
+xNEWOB	Make a new copy of an object, separate from the one it shares memory with
+xKILL	Abort all suspended programs
+xOFF	Turn the calculator off
+xDOERR	Raise an error with a given number or message
+xERR0	Clear the last error number and message
+xERRN	Number of the last error
+xERRM	Message of the last error
+xEVAL	Evaluate an object
+xIFTE	If-then-else function: evaluate one of two objects depending on a test
+xIFT	If-then: evaluate an object if a test is true
+xSYSEVAL	Run the system object at a given address
+xDISP	Show an object on a given line of the display
+xFREEZE	Keep display areas from being redrawn when the program ends
+xBEEP	Sound a tone of given frequency and duration
+x>NUM	Evaluate an object to a number
+xLASTARG	Return the arguments of the last command
+xWAIT	Pause for a number of seconds, or wait for a key
+xCLLCD	Clear the display
+xKEY	Key pressed, if any, without waiting
+xCONT	Continue a halted program
+xCHS	Change sign
+xABS	Absolute value
+xCONJ	Complex conjugate
+xPI	The constant pi
+xINF	The symbolic constant MAXR (largest real)
+xEPS	The symbolic constant MINR (smallest positive real)
+xCONSTANTe	The constant e
+xi	The imaginary unit i
+x+	Add
+xNEGNEG	Unary plus: no operation (as in '+X')
+x-	Subtract
+x*	Multiply
+x/	Divide
+x^	Power
+xXROOT	The x-th root of y
+xINV	Reciprocal 1/x
+xARG	Polar angle of a complex number
+xSIGN	Sign of a number, or unit vector of a complex number
+xSQRT	Square root
+xSQ	Square
+xSIN	Sine
+xCOS	Cosine
+xTAN	Tangent
+xSINH	Hyperbolic sine
+xCOSH	Hyperbolic cosine
+xTANH	Hyperbolic tangent
+xASIN	Arc sine
+xACOS	Arc cosine
+xATAN	Arc tangent
+xASINH	Inverse hyperbolic sine
+xACOSH	Inverse hyperbolic cosine
+xATANH	Inverse hyperbolic tangent
+xEXP	Exponential e^x
+xLN	Natural logarithm
+xLOG	Common (base 10) logarithm
+xALOG	10^x
+xLNP1	ln(1+x), accurate for small x
+xEXPM	e^x - 1, accurate for small x
+x!	Factorial, or gamma(x+1) for non-integers
+xFACT	Factorial (same as !)
+xIP	Integer part
+xFP	Fractional part
+xFLOOR	Largest integer not greater than x
+xCEIL	Smallest integer not less than x
+xXPON	Exponent of a number
+xMAX	Larger of two numbers
+xMIN	Smaller of two numbers
+xRND	Round to a number of decimal places or significant digits
+xTRNC	Truncate to a number of decimal places or significant digits
+xMOD	Remainder, with the sign of the divisor
+xMANT	Mantissa of a number
+xD>R	Degrees to radians
+xR>D	Radians to degrees
+x>HMS	Decimal hours to H.MMSS
+xHMS>	H.MMSS to decimal hours
+xHMS+	Add two times in H.MMSS
+xHMS-	Subtract two times in H.MMSS
+xRNRM	Row norm (infinity norm) of an array
+xCNRM	Column norm (one-norm) of an array
+xDET	Determinant of a square matrix
+xDOT	Dot product of two vectors
+xCROSS	Cross product of two 3-element vectors
+xRSD	Residual B - AX of a linear system
+x%	Percentage: x percent of y
+x%T	Percent of total: what percentage x is of y
+x%CH	Percentage change from x to y
+xRAND	Random number between 0 and 1
+xRDZ	Seed the random number generator
+xCOMB	Number of combinations
+xPERM	Number of permutations
+xSF	Set a flag
+xCF	Clear a flag
+xFS?	Is a flag set?
+xFC?	Is a flag clear?
+xDEG	Angle mode degrees
+xRAD	Angle mode radians
+xGRAD	Angle mode grads
+xFIX	Display mode Fix with n decimals
+xSCI	Display mode Scientific with n decimals
+xENG	Display mode Engineering with n decimals
+xSTD	Display mode Standard
+xFS?C	Is a flag set? Then clear it
+xFC?C	Is a flag clear? Then clear it
+xBIN	Binary integers shown in base 2
+xDEC	Binary integers shown in base 10
+xHEX	Binary integers shown in base 16
+xOCT	Binary integers shown in base 8
+xSTWS	Set the binary word size
+xRCWS	Recall the binary word size
+xRCLF	Recall the system and user flags
+xSTOF	Store the system and user flags
+x>LIST	Make a list of n objects from the stack
+xR>C	Two reals to a complex number
+xRE	Real part
+xIM	Imaginary part
+xSUB	Part of a string, list or array
+xREPL	Replace part of a string, list, array or graphic
+xLIST>	Put the elements of a list on the stack, then the count
+xC>R	Complex number to two reals
+xSIZE	Size of a string, list, array, graphic or algebraic
+xPOS	Position of an element in a list or a substring in a string
+x>STR	Object to string
+xSTR>	Evaluate the text of a string
+xNUM	Character code of the first character of a string
+xCHR	Character with a given code
+xTYPE	Object type number
+xVTYPE	Object type number of the contents of a variable
+xEQ>	Split an equation into its two sides
+xOBJ>	Take an object apart into its components
+x>ARRY	Make a vector or matrix from stack elements
+xARRY>	Put the elements of an array on the stack, then the dimensions
+xRDM	Redimension an array
+xCON	Constant array of a given size
+xIDN	Identity matrix
+xTRN	Transpose (conjugate transpose for complex) of a matrix
+xPUT	Replace an element of an array or list
+xPUTI	PUT, then the next index
+xGET	Get an element of an array or list
+xGETI	GET, then the next index
+xV>	Vector to its components, in the current coordinate mode
+x>V2	Make a 2-element vector
+x>V3	Make a 3-element vector
+xINDEP	Set the independent variable of plots
+xPMIN	Set the lower left corner of the plot
+xPMAX	Set the upper right corner of the plot
+xAXES	Set the position of the plot axes
+xCENTR	Centre the plot at a point
+xRES	Set the plot resolution
+x*H	Scale the plot height by a factor
+x*W	Scale the plot width by a factor
+xDRAW	Draw the current plot
+xAUTO	Scale the plot axes automatically
+xDRAX	Draw the plot axes
+xSCALE	Set the plot scale
+xPDIM	Set the size of PICT
+xDEPND	Set the dependent variable of plots
+xERASE	Erase PICT
+xPX>C	Pixel coordinates to user coordinates
+xC>PX	User coordinates to pixel coordinates
+xGRAPH	Show PICT and let the user scroll it
+xLABEL	Label the plot axes
+xPVIEW	Show PICT at a given position
+xPIXON	Turn on a pixel in PICT
+xPIXOFF	Turn off a pixel in PICT
+xPIX?	Is a pixel in PICT on?
+xLINE	Draw a line in PICT
+xTLINE	Toggle the pixels along a line in PICT
+xBOX	Draw a box in PICT
+xBLANK	Make a blank graphic object
+xPICT	The name of the graphics display PICT
+xGOR	Overlay one graphic on another (OR)
+xGXOR	Overlay one graphic on another (XOR)
+xLCD>	The stack display as a graphic object
+x>LCD	Show a graphic object on the stack display
+x>GROB	Object to graphic object
+xARC	Draw an arc in PICT
+xTEXT	Show the stack display
+xXRNG	Set the horizontal plot range
+xYRNG	Set the vertical plot range
+xFUNCTION	Plot type Function
+xCONIC	Plot type Conic
+xPOLAR	Plot type Polar
+xPARAMETRIC	Plot type Parametric
+xTRUTH	Plot type Truth
+xSCATTER	Plot type Scatter
+xHISTOGRAM	Plot type Histogram
+xBAR	Plot type Bar
+xSAME	Are two objects identical? (always a real 1 or 0)
+xAND	Logical or bitwise AND
+xOR	Logical or bitwise OR
+xNOT	Logical or bitwise NOT
+xXOR	Logical or bitwise exclusive OR
+x==	Equality test
+x#?	Not-equal test
+x<	Less-than test
+x>	Greater-than test
+x<=?	Less-than-or-equal test
+x>=?	Greater-than-or-equal test
+xOLDPRT	Translate printing to the HP 82240A printer's character set
+xPR1	Print an object
+xPRSTC	Print the stack in compact form
+xPRST	Print the stack
+xCR	Print a carriage return and line feed
+xPRVAR	Print the contents of variables
+xDELAY	Set the delay between printed lines
+xPRLCD	Print the display
+xDER	Derivative, one step at a time (the delta function in algebraics)
+xRCEQ	Recall the current equation EQ
+xSTEQ	Store the current equation EQ
+xROOT	Solve an equation for a variable, from a guess
+xINTEGRAL	Definite integral (algebraic form)
+xSUM	Summation (algebraic form)
+xWHERE	Substitute values in an expression (the | operator)
+xQUOTE	Quote an argument so it is not evaluated (algebraic form)
+xAPPLY	Apply a function name to arguments (algebraic form)
+xFCNAPPLY	Builds an algebraic function call from a name and its arguments; not shown on screen
+x->Q	Real number to a fraction
+x->QPI	Real number to a fraction, or a fraction times pi
+xMATCHUP	Rewrite an expression with a pattern, bottom up (^MATCH)
+xMATCHDN	Rewrite an expression with a pattern, top down (vMATCH)
+xFORMUNIT	The unit operator _ in algebraics
+xPREDIV	The ratio operator in algebraics (same as /)
+xDUP	Duplicate level 1
+xDUP2	Duplicate levels 1 and 2
+xSWAP	Swap levels 1 and 2
+xDROP	Drop level 1
+xDROP2	Drop levels 1 and 2
+xROT	Move level 3 to level 1
+xOVER	Copy level 2 to level 1
+xDEPTH	Number of objects on the stack
+xDROPN	Drop n objects
+xDUPN	Duplicate n objects
+xPICK	Copy level n to level 1
+xROLL	Move level n to level 1
+xROLLD	Move level 1 to level n
+xCLEAR	Clear the stack
+xSTOSIGMA	Store the statistics matrix ΣDAT
+xCLSIGMA	Clear the statistics matrix
+xRCLSIGMA	Recall the statistics matrix
+xSIGMA+	Add a data point to the statistics matrix
+xSIGMA-	Remove the last data point from the statistics matrix
+xNSIGMA	Number of data points
+xCORR	Correlation coefficient
+xCOV	Sample covariance
+xSUMX	Sum of the x column
+xSUMY	Sum of the y column
+xSUMX2	Sum of the squares of x
+xSUMY2	Sum of the squares of y
+xSUMXY	Sum of the products x*y
+xMAXSIGMA	Largest value in each column
+xMEAN	Mean of each column
+xMINSIGMA	Smallest value in each column
+xSDEV	Sample standard deviation of each column
+xTOT	Sum of each column
+xVAR	Sample variance of each column
+xLR	Linear regression: intercept and slope of the current model
+xPREDV	Predicted value from the current model (older name of PREDY)
+xPREDY	Predicted y for an x from the current model
+xPREDX	Predicted x for a y from the current model
+xXCOL	Set the independent column for statistics
+xYCOL	Set the dependent column for statistics
+xUTPC	Upper-tail chi-square probability
+xUTPN	Upper-tail normal probability
+xUTPF	Upper-tail F probability
+xUTPT	Upper-tail Student's t probability
+xCOLSIGMA	Set the two columns for statistics
+xSCLSIGMA	Scale the plot to the statistics data
+xSIGMALINE	The regression model as an expression
+xBINS	Sort data into bins for a frequency table
+xBARPLOT	Plot the data as a bar chart
+xHISTPLOT	Plot the data as a histogram
+xSCATRPLOT	Plot the data as a scatter plot
+xLINFIT	Regression model linear
+xLOGFIT	Regression model logarithmic
+xEXPFIT	Regression model exponential
+xPWRFIT	Regression model power
+xBESTFIT	Choose the regression model with the best correlation
+xSINV	Replace the contents of a variable by its inverse
+xSNEG	Replace the contents of a variable by its negative
+xSCONJ	Replace the contents of a variable by its conjugate
+xSTO+	Add to the contents of a variable
+xSTO-	Subtract from the contents of a variable
+xSTO/	Divide the contents of a variable
+xSTO*	Multiply the contents of a variable
+xINCR	Add 1 to a variable and return the new value
+xDECR	Subtract 1 from a variable and return the new value
+xCOLCT	Collect like terms of an expression
+xEXPAN	Expand products and powers in an expression
+xRULES	Show the rules menu of the equation writer
+xISOL	Isolate a variable in an equation
+xQUAD	Solve a quadratic (second-order) equation
+xSHOW	Show a hidden variable in an expression
+xTAYLR	Taylor polynomial of an expression
+xRCL	Recall the contents of a variable
+xSTO	Store an object in a variable
+xDEFINE	Store an expression as a variable or user function
+xPURGE	Delete variables
+xMEM	Free memory in bytes
+xORDER	Reorder the variables in the current directory
+xCLUSR	Delete all variables in the current directory
+xTMENU	Show a temporary menu, without changing CST
+xMENU	Show a menu by number or list
+xRCLMENU	Number of the current menu
+xPVARS	Variables and libraries in a port
+xPGDIR	Delete a directory with all its contents
+xARCHIVE	Back up HOME to a port or over the serial port
+xRESTORE	Restore HOME from a backup
+xMERGE	Merge a RAM card into user memory
+xFREE	Free merged RAM back to a card port
+xLIBS	Libraries attached to the current directory
+xATTACH	Attach a library to the current directory
+xDETACH	Detach a library from the current directory
+xXMIT	Send a string over the serial port, without Kermit
+xSRECV	Receive characters from the serial port
+xOPENIO	Open the serial port
+xCLOSEIO	Close the serial port
+xSEND	Send variables to another Kermit device
+xKGET	Get files from a Kermit server
+xRECN	Receive a Kermit file under a new name
+xRECV	Receive a Kermit file
+xFINISH	Stop a Kermit server
+xSERVER	Run as a Kermit server
+xCKSM	Set the Kermit checksum type
+xBAUD	Set the serial speed
+xPARITY	Set the serial parity
+xTRANSIO	Set the character translation of the serial port
+xKERRM	Last Kermit error message
+xBUFLEN	Characters in the serial receive buffer
+xSTIME	Set the serial time-out
+xSBRK	Send a serial break
+xPKT	Send a Kermit packet
+xINPUT	Ask the user for input, with a prompt and a command line
+xASN	Assign an object to a user key
+xSTOKEYS	Store user key assignments
+xDELKEYS	Delete user key assignments
+xRCLKEYS	Recall user key assignments
+x->TAG	Tag an object with a name
+xDTAG	Remove the tags of an object
+xXVOL	Set the x range of the 3D view volume
+xYVOL	Set the y range of the 3D view volume
+xZVOL	Set the z range of the 3D view volume
+xXXRNG	Set the x range of the independent variable for 3D plots
+xYYRNG	Set the y range of the independent variable for 3D plots
+xEYEPT	Set the eye point of 3D plots
+xNUMX	Set the number of x steps of 3D plots
+xNUMY	Set the number of y steps of 3D plots
+xWIREFRAME	Plot type Wireframe
+xPARSURFACE	Plot type Parametric surface
+xGRIDMAP	Plot type Gridmap
+xYSLICE	Plot type Y-slice
+xSLOPEFIELD	Plot type Slopefield
+xPCONTOUR	Plot type Pcontour
+xDIFFEQ	Plot type Differential equation
+xVERSION	ROM version and copyright strings
+xATICK	Set the axis tick spacing
+xTEACH	Put the examples directory EXAMPLES in HOME
+xCLTEACH	Remove the EXAMPLES directory
+xRECT	Coordinate mode rectangular
+xCYLIN	Coordinate mode cylindrical (polar)
+xSPHERE	Coordinate mode spherical
+xMERGE1	Merge the RAM card in port 1 into user memory
+xFREE1	Free merged memory back to port 1
+xANIMATE	Show a sequence of graphics as an animation
+xLININ	Is an expression linear in a variable?
+xLIBEVAL	Run a library command by its library and command number
+xCONLIB	Open the constants library
+xCONST	Value of a constant from the constants library
+xEQNLIB	Open the equation library
+xSOLVEQN	Start the solver with an equation set from the equation library
+xMSOLVR	Show the multiple-equation solver menu
+xFFT	Fast Fourier transform
+xIFFT	Inverse fast Fourier transform
+xNDIST	Normal probability density
+xPSDEV	Population standard deviation of each column
+xPVAR	Population variance of each column
+xPCOV	Population covariance
+xRKF	Solve a differential equation by Runge-Kutta-Fehlberg
+xRKFSTEP	Next step size for RKF
+xRKFERR	Error estimate of an RKF step
+xRRK	Solve a stiff differential equation (Rosenbrock with Runge-Kutta)
+xRRKSTEP	Next step size and method for RRK
+xRSBERR	Error estimate of a Rosenbrock step
+xCOND	Condition number of a matrix
+xTRACE	Trace of a matrix
+xSRAD	Spectral radius of a matrix
+xSNRM	Spectral norm of a matrix
+xRANK	Rank of a matrix
+xLSQ	Least-squares solution of a linear system
+xEGV	Eigenvalues and eigenvectors
+xEGVL	Eigenvalues
+xSVD	Singular value decomposition
+xSVL	Singular values
+xLU	LU decomposition (Crout)
+xQR	QR factorization
+xLQ	LQ factorization
+xSCHUR	Schur decomposition
+xRREF	Reduced row echelon form
+xRANM	Matrix of random integers
+x>ROW	Make a matrix from row vectors
+xROW>	Split a matrix into row vectors
+x>COL	Make a matrix from column vectors
+xCOL>	Split a matrix into column vectors
+x>DIAG	Vector of the diagonal of a matrix
+xDIAG>	Matrix with a given diagonal
+xROW-	Delete a row of a matrix
+xROW+	Insert a row into a matrix
+xCOL-	Delete a column of a matrix
+xCOL+	Insert a column into a matrix
+xRSWP	Swap two rows
+xCSWP	Swap two columns
+xRCI	Multiply a row by a constant
+xRCIJ	Add a multiple of one row to another
+xPROOT	Roots of a polynomial
+xPCOEF	Polynomial coefficients from its roots
+xPEVAL	Evaluate a polynomial
+xTVM	Show the time value of money solver
+xTVMBEG	Time value of money: payments at the beginning of the period
+xTVMEND	Time value of money: payments at the end of the period
+xTVMROOT	Solve one time-value-of-money variable
+xAMORT	Amortize a loan over a number of payments
+xINFORM	Show an input form
+xNOVAL	The empty value of an input form field
+xCHOOSE	Show a choose box
+xMSGBOX	Show a message box
+xXSEND	Send a file with Xmodem
+xXRECV	Receive a file with Xmodem
+xHEAD	First element of a list or string
+xTAIL	List or string without its first element
+xSEQ	List of the values of an expression over a range
+xDOSUBS	Apply a program to overlapping groups of list elements
+x\9BLIST	List of the differences of successive elements (DeltaLIST)
+xNSUB	Position of the current group inside DOSUBS
+xENDSUB	Number of groups inside DOSUBS
+xSTREAM	Apply a two-argument program across a list, cumulatively
+x\85LIST	Sum of the elements of a list (SigmaLIST)
+x\9CLIST	Product of the elements of a list (PiLIST)
+xDOLIST	Apply a program to elements of one or more lists
+xADD	Append lists, element by element or as a whole
+xREVLIST	Reverse a list
+xSORT	Sort a list
+xMINIT	Create the variable Mpar for the multiple-equation solver
+xMITM	Set the title and menu of the multiple-equation solver
+xMUSER	Mark variables as defined by the user (multiple-equation solver)
+xMCALC	Mark variables as calculated (multiple-equation solver)
+xMROOT	Solve one variable with the multiple-equation solver
+xMINEHUNT	Play MineHunt: walk across a minefield to the corner
+xZFACTOR	Gas compressibility factor Z from reduced temperature and pressure
+xFANNING	Fanning friction factor of a pipe, from roughness and Reynolds number
+xDARCY	Darcy friction factor of a pipe, from roughness and Reynolds number
+xF0lambda	Fraction of black-body emissive power below a wavelength and temperature
+xSIDENS	Intrinsic carrier density of silicon at a temperature
+xTDELTA	Temperature difference, with units
+xTINC	Temperature increment, with units
+xmol	The unit mol
+xgmol	The unit gmol
+xrpm	The unit rpm
+xdB	The unit dB
+xPINIT	Initialise the ports and merged memory
+xIF	Program structure: IF
+xTHEN	Program structure: THEN of IF
+xELSE	Program structure: ELSE
+xIFEND	Program structure: END of IF
+xALG->	The local-variable structure -> in an algebraic
+xWHILE	Program structure: WHILE
+xREPEAT	Program structure: REPEAT
+xDO	Program structure: DO
+xUNTIL	Program structure: UNTIL
+xSTART	Program structure: START
+xSTARTVAR	Program structure: FOR
+xNEXT	Program structure: NEXT
+xSTEP	Program structure: STEP
+xIFERR	Program structure: IFERR
+xHALT	Halt the program, to continue later with CONT
+xSILENT'	Compiler word for a quote, not stored as a new command
+xRPN->	The local-variable structure -> in a program
+x>>ABND	End of a program with local variables (» after ->)
+x<<	Start of a program («)
+x>>	End of a program (»)
+x'	Algebraic quote '
+xENDTIC	Closing algebraic quote '
+xWHILEEND	Program structure: END of WHILE
+xENDDO	Program structure: END of DO
+xERRTHEN	Program structure: THEN of IFERR
+xCASE	Program structure: CASE
+xTHENCASE	Program structure: THEN inside CASE
+xDIR	Compiler word for DIR (a directory object)
+xPROMPT	Show a prompt and halt the program
