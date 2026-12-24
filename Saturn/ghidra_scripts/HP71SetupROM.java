@@ -313,7 +313,10 @@ public class HP71SetupROM extends GhidraScript {
 	Set<Integer> polls, words, finds, jumps, gotos, ids, masks, stops;
 
 	Set<Integer> set(String... n) { Set<Integer> s = new HashSet<>(); for (String x : n) s.add(num(x)); return s; }
-	void dat(int a, int n, String c, Integer ref) { data.put(a, new Object[] { n, c, ref }); for (int i = 0; i < n; i++) own[a + i] = a + 1; }
+	void dat(int a, int n, String c, Integer ref) { dat(a, n, c, ref, null); }
+	/** type: how to show it, as Saturn types joined by +, with a length after : for the variable ones
+	 *  (hex1+sstring:6+hex2), or struct:NAME for one of the structures below */
+	void dat(int a, int n, String c, Integer ref, String type) { data.put(a, new Object[] { n, c, ref, type }); for (int i = 0; i < n; i++) own[a + i] = a + 1; }
 	boolean known(int t) { return polls.contains(t) || words.contains(t) || finds.contains(t) || jumps.contains(t) || gotos.contains(t) || ids.contains(t) || masks.contains(t); }
 
 	/** A routine that ends by jumping to one of the table readers hands its caller's inline data to it. */
@@ -339,7 +342,7 @@ public class HP71SetupROM extends GhidraScript {
 				for (int k = 0; k < 16 && a < max && own[a] == 0 && !cut.contains(a); k++, a += 3) {
 					int x = a + sval(a, 3);
 					if (x < 0 || x >= END) break;
-					dat(a, 3, "case P=" + k, x);
+					dat(a, 3, "case P=" + k, x, "srel3");
 					if (x == a) continue;
 					work.push(new int[] { x, -1 });
 					starts.add(x);
@@ -383,25 +386,25 @@ public class HP71SetupROM extends GhidraScript {
 				if (i.kind != 'C') continue;
 				calls.add(t);
 				int r = reader(t);
-				if (polls.contains(r)) { int n = val(a, 2); dat(a, 2, "poll " + pollName.getOrDefault(n, String.format("#%02X", n)), null); a += 2; }
+				if (polls.contains(r)) { int n = val(a, 2); dat(a, 2, "poll " + pollName.getOrDefault(n, String.format("#%02X", n)), null, "hex2"); a += 2; }
 				else if (finds.contains(r) || words.contains(r)) {
 					while (val(a, 2) != 0) {
 						int v = val(a, 2), k = words.contains(r) && (v == 0xEF || v == 0xB3 || v == 0xB4) ? 6 : 2;
 						String s = k == 6 ? String.format("token %s, LEX file %02X, word %02X", token.getOrDefault(v, "?"), val(a + 2, 2), val(a + 4, 2)) : value(v, words.contains(r));
 						int x = a + k + sval(a + k, 3);
-						dat(a, k, "if " + s, x);
-						dat(a + k, 3, null, null);
+						dat(a, k, "if " + s, x, k == 6 ? "hex2+hex2+hex2" : "hex2");
+						dat(a + k, 3, null, null, "srel3");
 						work.push(new int[] { x, -1 });
 						starts.add(x);
 						a += k + 3;
 					}
-					dat(a, 2, "end of table; falls out here when nothing matched", null);
+					dat(a, 2, "end of table; falls out here when nothing matched", null, "hex2");
 					a += 2;
 				}
-				else if (masks.contains(r)) { dat(a, 4, String.format("mask of the cases allowed here: %04X", val(a, 4)), null); a += 4; }
+				else if (masks.contains(r)) { dat(a, 4, String.format("mask of the cases allowed here: %04X", val(a, 4)), null, "hex4"); a += 4; }
 				else if (ids.contains(r)) {
-					while (val(a, 3) != 0) { dat(a, 3, String.format("buffer %03X", val(a, 3)), null); a += 3; }
-					dat(a, 3, "end of list", null);
+					while (val(a, 3) != 0) { dat(a, 3, String.format("buffer %03X", val(a, 3)), null, "hex3"); a += 3; }
+					dat(a, 3, "end of list", null, "hex3");
 					a += 3;
 				}
 				else if (jumps.contains(r)) { tables.add(new int[] { a }); noret.add(src); break; }
@@ -432,18 +435,18 @@ public class HP71SetupROM extends GhidraScript {
 			if (k < 1 || k > 10 || val(p + 1 + 2 * k, 2) != t) continue;
 			String w = text(p + 1, k);
 			if (!w.matches("[A-Z][A-Z0-9$]*")) continue;
-			dat(p, 3 + 2 * k, "\"" + w + "\" XROM 01 token " + String.format("%02X", t), e);
+			dat(p, 3 + 2 * k, "\"" + w + "\" XROM 01 token " + String.format("%02X", t), e, "hex1+sstring:" + 2 * k + "+hex2");
 			int x = e + 3 + sval(e + 3, 5), ch = nib[e + 8];
 			boolean ok = x > 0x2000 && x < LEX2;
-			dat(e, 9, String.format("XROM 01 %02X %s", t, w) + (ok ? String.format(" -> %05X", x) : "") + String.format(", type %X", ch), ok ? x : null);
+			dat(e, 9, String.format("XROM 01 %02X %s", t, w) + (ok ? String.format(" -> %05X", x) : "") + String.format(", type %X", ch), ok ? x : null, "struct:HP71_keyword");
 			if (!ok) continue;
 			String kind = ch == 15 ? "function" : "statement";
 			keyword.putIfAbsent(x, "kw_" + w);
 			plate.merge(x, "BASIC " + kind + " " + w + String.format(" (XROM 01 token %02X): execution", t), (m, n) -> m + "\n" + n);
 			int d = x - 10 + sval(x - 10, 5), q = x - 5 + sval(x - 5, 5);
 			if (ch != 15 && d >= 0x2000 && d < 0x7000 && q >= 0x2000 && q < 0x7000) {
-				dat(x - 10, 5, "-> decompile routine of " + w, d);
-				dat(x - 5, 5, "-> parse routine of " + w, q);
+				dat(x - 10, 5, "-> decompile routine of " + w, d, "srel5");
+				dat(x - 5, 5, "-> parse routine of " + w, q, "srel5");
 				keyword.putIfAbsent(d, "kw_" + w + "_decompile");
 				plate.merge(d, w + ": decompile", (m, n) -> m + "\n" + n);
 				keyword.putIfAbsent(q, "kw_" + w + "_parse");
@@ -515,7 +518,7 @@ public class HP71SetupROM extends GhidraScript {
 		while ((nib[p] & 1) == 1 && val(p, 3) != 0xFF1) {
 			int k = (nib[p] + 1) / 2, t = val(p + 1 + 2 * k, 2), e = LEX + 9 * t;
 			String w = text(p + 1, k);
-			dat(p, 3 + 2 * k, "\"" + w + "\" token " + String.format("%02X", t), e);
+			dat(p, 3 + 2 * k, "\"" + w + "\" token " + String.format("%02X", t), e, "hex1+sstring:" + 2 * k + "+hex2");
 			if (val(e, 3) == p - TEXT) {
 				token.put(t, w);
 				int x = e + 3 + sval(e + 3, 5), ch = nib[e + 8];
@@ -525,8 +528,8 @@ public class HP71SetupROM extends GhidraScript {
 					keyword.putIfAbsent(x, "kw_" + w);
 					plate.merge(x, "BASIC " + kind + " " + w + String.format(" (token %02X): execution", t), (m, n) -> m + "\n" + n);
 					if (ch != 15 && d >= 0x2000 && d < 0x7000 && q >= 0x2000 && q < 0x7000) {
-						dat(x - 10, 5, "-> decompile routine of " + w, d);
-						dat(x - 5, 5, "-> parse routine of " + w, q);
+						dat(x - 10, 5, "-> decompile routine of " + w, d, "srel5");
+						dat(x - 5, 5, "-> parse routine of " + w, q, "srel5");
 						if (keyword.putIfAbsent(d, "kw_" + w + "_decompile") == null | true) plate.merge(d, w + ": decompile", (m, n) -> m + "\n" + n);
 						keyword.putIfAbsent(q, "kw_" + w + "_parse");
 						plate.merge(q, w + ": parse", (m, n) -> m + "\n" + n);
@@ -536,13 +539,13 @@ public class HP71SetupROM extends GhidraScript {
 			}
 			p += 3 + 2 * k;
 		}
-		dat(p, 3, "end of keyword text", null);
+		dat(p, 3, "end of keyword text", null, "hex3");
 		keywords2();
 		Set<Integer> shown = new HashSet<>();
 		for (int t = 0; LEX + 9 * t + 9 <= TEXT; t++) {
 			int e = LEX + 9 * t, x = e + 3 + sval(e + 3, 5);
 			boolean in = x > 0 && x < END;
-			dat(e, 9, String.format("%02X %s", t, token.getOrDefault(t, "")).trim() + (in ? String.format(" -> %05X", x) : "") + String.format(", type %X", nib[e + 8]), in && x < 0x1E500 ? x : null);
+			dat(e, 9, String.format("%02X %s", t, token.getOrDefault(t, "")).trim() + (in ? String.format(" -> %05X", x) : "") + String.format(", type %X", nib[e + 8]), in && x < 0x1E500 ? x : null, "struct:HP71_keyword");
 		}
 	}
 	void messages() {
@@ -550,7 +553,8 @@ public class HP71SetupROM extends GhidraScript {
 		TreeMap<Integer, int[]> at = new TreeMap<>();
 		while (val(p, 2) >= 5 && val(p + 2, 2) > last && val(p, 2) != 0xFF) { last = val(p + 2, 2); at.put(last, new int[] { p, val(p, 2) }); p += val(p, 2); }
 		for (int n : at.keySet()) message.put(n, message(at, n, 0));
-		for (Map.Entry<Integer, int[]> m : at.entrySet()) dat(m.getValue()[0], m.getValue()[1], String.format("%d: \"%s\"", m.getKey(), message.get(m.getKey())), null);
+		for (Map.Entry<Integer, int[]> m : at.entrySet()) dat(m.getValue()[0], m.getValue()[1], String.format("%d: \"%s\"", m.getKey(), message.get(m.getKey())), null,
+			m.getValue()[1] > 4 ? "hex2+hex2+nibs:" + (m.getValue()[1] - 4) : "hex2+hex2");
 	}
 	String message(TreeMap<Integer, int[]> at, int n, int depth) {
 		int[] m = at.get(n);
@@ -647,13 +651,81 @@ public class HP71SetupROM extends GhidraScript {
 	void makeData() throws Exception {
 		for (Map.Entry<Integer, Object[]> m : data.entrySet()) {
 			int a = m.getKey(), n = (Integer) m.getValue()[0];
-			try { lst.createData(at(a), nibs(n)); } catch (Exception e) { failed++; continue; }
+			try { if (!typed(a, n, (String) m.getValue()[3])) lst.createData(at(a), nibs(n)); } catch (Exception e) { failed++; continue; }
 			if (m.getValue()[1] != null) lst.setComment(at(a), CommentType.EOL, (String) m.getValue()[1]);
 			Integer r = (Integer) m.getValue()[2];
 			if (r != null) rm.addMemoryReference(at(a), at(r), RefType.DATA, SourceType.ANALYSIS, 0);
 		}
 	}
-	int failed;
+	int failed, typedData;
+
+	// ------------------------------------------------------------------ Saturn data types (lib/Saturn.jar)
+	Map<String, DataType> sat = new HashMap<>();
+	DataType st(String name) {
+		return sat.computeIfAbsent(name, k -> BuiltInDataTypeManager.getDataTypeManager().getDataType(CategoryPath.ROOT, k));
+	}
+	Map<String, DataType> structs = new HashMap<>();
+	/** HP71_keyword: one entry of a BASIC keyword table (9 nibbles). */
+	DataType struct(String name) {
+		return structs.computeIfAbsent(name, k -> {
+			if (!k.equals("HP71_keyword") || st("hex3") == null || st("srel5") == null) return null;
+			StructureDataType d = new StructureDataType(new CategoryPath("/HP71"), k, 0, currentProgram.getDataTypeManager());
+			d.add(st("hex3"), 3, "text", "offset of the keyword's text in the keyword text table");
+			d.add(st("srel5"), 5, "execute", "execution routine, relative to this field");
+			d.add(st("hex1"), 1, "type", "keyword type: F function, others statement kinds");
+			d.setDescription("HP-71B BASIC keyword table entry");
+			return currentProgram.getDataTypeManager().addDataType(d, DataTypeConflictHandler.REPLACE_HANDLER);
+		});
+	}
+	/** Creates the data at a with the Saturn types the type string names; false if they are not installed. */
+	boolean typed(int a, int n, String type) throws Exception {
+		if (type == null) {
+			if (st("nibs") == null) return false;
+			if (n <= 16 && st("hex" + n) != null) lst.createData(at(a), st("hex" + n)); else lst.createData(at(a), st("nibs"), n);
+			typedData++;
+			return true;
+		}
+		List<Object[]> parts = new ArrayList<>();
+		int len = 0;
+		for (String p : type.split("\\+")) {
+			String[] q = p.split(":");
+			DataType t = q[0].equals("struct") ? struct(q[1]) : st(q[0]);
+			if (t == null) return false;
+			int k = t.getLength() > 0 ? t.getLength() : Integer.parseInt(q[1]);
+			parts.add(new Object[] { t, k });
+			len += k;
+		}
+		if (len != n) return false;
+		int o = a;
+		for (Object[] p : parts) {
+			DataType t = (DataType) p[0];
+			if (t.getLength() > 0) lst.createData(at(o), t); else lst.createData(at(o), t, (Integer) p[1]);
+			o += (Integer) p[1];
+		}
+		typedData++;
+		return true;
+	}
+
+	/** FNRTN1-FNRTN4 push a function's result on the math stack: with D1 typed as a pointer to 16-digit reals,
+	 *  D1 - 1 reads as one real. The functions themselves leave D1 to these and to POP1N and its relatives,
+	 *  which step into the middle of stack items, so only these four are typed. */
+	int mathStack() throws Exception {
+		DataType r = st("sreal");
+		if (r == null) return 0;
+		DataType p = currentProgram.getDataTypeManager().resolve(new PointerDataType(r, 4, currentProgram.getDataTypeManager()), DataTypeConflictHandler.DEFAULT_HANDLER);
+		int n = 0;
+		for (String name : new String[] { "FNRTN1", "FNRTN2", "FNRTN3", "FNRTN4" }) {
+			Integer a = addr.get(name);
+			Function f = a == null ? null : currentProgram.getFunctionManager().getFunctionAt(at(a));
+			if (f == null) continue;
+			boolean have = false;
+			for (Variable v : f.getLocalVariables()) if (v.isRegisterVariable() && v.getRegister() == reg("D1")) have = true;
+			if (have) continue;
+			f.addLocalVariable(new LocalVariableImpl("D1", 0, p, reg("D1"), currentProgram), SourceType.ANALYSIS);
+			n++;
+		}
+		return n;
+	}
 
 	void names() throws Exception {
 		for (Map.Entry<Integer, List<String>> m : ramName.entrySet()) for (String s : m.getValue()) label(m.getKey(), s, s.equals(m.getValue().get(0)));
@@ -749,7 +821,12 @@ public class HP71SetupROM extends GhidraScript {
 			Integer nx = places.higher(v);
 			if (n == 0 && nx != null && nx - v == 5) n = 5;
 			if (nx != null && v + n > nx) n = nx - v;
-			if (n > 0) try { lst.createData(at(v), n <= 8 ? Undefined.getUndefinedDataType(n) : nibs(n)); } catch (Exception e) { failed++; }
+			if (n > 0) try {
+				DataType h = st("hex" + n);
+				if (h != null) lst.createData(at(v), h);
+				else if (st("nibs") != null) lst.createData(at(v), st("nibs"), n);
+				else lst.createData(at(v), n <= 8 ? Undefined.getUndefinedDataType(n) : nibs(n));
+			} catch (Exception e) { failed++; }
 			if (!ramName.containsKey(v)) {
 				Integer b = ramName.floorKey(v);
 				if (b != null && v - b < 0x100) label(v, String.format("%s+%Xh", ramName.get(b).get(0), v - b), true);
@@ -819,9 +896,9 @@ public class HP71SetupROM extends GhidraScript {
 		for (String[] s : new String[][] { { "CMDPR\"", "command line prompt sequence" }, { "RCURON", "turn on the replace cursor" } }) {
 			int a = num(s[0]), n = 0;
 			while (n < 20 && val(a + 2 * n, 2) != 0xFF) n++;
-			dat(a, 2 * n + 2, s[1] + ": \"" + text(a, n) + "\"", null);
+			dat(a, 2 * n + 2, s[1] + ": \"" + text(a, n) + "\"", null, (n > 0 ? "sstring:" + 2 * n + "+" : "") + "hex2");
 		}
-		for (String s : new String[] { "R1REV", "R2REV", "R3REV", "R4REV" }) dat(num(s), 2, "revision letter '" + text(num(s), 1) + "'", null);
+		for (String s : new String[] { "R1REV", "R2REV", "R3REV", "R4REV" }) dat(num(s), 2, "revision letter '" + text(num(s), 1) + "'", null, "satchar");
 		if (tables) { keywords(); messages(); }
 	}
 
@@ -903,6 +980,9 @@ public class HP71SetupROM extends GhidraScript {
 			idsTagged++;
 		}
 
+		int typedD1 = mathStack();
+		if (typedD1 > 0) println("Math stack: D1 typed sreal * in " + typedD1 + " routines (FNRTN1-FNRTN4)");
+
 		// Everything these would look for is already known, and they guess wrong on nibble-spread memory
 		Map<String, String> have = getCurrentAnalysisOptionsAndValues(currentProgram);
 		for (String o : new String[] { "Non-Returning Functions - Discovered", "Non-Returning Functions - Known", "Create Address Tables",
@@ -916,6 +996,8 @@ public class HP71SetupROM extends GhidraScript {
 		println(String.format("Names: %d ROM entry points, %d BASIC keywords (%d routines), %d RAM and I/O locations", addr.size(), words71, keyword.size(), ramName.values().stream().mapToInt(List::size).sum()));
 		if (tables) println(String.format("IDS Vol. II: %d unsupported entry points placed at %d addresses, %d functions tagged IDS", idsName.values().stream().mapToInt(List::size).sum(), idsName.size(), idsTagged));
 		println(String.format("%d instructions, %d data items, %d%% of the ROM accounted for", insns.size(), data.size(), 100 * covered / END));
+		if (st("saddr") != null) println(String.format("Data types: %d data items typed (keyword entries as HP71_keyword, relative addresses srel3/srel5, hex, sstring, satchar, nibs)", typedData));
+		else println("WARNING: the Saturn data types (lib/Saturn.jar) are not installed: data stays as plain nibbles");
 		println(String.format("%d functions (%d tagged supported), %d references, %d error messages, %d tail calls, %d decimal-mode runs corrected", currentProgram.getFunctionManager().getFunctionCount(), tagged, refs, err, tails, decFixed));
 		if (failed + bad.size() > 0) println(failed + " items could not be created; " + bad.size() + " traces stopped at invalid code " + bad.stream().map(Integer::toHexString).toList());
 		if (tables) {

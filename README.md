@@ -257,6 +257,7 @@ under **BuiltInTypes**) and the setup applies them:
 | `sstring` | any | `"STATL"` | Text: two nibbles a character |
 | `shex` | any | `#0526260410` | The body of a hex string, most significant digit first |
 | `nibs` | any | `3000000000000` | Other data, in memory order |
+| `srel3`, `srel5` | 3, 5 | `kw_CAT_parse`: the address it reaches | HP-71B self-relative pointers: a signed offset from the field itself |
 
 RPL objects outside the threads become structures in the program's data types, under **HP48 RPL**:
 `RPL_bint`, `RPL_real`, `RPL_ereal`, `RPL_complex`, `RPL_ecomplex`, `RPL_char`, `RPL_romptr` (library and
@@ -445,6 +446,53 @@ the results in decomp48's format (`.71b` files), so that decomp48 can list the H
 
 Without the GUI: see [Headless use](#headless-use).
 
+### HP-71B data types
+
+Setup gives every table it reads the same Saturn types as on the HP48 (see [Data types](#data-types)), so the
+Listing shows values instead of rows of nibbles. All 1,497 data items of version 2CDCC are typed:
+
+| Data | Type | Shows |
+|---|---|---|
+| Keyword table entry | `HP71_keyword` (under **HP71**): `text` (`hex3`), `execute` (`srel5`), `type` (`hex1`) | `execute = kw_SIN` |
+| Parse and decompile pointers of a statement, jump-table cases | `srel5`, `srel3` | `kw_CAT_parse`, `LINEP` |
+| Keyword text | `hex1` length, `sstring`, `hex2` token | `"UPRC$"` |
+| Messages | `hex2` length, `hex2` number, `nibs` body (the comment gives the text) | |
+| Poll numbers, tokens in branch tables, masks, buffer IDs | `hex2`, `hex4`, `hex3` | `#14` |
+| Prompts, revision letters | `sstring`, `satchar` | `'C'` |
+| RAM and I/O locations | `hex1` ... `hex16`, or `nibs` | |
+
+`srel3` and `srel5` are new Saturn types for the HP-71B's self-relative pointers: a signed offset counted from
+the field's own address. They show the address reached, by name if it has one.
+
+**The math stack.** During expression evaluation D1 points at the math stack (HP's Volume II, for the function
+returns `FNRTN1`-`FNRTN4`: "D0 = PC, D1 = stack pointer"). Setup types D1 as `sreal *` in those four routines, so
+pushing a result reads `D1 = D1 + -1`, one real. The BASIC functions themselves leave the stack to these routines and
+to `POP1N` and its relatives (`kw_SIN` is `MPOP1N`, `SIN12`, `uRES12`, `FNRTN4`), and the pop routines step into
+the middle of stack items, where the type would only add casts. So no other routine is typed.
+
+### BASIC keyword list
+
+**[hp71b_cdcc_keywords.csv](Saturn/data/hp71b/hp71b_cdcc_keywords.csv)** lists the 267 keywords of version 2CDCC:
+187 in the main keyword table and 80 in the mainframe's XROM 01 table. For each one:
+
+- the table, token, keyword and its class nibble. Volume II calls that nibble "syntactic class and spacing
+  information". In this ROM, class F holds the functions, D the programmable statements, 7 keyboard commands such
+  as `EDIT` and `CONT`, and 0 internal tokens (number constants, line references) and words such as `THEN`;
+- the address of its entry, and its execution, parse and decompile routines with their names;
+- whether HP supports the execution routine;
+- `description`: a one-line description, written for this list (263 keywords);
+- `summary`: generated from the decompiled execution routine: the routines it calls, the errors it reports, and how
+  it returns (`Calls MPOP1N, SIN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression
+  evaluator.`).
+
+To make it again, after setup:
+
+```sh
+analyzeHeadless ~/ghidra_projects HP71 -process -noanalysis -readOnly -scriptPath Saturn/dev \
+  -postScript Export71Keywords.java /tmp/keywords.tsv
+python3 Saturn/dev/keyword_list.py /tmp/keywords.tsv
+```
+
 ### HP-71B names from Volume II
 
 HP's *Internal Design Specification* Volume II (entry points of version 1BBBB, 1983) also documents
@@ -591,7 +639,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/data/decomp48/` | rs1n's symbols, formats and comments for HP48GX ROM R, unmodified, with their licence |
 | `Saturn/data/inferred/` | Tables of inferred HP48GX and HP-71B names with their evidence |
 | `Saturn/data/romptr/` | HP48GX ROM pointer tables: names and entry points, and a version with descriptions and summaries |
-| `Saturn/data/hp71b/` | HP-71B names from HP's Volume II, with their addresses in version 2CDCC and the evidence |
+| `Saturn/data/hp71b/` | HP-71B names from HP's Volume II, with their addresses in version 2CDCC and the evidence; the BASIC keyword list and its descriptions |
 | `Saturn/ghidra_scripts/HP48SetupROM.java` | HP48: ROM loading, symbols, RPL walker |
 | `Saturn/ghidra_scripts/HP48LabelRAM.java` | HP48: names and sizes of the RAM variables |
 | `Saturn/ghidra_scripts/HP48LabelROM.java` | HP48: extra ROM names, "supported" tags (revision R) |
@@ -605,6 +653,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/dev/gen_fields.py` | Generates `saturn_fields.sinc` |
 | `Saturn/dev/build_jar.sh` | Builds `Saturn.jar` against an installed Ghidra |
 | `Saturn/dev/ExportRomptrs.java`, `romptr_list.py` | Export the ROM pointers of a set-up ROM and build the tables in `Saturn/data/romptr` |
+| `Saturn/dev/Export71Keywords.java`, `keyword_list.py` | Export the BASIC keywords of a set-up HP-71B ROM and build the keyword list |
 | `Saturn/dev/MakeRplArchive.java` | Writes `saturn_rpl.gdt` (headless) |
 
 ## Licence

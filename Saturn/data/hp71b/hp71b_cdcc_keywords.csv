@@ -1,0 +1,268 @@
+table,token,keyword,kind,class,entry,execute,execute_name,parse,parse_name,decompile,decompile_name,supported,description,summary
+XROM 01,01,ACS,function,F,1DD6C,0BDE9,kw_ACOS,,,,,,Arc cosine (short form of ACOS),"Calls MPOP1N, ACOS12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,02,ADDR$,function,F,1DD75,1C801,kw_ADDR$,,,,,,"Address of a file in memory, as a hex string","Calls SAVD0, FILXQ$, SAVD1, FINDF+, RSTD1, HEXASC, STRHDR, REV$ and 1 more. Errors: BSERR, MFERR."
+XROM 01,03,ADJABS,statement,D,1DD7E,12D08,kw_ADJABS,037A5,kw_ADJABS_parse,05493,FIXDC,,Adjust the clock by an absolute amount of time,"Calls EXPEXC, kw_AF.pos1, kw_ADJUST.pos1, ADJA. Errors: ARGERR. Then goes on with the next statement."
+XROM 01,04,ADJUST,statement,D,1DD87,12D2C,kw_ADJUST,037A5,kw_ADJABS_parse,05493,FIXDC,,Adjust the clock by the error since it was last set,"Calls EXPEXC, kw_AF.pos1, kw_ADJUST.pos1, ADJN. Errors: ARGERR. Then goes on with the next statement."
+XROM 01,05,AF,function,F,1DD90,12DEC,kw_AF,,,,,,Accuracy factor of the clock adjustment,"Calls R4=D0D1, rd_TIMAF, ARGSTA, RJUST, DCHXW, kw_AF.sub1, CMPT, wr_TIMLAF and 7 more. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,06,ANGLE,function,F,1DD99,0BE12,kw_ANGLE,,,,,,"Polar angle of the point (x, y)","Calls MPOP2N, ARG12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,07,ASN,function,F,1DDA2,0BDCF,kw_ASIN,,,,,,Arc sine (short form of ASIN),"Calls MPOP1N, ASIN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,08,ASSIGN,statement,D,1DDAB,11F33,kw_ASSIGN,03ADB,kw_ASSIGN_parse,054C9,kw_ASSIGN_decompile,,Assign a name to a device or a file channel (ASSIGN #),"Calls GETCH#, FSPECx, pre_C=D.S_C=C+1.S_C=C+C.S, FINDF, CREATF, CRFSB-, OPENF-.pos1, rtnerr_InvalidFileType.2_rtncc and 12 more. Errors: BSERR. Then goes on with the next statement."
+XROM 01,09,ATN,function,F,1DDB4,0BDFD,kw_ATAN,,,,,,Arc tangent (short form of ATAN),"Calls MPOP1N, ATAN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,0A,BYE,statement,D,1DDBD,07FE2,kw_BYE,03FB2,kw_DEGREES_parse,05303,OUTELA,,Turn the computer off (same as OFF),"Calls PWROFF, DSLEEP, RUNRTN."
+XROM 01,0B,CAT$,function,F,1DDC6,06668,CAT$,,,,,,"Catalog entry of a file, as a string","Calls SAVD0, kw_WINDOW.pos2, AVE=D1, DCHXF, rd_MAINST, FILSKP, rd_CURRST, BLNC+ and 37 more. Errors: BSERR, MFERR. Then goes on with the next statement. Has a loop."
+XROM 01,0C,STD,statement,D,1DDCF,0EFF7,kw_STD,03FB2,kw_DEGREES_parse,05303,OUTELA,,Display format Standard,Calls SETFMT. Then goes on with the next statement.
+XROM 01,0D,FIX,statement,D,1DDD8,0F00C,kw_FIX,02A6E,FIXP,05493,FIXDC,,Display format Fix with n decimals,"Calls EXPEXC, kw_FIX.sub1, ZERBUF, SETFMT. Then goes on with the next statement."
+XROM 01,0E,SCI,statement,D,1DDE1,0F00C,kw_FIX,02A6E,FIXP,05493,FIXDC,,Display format Scientific with n decimals,"Calls EXPEXC, kw_FIX.sub1, ZERBUF, SETFMT. Then goes on with the next statement."
+XROM 01,0F,ENG,statement,D,1DDEA,0F00C,kw_FIX,02A6E,FIXP,05493,FIXDC,,Display format Engineering with n decimals,"Calls EXPEXC, kw_FIX.sub1, ZERBUF, SETFMT. Then goes on with the next statement."
+XROM 01,10,CHARSET,statement,D,1DDF3,1A4CE,kw_CHARSET,0379D,STRNGP,05493,FIXDC,,Define the user-definable characters 128-255,"Calls EXPEXC, XXHEAD, kw_CHARSET.pos2, kw_CHARSET.pos1, I/OALL, MOVEU3, RUNRTN. Errors: MEMERR. Has a loop."
+XROM 01,11,CHAIN,statement,D,1DDFC,06F39,kw_CHAIN,03DAE,kw_CHAIN_parse,05508,kw_RUN_decompile,,Load and run another program file,"Calls FSPECx, kw_RUN.sub1, FINDF, ALINFO, SVINF+, SVINFO, CURDVC, PRGFMF and 73 more. Errors: MFERR, BSERR. Then goes on with the next statement. Has a loop."
+XROM 01,12,CHARSET$,function,F,1DE05,0A9F8,kw_CHARSET$,,,,,,"The current user character set, as a string","Calls D=AVMS, IOFND0, BLDLCD.pos2, STKCHR, ADHEAD. Has a loop."
+XROM 01,13,CLAIM,statement,7,1DE0E,17B33,kw_CLAIM,,,,,,Claim back a port: turn independent RAM into main memory (CLAIM PORT),"Calls PDEV+, CNFFND, CORUPT, kw_CLAIM.pos1, kw_CLAIM.sub1, WIPOUT, kw_FREE.sub1. Errors: MFERR. Then goes on with the next statement."
+XROM 01,14,CLASS,function,F,1DE17,0B721,kw_CLASS,,,,,,"Class of a number: zero, normal, denormal, infinity or NaN, with its sign","Calls POP1N, CLASSA, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,16,CLSTAT,statement,D,1DE29,0DE4E,kw_CLSTAT,03FB2,kw_DEGREES_parse,05303,OUTELA,,Clear the statistics array,Calls GETSA. Then goes on with the next statement. Has a loop.
+XROM 01,17,CONTRAST,statement,D,1DE32,0F073,kw_CONTRAST,02A6E,FIXP,05493,FIXDC,,Set the display contrast,"Calls EXPEXC, kw_WINDOW.pos2, kw_DELAY.sub1.pos1. Then goes on with the next statement."
+XROM 01,18,CONT,statement,7,1DE3B,06F5A,kw_CONT,,,,,,Continue a paused or suspended program,"Calls kw_RUN.sub1.pos1, RDCHD+, BASCHK, POLL, rtnerr_InvalidFileType, CHAIN*.pos2, kw_SHOW.pos1, pre_rd_CNTADR and 61 more. Errors: BSERR, MFERR. Then goes on with the next statement. Has a loop."
+XROM 01,19,CORR,function,F,1DE44,0E35B,kw_CORR,,,,,,Correlation coefficient of the statistics array,"Calls GETSD0, POP2N+, CNFLCT, uMODES, MSN12, VARNB-, GETSA.pos5, STSCR and 9 more. Then returns a number to the expression evaluator."
+XROM 01,1A,PLIST,statement,D,1DE4D,06A40,kw_PLIST,03B92,kw_LIST_parse,05839,LISTDC,,Print a program listing,"Calls rd_CURRST, A=DAT0.B_EOLXCK, pre_C=keys, FSPECx, FINDF+, POLL, rtnerr_IllegalAccess, BASICfile? and 11 more. Errors: BSERR. Then goes on with the next statement. Has a loop."
+XROM 01,1B,CREATE,statement,D,1DE56,115A7,CREATE,03A4E,kw_CREATE_parse,0564E,kw_CREATE_decompile,yes,Create a data file,"Calls FSPECx, pre_C=D.S_C=C+1.S_C=C+C.S, CREATE.sub1, SNAPSV, CREATE.sub2, C=D.S_C=C+1.S_C=C+C.S, FINDF, SNAPRS and 3 more. Errors: BSERR, MFERR. Then goes on with the next statement."
+XROM 01,1D,DEFAULT,statement,D,1DE68,1377A,kw_DEFAULT,03CA4,kw_DEFAULT_parse,052FC,DEFADC,,"Set the default results of math exceptions (DEFAULT ON, OFF, EXTEND)",Then goes on with the next statement.
+XROM 01,1E,DROP,statement,D,1DE71,0DE39,kw_DROP,03A03,ADDP,05470,DROPDC,,Remove the last data point from the statistics array (the opposite of ADD),"Calls pre_EXPEXC, GETSA, kw_ADD.sub1, STSCR, uMODES, rd_S-R0-1, rd_LBLIN#, pre_kw_ADD.sub3 and 23 more. Errors: MFERR. Then goes on with the next statement. Has a loop."
+XROM 01,1F,DTH$,function,F,1DE7A,1C85F,kw_DTH$,,,,,,Decimal number to a hex string,"Calls kw_GDISP.sub1.pos2, HEXASC, STRHDR, REV$, PCEXPR, ADDRCK, HDFLT. Then goes back to the expression evaluator."
+XROM 01,20,ENDLINE,statement,D,1DE83,1A3E4,kw_ENDLINE,03784,kw_ENDLINE_parse,05470,DROPDC,,Set the end-of-line sequence for printing,"Calls EXPEXC, POP1S. Errors: ARGERR. Then goes on with the next statement. Has a loop."
+XROM 01,21,ERRM$,function,F,1DE8C,097FC,kw_ERRM$,,,,,,Message of the last error,"Calls R3=D10, MsgAvs, D1C=R3, BF2ST+, D0=18_CD0XS_rtnsc, MEMER*."
+XROM 01,22,VER$,function,F,1DE95,0A93B,kw_VER$,,,,,,Version of the ROM and the LEX files in memory,"Calls BF2STK, XXHEAD, C=DAT0.B_STKCHR, FPOLL, D=AVMS, ADHEAD. Then goes back to the expression evaluator."
+XROM 01,23,EXACT,statement,D,1DE9E,12DD6,kw_EXACT,03FB2,kw_DEGREES_parse,05303,OUTELA,,"Set the clock as exact now, for later ADJUST",Calls EXACT. Errors: MFERR. Then goes on with the next statement.
+XROM 01,24,EXPM1,function,F,1DEA7,0BF02,kw_EXPM1,,,,,,"e^x - 1, accurate for small x","Calls MPOP1N, kw_EXPM1.sub1, EXAB1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,25,EXPONENT,function,F,1DEB0,0B70D,kw_EXPONENT,,,,,,Exponent of a number,"Calls MPOP1N, EX12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,27,FLAG,function,F,1DEC2,13517,kw_FLAG,,,,,,"Read or set a flag, returning its old value","Calls kw_FLAG.pos1, POP1N+, CNFLCT, RNDAHX, kw_FLAG.sub2, kw_FLAG.sub1. Then returns a number to the expression evaluator."
+XROM 01,28,FLOOR,function,F,1DECB,0E862,kw_INT,,,,,,Largest integer not greater than x,"Calls ARGPR+_CLRFRC, SUBONE, to_uRES12. Then returns a number to the expression evaluator."
+XROM 01,2A,FREE,statement,7,1DEDD,17A38,kw_FREE,,,,,,Free a port: make it independent RAM (FREE PORT),"Calls PDEV+, CNFFND, CORUPT, kw_CLAIM.pos1, FINDWF, MEMCKL, MOVED3, MOVEU3 and 2 more. Errors: MEMERR. Then goes on with the next statement."
+XROM 01,2B,GDISP,statement,D,1DEE6,1C462,kw_GDISP,0379D,STRNGP,05493,FIXDC,,Display a graphics string on the LCD columns,"Calls EXPEXC, POP1S, kw_GDISP.sub1, kw_GDISP.sub1.pos1, rdST_2F478, C=ST_wr_2F478. Then goes on with the next statement."
+XROM 01,2C,GDISP$,function,F,1DEEF,1C3C7,GDISP$,,,,,yes,The LCD contents as a graphics string,"Calls GDISP$.pos1, kw_DESTROY.sub4.pos1. Errors: MEMERR."
+XROM 01,2D,HTD,function,F,1DEF8,1C869,kw_HTD,,,,,,Hex string to a decimal number,"Calls ADDRCK, HDFLT. Then goes back to the expression evaluator."
+XROM 01,2F,KEYDEF$,function,F,1DF0A,092FA,kw_KEYDEF$,,,,,,"Key assignment of a key, as a string","Calls to_GTKYC+, KEYFND, D1=A_POPMTH, BF2ST+, pre_kw_PLIST.part1.sub2.sub3, POPMTH, STKCHR, ADHEAD. Errors: ARGERR. Has a loop."
+XROM 01,30,KEYDOWN,function,F,1DF13,09210,kw_KEYDOWN,,,,,,Is a key held down?,"Calls KEYSCN, to_GTKYC+, D1=A_POPMTH. Errors: ARGERR. Then returns a number to the expression evaluator. Has a loop."
+XROM 01,31,LC,statement,D,1DF1C,07DE6,kw_LC,03D9A,kw_USER_parse,0584C,kw_BEEP_decompile,,Lower-case lock on or off,"Calls SFLAGT, pre_SFLAGS, RDINFS, evalTIMER#.pos1, SETALR, RUNRTN."
+XROM 01,32,LGT,function,F,1DF25,0BF62,kw_LOG10,,,,,,Common logarithm (short form of LOG10),"Calls MPOP1N, kw_LOG10.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,33,LOCK,statement,D,1DF2E,18C62,kw_LOCK,0379D,STRNGP,05493,FIXDC,,Set or clear the password lock,"Calls EXPEXC, REVPOP. Then goes on with the next statement."
+XROM 01,34,LOGP1,function,F,1DF37,0BF76,kw_LOGP1,,,,,,"ln(1+x), accurate for small x","Calls MPOP1N, kw_LOGP1.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,35,WIDTH,statement,D,1DF40,0EFA3,kw_WIDTH,02A6E,FIXP,05493,FIXDC,,Set the display line width,"Calls EXPEXC, kw_PWIDTH.pos1. Then goes on with the next statement."
+XROM 01,37,MEAN,function,F,1DF52,0E2D1,kw_MEAN,,,,,,Mean of a column of the statistics array,"Calls pre_VARNBR, GETSA.pos4, kw_MEAN.sub1, RSTD0, to_uRES12. Then returns a number to the expression evaluator."
+XROM 01,38,MEM,function,F,1DF5B,0BF92,kw_MEM,,,,,,Free memory in bytes,"Calls HDFLT, PDEV1, SAVD1, rd_MAINST.pos2, D1=C_LOCADR.sub1, PEDITM.pos1, RSTD1. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,39,MERGE,statement,D,1DF64,06CA6,kw_MERGE,03B85,kw_MERGE_parse,05844,kw_MERGE_decompile,,Merge a program file into the current file,"Calls FSPECx, FINDF+, POLL, rtnerr_IllegalAccess, BASICfile?, GETPR1, defLINRNG, kw_PLIST.part1.pos1 and 28 more. Errors: BSERR. Then goes on with the next statement. Has a loop."
+XROM 01,3A,MINREAL,function,F,1DF6D,0B777,kw_MINREAL,,,,,,Smallest positive real number,Calls uRES12. Then returns a number to the expression evaluator.
+XROM 01,3B,NAN,function,F,1DF76,0B7B3,kw_NAN,,,,,,Not-a-number value (signalling or quiet),Calls C=0_P=0_C=F02. Then returns a number to the expression evaluator.
+XROM 01,3F,PEEK$,function,F,1DF9A,1C50D,kw_PEEK$,,,,,,Read memory as a hex string,"Calls kw_GDISP.sub1.pos2, ADDRCK, SAVD1, kw_POKE.pos1, RSTD1, STRHDR, HEXASC, REV$ and 1 more. Errors: ARGERR. Has a loop."
+XROM 01,40,POKE,statement,D,1DFA3,1C629,kw_POKE,0378E,POKEP,05493,FIXDC,,Write a hex string to memory,"Calls EXPEXC, ADDRCK, EXPEX-, POP1S, kw_POKE.pos1, ADDRCK.pos1. Then goes on with the next statement. Has a loop."
+XROM 01,41,POP,statement,D,1DFAC,08FCF,kw_POP,03FB2,kw_DEGREES_parse,05303,OUTELA,,Remove the last return address of GOSUB,"Calls rd_GSBSTK.2, to_CRLFSD, RUNRTN, FPOLL, POPUPD, SCOPCK, RTNX10.part1.sub1, rd_LBLIN#.2.pos1 and 4 more. Errors: MFERR*. Has a loop."
+XROM 01,42,POS,function,F,1DFB5,0C01B,kw_POS,,,,,,Position of a substring in a string,"Calls POP1N, DCHXF, POP1S, STREQL, HDFLT. Then returns a number to the expression evaluator. Has a loop."
+XROM 01,43,PRIVATE,statement,D,1DFBE,0A440,kw_PRIVATE,03B82,kw_PRIVATE_parse,054E5,kw_NAME_decompile,,Make a file private (it can be run but not listed or edited),"Calls pre_C=keys, FSPECx, FINDF+, RAMROM, GETPR1, A=0_A=DAT1.4_FTYPF#, MAINLP.part1.pos1, POLL and 1 more. Errors: BSERR. Then goes on with the next statement."
+XROM 01,44,PROTECT,statement,D,1DFC7,1D715,kw_PROTECT,03FB2,kw_DEGREES_parse,05303,OUTELA,,Protect the card in the card reader,"Calls CHKSUM.sub1.pos3, pre_wr_KEYPTR, upd_2C014.pos1, CRLFND, NOSCRL, P=0_C=807_I/ODAL, TRKDON.pos2, FILCRD.sub8.pos1 and 8 more. Then goes on with the next statement. Has a loop."
+XROM 01,45,PUT,statement,D,1DFD0,092C1,kw_PUT,0379D,STRNGP,05493,FIXDC,,Put a keystroke into the key buffer,"Calls GTKYCD, int_off, int_on, RUNRTN."
+XROM 01,46,PWIDTH,statement,D,1DFD9,0EFB9,kw_PWIDTH,02A6E,FIXP,05493,FIXDC,,Set the printer line width,"Calls EXPEXC, kw_PWIDTH.pos1, kw_WINDOW.pos2, kw_DELAY.sub1.pos1. Then goes on with the next statement."
+XROM 01,47,RANDOMIZ,statement,D,1DFE2,0E656,kw_RANDOMIZ,03A6E,kw_RANDOMIZ_parse,053F4,kw_RANDOMIZ_decompile,,Seed the random number generator (RANDOMIZE),"Calls pre_EXPEXC, POP1N+, CNFLCT, HDFLT. Then goes on with the next statement. Has a loop."
+XROM 01,48,RED,function,F,1DFEB,0C12A,kw_RED,,,,,,Remainder of a division rounded to the nearest (IEEE remainder),"Calls MPOP2N, kw_RED.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,49,RENAME,statement,D,1DFF4,081BA,kw_RENAME,03B1C,kw_RENAME_parse,05726,RENMDC,,Rename a file,"Calls ALINFO, CURFIL, pre_C=keys, FSPECx, SVINFO, COPYu, RUNRTN, RDINFO and 7 more. Errors: BSERR, MFERR. Then goes on with the next statement. Has a loop."
+XROM 01,4A,RENUMBER,statement,D,1DFFD,1A586,kw_RENUMBER,03C4B,kw_RENUMBER_parse,05839,LISTDC,,Renumber the lines of a program,"Calls GETSTe_chkSECURE, PRSCKB, RENSUB, pre_j_wr_CURRL, RENSUB.pos4, kw_RENUMBER.sub1, FINDL, CPL#10 and 1 more. Errors: MFERR, ARGERR. Then goes on with the next statement. Has a loop."
+XROM 01,4B,RESET,statement,D,1E006,0EDAB,kw_RESET,03C69,kw_RESET_parse,05911,kw_RESET_decompile,,Reset the system settings (RESET) or the clock (RESET CLOCK),"Calls EOLXCK, kw_RESET.sub1, initTRAPS. Then goes on with the next statement."
+XROM 01,4D,SDEV,function,F,1E018,0E2EF,kw_SDEV,,,,,,Standard deviation of a column of the statistics array,"Calls pre_VARNBR, GETSA.pos2, pre_INVNaN_rtnsc, GETSA.pos3, pre_pre_INVNaN_rtnsc, kw_SDEV.sub1, kw_MEAN.sub1.pos1, SQRSAV and 2 more. Then returns a number to the expression evaluator."
+XROM 01,4E,WINDOW,statement,D,1E021,0EDFE,kw_WINDOW,02AC6,DELAYp,05493,FIXDC,,Set the display window,"Calls EXPEXC, kw_WINDOW.pos1, DCHXF. Errors: ARGERR. Then goes on with the next statement."
+XROM 01,4F,SECURE,statement,D,1E02A,0A3A1,kw_SECURE,03B8F,kw_SECURE_parse,05839,LISTDC,,Secure a file against deletion and change,"Calls A=DAT0.B_EOLXCK, CURDVC, pre_C=keys, FSPECx, FINDF+, RAMROM, GETPR1, A=0_A=DAT1.4_FTYPF# and 3 more. Errors: BSERR. Then goes on with the next statement."
+XROM 01,50,DISP$,function,F,1E033,185D8,kw_DISP$,,,,,,"The display contents, as a string","Calls R1=A_D=AVMS, DSP$00.sub1, STKCHR, STKCH+. Then goes back to the expression evaluator."
+XROM 01,51,SETDATE,statement,D,1E03C,12D9C,kw_SETDATE,037A5,kw_ADJABS_parse,05493,FIXDC,,Set the date,"Calls EXPEXC, kw_SETDATE.sub1, RJUST.pos2, MPY, IDIV, ADJA. Errors: ARGERR. Then goes on with the next statement."
+XROM 01,52,SETTIME,statement,D,1E045,12C9A,kw_SETTIME,037A5,kw_ADJABS_parse,05493,FIXDC,,Set the time,"Calls EXPEXC, kw_AF.pos1, RJUST.pos2, IDIV, MPY, ADJN, ADJA. Errors: ARGERR. Then goes on with the next statement."
+XROM 01,53,SHOW,statement,7,1E04E,0A466,kw_SHOW,,,,,,Show the settings or a port (SHOW PORT),"Calls ROMCHK, ROMCK5, BLNC+, kw_SHOW.sub1, MSIZE+, CAT$83, CAT$90, AVM2DS and 2 more. Then goes on with the next statement. Has a loop."
+XROM 01,54,SQRT,function,F,1E057,0C16F,kw_SQR,,,,,,Square root,"Calls MPOP1N, kw_SQR.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+XROM 01,55,STARTUP,statement,D,1E060,1A48E,kw_STARTUP,0379D,STRNGP,05493,FIXDC,,Set a command that runs at every turn-on,"Calls EXPEXC, XXHEAD, kw_CHARSET.pos2, kw_CHARSET.pos1, I/OALL, MOVEU3, RUNRTN. Errors: MFERR, MEMERR."
+XROM 01,56,TOTAL,function,F,1E069,0E2C8,kw_TOTAL,,,,,,Sum of a column of the statistics array,"Calls out_keys, pre_VARNBR, GETSA.pos4, kw_MEAN.sub1, RSTD0, to_uRES12. Then returns a number to the expression evaluator."
+XROM 01,57,TRANSFOR,statement,D,1E072,16AB8,kw_TRANSFOR,03E0B,kw_TRANSFOR_parse,05621,kw_TRANSFOR_decompile,,Change a file's type (TRANSFORM),"Calls ALINFO, CURFIL, DSLC_SVINFO, C=0_TRSFMu, TRSFMu.sub5.pos1, ENDALL, FSPECx, FLDEVX and 1 more. Errors: MFERR*, MFERRS, BSERR. Then goes on with the next statement. Has a loop."
+XROM 01,58,TRAP,function,F,1E07B,136F4,kw_TRAP,,,,,,Read or set the trap value of a math exception,"Calls kw_FLAG.pos1, RNDAHX. Errors: IVAERR. Then returns a number to the expression evaluator."
+XROM 01,59,UNPROTEC,statement,D,1E084,1D728,kw_UNPROTEC,02BB0,kw_UNPROTEC_parse,05902,kw_UNPROTEC_decompile,,Unprotect the card in the card reader (UNPROTECT),"Calls CHKSUM.sub1.pos3, pre_wr_KEYPTR, upd_2C014.pos1, CRLFND, NOSCRL, P=0_C=807_I/ODAL, TRKDON.pos2, FILCRD.sub8.pos1 and 8 more. Then goes on with the next statement. Has a loop."
+XROM 01,5A,UNSECURE,statement,D,1E08D,0A390,kw_UNSECURE,03B8F,kw_SECURE_parse,05839,LISTDC,,Remove SECURE from a file,"Calls A=DAT0.B_EOLXCK, CURDVC, pre_C=keys, FSPECx, FINDF+, RAMROM, GETPR1, A=0_A=DAT1.4_FTYPF# and 3 more. Errors: BSERR. Then goes on with the next statement."
+main,00,FN,internal or secondary token,0,1E59F,04B31,kw_FN,,,,,,User-defined function call (FNx) and its definition (DEF FN),"Calls GNXTCR, D=WORD, SCAN, SCAN.pos3, SCAN.pos2, SCAN.pos1."
+main,02,INT12,internal or secondary token,0,1E5B1,0F197,DAT_ram_0000f197,,,,,,Internal token: 12-digit integer constant in a program line,
+main,03,INT11,internal or secondary token,0,1E5BA,0F197,DAT_ram_0000f197,,,,,,Internal token: 11-digit integer constant,
+main,04,INT10,internal or secondary token,0,1E5C3,0F197,DAT_ram_0000f197,,,,,,Internal token: 10-digit integer constant,
+main,05,INT9,internal or secondary token,0,1E5CC,0F197,DAT_ram_0000f197,,,,,,Internal token: 9-digit integer constant,
+main,06,INT8,internal or secondary token,0,1E5D5,0F197,DAT_ram_0000f197,,,,,,Internal token: 8-digit integer constant,
+main,07,INT7,internal or secondary token,0,1E5DE,0F197,DAT_ram_0000f197,,,,,,Internal token: 7-digit integer constant,
+main,08,INT6,internal or secondary token,0,1E5E7,0F197,DAT_ram_0000f197,,,,,,Internal token: 6-digit integer constant,
+main,09,INT5,internal or secondary token,0,1E5F0,0F197,DAT_ram_0000f197,,,,,,Internal token: 5-digit integer constant,
+main,0A,INT4,internal or secondary token,0,1E5F9,0F197,DAT_ram_0000f197,,,,,,Internal token: 4-digit integer constant,
+main,0B,INT3,internal or secondary token,0,1E602,0F197,DAT_ram_0000f197,,,,,,Internal token: 3-digit integer constant,
+main,0C,INT2,internal or secondary token,0,1E60B,0F197,DAT_ram_0000f197,,,,,,Internal token: 2-digit integer constant,
+main,0E,LBLRF,internal or secondary token,0,1E61D,0F1DD,TRMNTR,,,,,yes,Internal token: reference to a label ('label'),
+main,0F,LINE#,internal or secondary token,0,1E626,0F1DD,TRMNTR,,,,,yes,Internal token: reference to a line number,
+main,10,BIG,internal or secondary token,0,1E62F,0F1DD,TRMNTR,,,,,yes,,
+main,11,SMALL,internal or secondary token,0,1E638,0F1DD,TRMNTR,,,,,yes,,
+main,12,FLT12,internal or secondary token,0,1E641,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 12-digit mantissa,
+main,13,FLT11,internal or secondary token,0,1E64A,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with an 11-digit mantissa,
+main,14,FLT10,internal or secondary token,0,1E653,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 10-digit mantissa,
+main,15,FLT9,internal or secondary token,0,1E65C,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 9-digit mantissa,
+main,16,FLT8,internal or secondary token,0,1E665,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with an 8-digit mantissa,
+main,17,FLT7,internal or secondary token,0,1E66E,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 7-digit mantissa,
+main,18,FLT6,internal or secondary token,0,1E677,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 6-digit mantissa,
+main,19,FLT5,internal or secondary token,0,1E680,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 5-digit mantissa,
+main,1A,FLT4,internal or secondary token,0,1E689,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 4-digit mantissa,
+main,1B,FLT3,internal or secondary token,0,1E692,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 3-digit mantissa,
+main,1C,FLT2,internal or secondary token,0,1E69B,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 2-digit mantissa,
+main,1D,FLT1,internal or secondary token,0,1E6A4,0F197,DAT_ram_0000f197,,,,,,Internal token: real constant with a 1-digit mantissa,
+main,2D,SVAR,internal or secondary token,0,1E734,0F39C,DAT_ram_0000f39c,,,,,,,
+main,5A,Z,internal or secondary token,0,1E8C9,0F27A,STATIC,,,,,,Internal token: the single-letter variable Z (tokens 41-5A are the variables A to Z),"Calls ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,60,ADIG0,internal or secondary token,0,1E8FF,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 0,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,61,ADIG1,internal or secondary token,0,1E908,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 1,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,62,ADIG2,internal or secondary token,0,1E911,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 2,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,63,ADIG3,internal or secondary token,0,1E91A,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 3,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,64,ADIG4,internal or secondary token,0,1E923,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 4,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,65,ADIG5,internal or secondary token,0,1E92C,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 5,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,66,ADIG6,internal or secondary token,0,1E935,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 6,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,67,ADIG7,internal or secondary token,0,1E93E,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 7,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,68,ADIG8,internal or secondary token,0,1E947,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 8,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,69,ADIG9,internal or secondary token,0,1E950,0F276,DYNAMC,,,,,,Internal token: the one-digit constant 9,"Calls DYNAMC.sub1, ADRS40, poll_pCMPLX, RECADR, READIN. Errors: MFERR, MEMERR. Then goes back to the expression evaluator. Has a loop."
+main,6A,IP,function,F,1E959,0E894,kw_IP,,,,,,Integer part,"Calls ARGPR+_CLRFRC, to_uRES12. Then returns a number to the expression evaluator."
+main,6B,FP,function,F,1E962,0E851,kw_FP,,,,,,Fractional part,"Calls ARGPR+, FRAC15, to_uRES12. Then returns a number to the expression evaluator."
+main,6C,MAXREAL,function,F,1E96B,0B76E,kw_MAXREAL,,,,,,Largest real number,Calls BIG+. Then returns a number to the expression evaluator.
+main,6D,RMD,function,F,1E974,0C104,kw_RMD,,,,,,"Remainder of a division, with the sign of the dividend","Calls MPOP2N, kw_RMD.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,6E,RAD,function,F,1E97D,0C181,kw_RAD,,,,,,Degrees to radians,"Calls MPOP1N, SPLITA, kw_RAD.pos1, MP2-15, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,6F,DEG,function,F,1E986,0C155,kw_DEG,,,,,,Radians to degrees,"Calls MPOP1N, SPLITA, kw_RAD.pos1, DV15M, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,70,INF,function,F,1E98F,0B7AA,kw_INF,,,,,,Infinity,Calls HUGE. Then returns a number to the expression evaluator.
+main,71,EPS,function,F,1E998,0B7A1,kw_EPS,,,,,,Smallest number that changes 1 when added to it (machine epsilon),Calls SMALL. Then returns a number to the expression evaluator.
+main,72,CEIL,function,F,1E9A1,0E87B,kw_CEIL,,,,,,Smallest integer not less than x,"Calls ARGPR+_CLRFRC, ADDONE, to_uRES12. Then returns a number to the expression evaluator."
+main,73,KEY$,function,F,1E9AA,1ACA8,KEY$,,,,,yes,"Next key from the key buffer, as a string","Calls D=AVMS, POPBUF, KEYNAM, STKCHR, ADHEAD. Has a loop."
+main,74,MOD,function,F,1E9B3,0C117,kw_MOD,,,,,,"Remainder of a division, with the sign of the divisor","Calls MPOP2N, kw_MOD.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,75,ERRL,function,F,1E9BC,0BED0,kw_ERRL,,,,,,Line number of the last error,Calls j_FLOAT. Then returns a number to the expression evaluator.
+main,76,ERRN,function,F,1E9C5,0BE8E,kw_ERRN,,,,,,Number of the last error,"Calls A-MULT, HDFLT. Then returns a number to the expression evaluator."
+main,77,DATE,function,F,1E9CE,12BD4,kw_DATE,,,,,,Current date as a number,"Calls R4=D0D1, pre_CSR.W_CSR.W_CSRB, TODT, DAY2JD, j_FLOAT, D0D1=R4. Then returns a number to the expression evaluator."
+main,78,DATE$,function,F,1E9D7,12C3A,kw_DATE$,,,,,,Current date as a string,"Calls R4=D0D1, pre_CSR.W_CSR.W_CSRB, TODT, DAYYMD, kw_DATE$.pos1, D0D1=R4, STRHDR. Then goes back to the expression evaluator."
+main,79,PI,function,F,1E9E0,0C000,kw_PI,,,,,,The constant pi,Then returns a number to the expression evaluator.
+main,7A,CMPLX,function,F,1E9E9,0BC1C,DAT_ram_0000bc1c,,,,,,Make a complex number from two reals,
+main,7B,TIME,function,F,1E9F2,12B8D,kw_TIME,,,,,,Current time in seconds since midnight,"Calls R4=D0D1, CMPT, RJUST.pos2, IDIV, HXDCW, j_FLOAT, DV2-12, CLRFRC and 2 more. Then returns a number to the expression evaluator."
+main,7C,FN,internal or secondary token,0,1E9FB,199BE,DAT_ram_000199be,,,,,,User-defined function call (FNx) and its definition (DEF FN),
+main,7D,ARRAY,internal or secondary token,0,1EA04,0BADD,DAT_ram_0000badd,,,,,,Internal token: an array reference,
+main,7E,DMYAR,internal or secondary token,0,1EA0D,0BBB2,DAT_ram_0000bbb2,,,,,,Internal token: a dummy array parameter of a SUB,
+main,7F,RES,function,F,1EA16,0B91F,kw_RES,,,,,,Result of the last calculation from the keyboard,"Calls POP1N, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,80,^,internal or secondary token,0,1EA1F,0B63B,DAT_ram_0000b63b,,,,,,Operator: power,
+main,81,NOT,internal or secondary token,0,1EA28,0B660,kw_NOT,,,,,,Operator: logical NOT,"Calls POP1N+, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,82,-,internal or secondary token,0,1EA31,0B650,DAT_ram_0000b650,,,,,,Operator: subtract or negate,
+main,83,*,internal or secondary token,0,1EA3A,0B672,DAT_ram_0000b672,,,,,,Operator: multiply,
+main,84,/,internal or secondary token,0,1EA43,0B685,DAT_ram_0000b685,,,,,,Operator: divide,
+main,85,%,internal or secondary token,0,1EA4C,0B698,DAT_ram_0000b698,,,,,,,
+main,86,DIV,internal or secondary token,0,1EA55,0C143,kw_DIV,,,,,,Operator: integer division,"Calls MPOP2N, kw_DIV.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,87,+,internal or secondary token,0,1EA5E,0B6BC,DAT_ram_0000b6bc,,,,,,Operator: add,
+main,89,&,internal or secondary token,0,1EA70,0B6CF,DAT_ram_0000b6cf,,,,,,Operator: string concatenation,
+main,8A,RELOP,internal or secondary token,0,1EA79,0B7C5,DAT_ram_0000b7c5,,,,,,Internal token: relational operator (= <> < > <= >= ?),
+main,8B,AND,internal or secondary token,0,1EA82,0B877,kw_AND,,,,,,Operator: logical AND,"Calls POP2N+, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,8C,EXOR,internal or secondary token,0,1EA8B,0B8A5,kw_EXOR,,,,,,Operator: logical exclusive OR,"Calls POP2N+, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,8D,OR,internal or secondary token,0,1EA94,0B891,kw_OR,,,,,,Operator: logical OR,"Calls POP2N+, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,90,LOG,function,F,1EAAF,0BF4A,kw_LN,,,,,,Natural logarithm,"Calls MPOP1N, LN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,91,LN,function,F,1EAB8,0BF4A,kw_LN,,,,,,Natural logarithm,"Calls MPOP1N, LN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,92,SQR,function,F,1EAC1,0C16F,kw_SQR,,,,,,Square root,"Calls MPOP1N, kw_SQR.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,93,LOG10,function,F,1EACA,0BF62,kw_LOG10,,,,,,Common logarithm,"Calls MPOP1N, kw_LOG10.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,94,EXP,function,F,1EAD3,0BEEE,kw_EXP,,,,,,Exponential e^x,"Calls MPOP1N, kw_EXP.sub1, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,95,TIME$,function,F,1EADC,12BFF,kw_TIME$,,,,,,Current time as a string,"Calls R4=D0D1, pre_CSR.W_CSR.W_CSRB, TODT, SECHMS, kw_DATE$.pos1, D0D1=R4, STRHDR. Then goes back to the expression evaluator."
+main,96,SIN,function,F,1EAE5,0BE53,kw_SIN,,,,,,Sine,"Calls MPOP1N, SIN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,97,COS,function,F,1EAEE,0BE67,kw_COS,,,,,,Cosine,"Calls MPOP1N, COS12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,98,TAN,function,F,1EAF7,0BE7B,kw_TAN,,,,,,Tangent,"Calls MPOP1N, TAN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,99,ASIN,function,F,1EB00,0BDCF,kw_ASIN,,,,,,Arc sine,"Calls MPOP1N, ASIN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,9A,ACOS,function,F,1EB09,0BDE9,kw_ACOS,,,,,,Arc cosine,"Calls MPOP1N, ACOS12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,9B,ATAN,function,F,1EB12,0BDFD,kw_ATAN,,,,,,Arc tangent,"Calls MPOP1N, ATAN12, uRES12, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,9C,INT,function,F,1EB1B,0E862,kw_INT,,,,,,"Integer part, rounded down","Calls ARGPR+_CLRFRC, SUBONE, to_uRES12. Then returns a number to the expression evaluator."
+main,9D,MEAN,function,F,1EB24,0E2D1,kw_MEAN,,,,,,Mean of a column of the statistics array,"Calls pre_VARNBR, GETSA.pos4, kw_MEAN.sub1, RSTD0, to_uRES12. Then returns a number to the expression evaluator."
+main,9E,SDEV,function,F,1EB2D,0E2EF,kw_SDEV,,,,,,Standard deviation of a column of the statistics array,"Calls pre_VARNBR, GETSA.pos2, pre_INVNaN_rtnsc, GETSA.pos3, pre_pre_INVNaN_rtnsc, kw_SDEV.sub1, kw_MEAN.sub1.pos1, SQRSAV and 2 more. Then returns a number to the expression evaluator."
+main,9F,PREDV,function,F,1EB36,0E31D,kw_PREDV,,,,,,Predicted value from the linear regression of the statistics array,"Calls GETSD0, kw_LR.pos1, STSCR, ARGPRP, RCLW3, AD15S.pos1, RCLW1, AD15S and 2 more. Then returns a number to the expression evaluator."
+main,A0,RND,function,F,1EB3F,0E6BF,kw_RND,,,,,,Random number between 0 and 1,Then returns a number to the expression evaluator. Has a loop.
+main,A1,SGN,function,F,1EB48,0B8D8,kw_SGN,,,,,,Sign of a number,"Calls POP1N, MSN15, poll_pCMPLX. Errors: MFERR. Then returns a number to the expression evaluator."
+main,A2,ABS,function,F,1EB51,0B909,kw_ABS,,,,,,Absolute value,"Calls POP1N, poll_pCMPLX. Errors: MFERR. Then goes back to the expression evaluator."
+main,A3,NUM,function,F,1EB5A,0A9BE,kw_NUM,,,,,,Character code of the first character of a string,"Calls POP1S, HDFLT. Then goes back to the expression evaluator."
+main,A4,CHR$,function,F,1EB63,0BE26,kw_CHR$,,,,,,Character with a given code,"Calls MPOP1N, DCHXF. Then returns a number to the expression evaluator."
+main,A5,VAL,function,F,1EB6C,1AD82,kw_VAL,,,,,,Value of the number in a string,"Calls VAL00, kw_DESTROY.sub4.pos1."
+main,A6,STR$,function,F,1EB75,18156,kw_STR$,,,,,,Number to string,"Calls D=AVMS, POP1N, STR$00.sub1, STR$00.sub2, STKCHR, STR$00.sub2.pos1, STR$00.sub1.pos1, STKCH+. Then goes back to the expression evaluator."
+main,A7,ISUB$,function,F,1EB7E,0C1FC,DAT_ram_0000c1fc,,,,,,"Internal token: string with a substring index (A$[i,j])",
+main,A8,FACT,function,F,1EB87,0E843,kw_FACT,,,,,,"Factorial, or gamma(x+1) for non-integers","Calls ARGPR+, FAC15S, FRAC15, to_uRES12. Then returns a number to the expression evaluator."
+main,A9,LEN,function,F,1EB90,0BF28,kw_LEN,,,,,,Length of a string,"Calls POP1S, HDFLT. Then goes back to the expression evaluator."
+main,AA,LPRP,function,F,1EB99,0F23C,EXPR,,,,,yes,Internal token: an opening parenthesis in an expression,
+main,AB,UPRC$,function,F,1EBA2,0AA4D,kw_UPRC$,,,,,,String converted to upper case,"Calls POP1S, CNVUCR. Then goes back to the expression evaluator. Has a loop."
+main,AC,MIN,function,F,1EBAB,0E8C5,kw_MIN,,,,,,Smaller of two numbers,
+main,AD,MAX,function,F,1EBB4,0E8AA,kw_MAX,,,,,,Larger of two numbers,"Calls POP2N+, CNFLCT, TST12A, XYEX, to_uRES12, uMODES, POP1R, SPLITA and 1 more. Then returns a number to the expression evaluator."
+main,AE,IVL,function,F,1EBBD,138A1,kw_IVL,,,,,,Math exception flag: invalid operation,Then returns a number to the expression evaluator.
+main,AF,OVF,function,F,1EBC6,13893,kw_OVF,,,,,,Math exception flag: overflow,Then returns a number to the expression evaluator.
+main,B0,UNF,function,F,1EBCF,1388C,kw_UNF,,,,,,Math exception flag: underflow,Then returns a number to the expression evaluator.
+main,B1,DVZ,function,F,1EBD8,1389A,kw_DVZ,,,,,,Math exception flag: division by zero,Then returns a number to the expression evaluator.
+main,B2,INX,function,F,1EBE1,13885,kw_INX,,,,,,Math exception flag: inexact result,Then returns a number to the expression evaluator.
+main,B3,XFN,function,F,1EBEA,0C2E5,DAT_ram_0000c2e5,,,,,,Internal token: call of a user function defined in another file (external FN),
+main,B4,FFN,function,F,1EBF3,0C2E5,DAT_ram_0000c2e5,,,,,,Internal token: call of a user function in this file,
+main,B5,COPY,statement,D,1EBFC,081CB,kw_COPY,03B0C,kw_COPY_parse,05722,COPYDC,,"Copy a file between memory, ports, cards and devices","Calls ALINFO, CURFIL, pre_C=keys, FSPECx, SVINFO, COPYu, RUNRTN, RDINFO and 7 more. Errors: BSERR, MFERR. Then goes on with the next statement. Has a loop."
+main,B6,LR,statement,D,1EC05,0E3FC,kw_LR,039C6,kw_LR_parse,05493,FIXDC,,Linear regression of the statistics array,"Calls pre_EXPEXC, GETSA, VARNBR, P=0_D0=STATAR_C=DAT0.A_B=C.A, ADRS50, kw_LR.pos1, to_uRES12, uMODES and 8 more. Errors: ARGERR. Then goes on with the next statement. Has a loop."
+main,B7,DELETE,statement,7,1EC0E,0695E,kw_DELETE,,,,,,Delete program lines,"Calls defLINRNG, GETSTe_chkSECURE, kw_MERGE.sub4.pos3, rd_CURRST, MVMEM+, CHAIN*.pos2, CLLINK. Errors: MFERR. Then goes on with the next statement."
+main,B8,EDIT,statement,7,1EC17,0A52C,kw_EDIT,,,,,,Edit a file: make it the current file,"Calls A=DAT0.B_EOLXCK, FSPECx, C=workfile, FINDF+, CRETF+, BASICfile?, POLL, NULLP and 3 more. Errors: BSERR."
+main,B9,DEF,statement,D,1EC20,198F9,kw_DEF,03093,kw_DEF_parse,05216,kw_DEF_decompile,,Define a user function (DEF FN),"Calls ENDBIN, D0+=C, RUNRTN. Then goes on with the next statement. Has a loop."
+main,BA,ENDDF,internal or secondary token,0,1EC29,19EAC,LAB_ram_00019eac,,,,,,Internal token: end of a multi-line user function (END DEF),
+main,BB,LIST,statement,D,1EC32,06A76,kw_LIST,03B92,kw_LIST_parse,05839,LISTDC,,List program lines,"Calls rd_CURRST, A=DAT0.B_EOLXCK, pre_C=keys, FSPECx, FINDF+, POLL, rtnerr_IllegalAccess, BASICfile? and 11 more. Errors: BSERR. Then goes on with the next statement. Has a loop."
+main,BC,REAL,statement,D,1EC3B,0AC02,kw_INTEGER,0328F,DECP,05287,DECDC,,Declare real variables,"Calls PREP, DPVCTR, SPACE, DMNSN. Then goes on with the next statement. Has a loop."
+main,BD,NAME,statement,D,1EC44,0A332,kw_NAME,03B6E,kw_NAME_parse,054E5,kw_NAME_decompile,,Name the current workfile,"Calls FILEF, FINDWF. Errors: BSERR, MFERR. Then goes on with the next statement."
+main,BE,DESTROY,statement,D,1EC4D,0B21A,kw_DESTROY,03318,kw_DESTROY_parse,05280,DSTRDC,,Destroy variables,"Calls GETCNT, FPOLL, kw_DESTROY.sub3, TRFROM, PRMCHN, D0=PCADDR, MOVE10, kw_DESTROY.sub4 and 17 more. Errors: MFERR. Then goes back to the expression evaluator. Has a loop."
+main,BF,LINPUT,statement,D,1EC56,18BE8,kw_LINPUT,031F7,LINPTP,05445,kw_INPUT_decompile,,Input a whole line into a string variable,"Calls ZERBUF, C=18B15_CR3EX, EXPEXC, REVPOP, pre_C=18B15_CR3EX, REPROM, CMD1ST, CK""ON"" and 29 more. Errors: MFER42, MFERRS, MFERR*. Then goes on with the next statement. Has a loop."
+main,C0,LET,statement,D,1EC5F,074BF,kw_LET,02AD8,kw_LET_parse,0526E,kw_LET_decompile,,Assignment,Calls ASNMNT. Then goes on with the next statement.
+main,C1,SUB,statement,8,1EC68,18D7C,kw_SUB,037B2,kw_SUB_parse,0586A,kw_SUB_decompile,,Start of a subprogram,Calls END.
+main,C2,ENDSB,internal or secondary token,0,1EC71,195A8,ENDSUB,,,,,yes,Internal token: end of a subprogram (END SUB),Calls ENDBIN.
+main,C3,FOR,statement,9,1EC7A,0865A,kw_FOR,0341D,kw_FOR_parse,052AA,kw_FOR_decompile,,Start of a FOR loop,"Calls kw_NEXT.sub1.pos1, POPSTK, MEMCKL, wr_AVMEME, wr_STSAVE, ASNMNT, kw_FOR.sub2, kw_FOR.sub1 and 14 more. Errors: MFERR*. Has a loop."
+main,C4,NEXT,statement,9,1EC83,0884C,kw_NEXT,03455,NXTP,0528A,kw_NEXT_decompile,,End of a FOR loop,"Calls kw_NEXT.sub1.pos1, kw_NEXT.sub1, wr_AVMEME, rd_GSBSTK.2.pos1, EXPEXC, POP1R, kw_NEXT.sub2, kw_NEXT.pos1 and 7 more. Errors: MFERR*."
+main,C5,DISP,statement,D,1EC8C,17F33,kw_DISP,035A4,DISPP,05450,DISPDC,,Display values,"Calls D1=MLFFLG_DAT1=C.B_CKINFO, USING, COLLAP, FINDD0, EXPEXC, CKINFO, PUTRES, S0=1_STR$00 and 4 more. Has a loop."
+main,C6,DATA,statement,8,1EC95,08A20,kw_DATA,03568,kw_DATA_parse,05352,REMDC,,Data for READ,Calls RUNRTN.
+main,C7,READ,statement,D,1EC9E,17BD1,kw_READ,03237,READP,0548A,kw_READ_decompile,,Read values from DATA statements,"Calls GETCH#, RESTOR.part1.pos1, CHKEOL.pos1, pre_CHKEOL, NXTVAR, pre_D1MST+, STKVCT, GTPTRS and 43 more. Errors: MEMERR, BSERR, MFERR. Then goes back to the expression evaluator. Has a loop."
+main,C8,FETCH,statement,7,1ECA7,0739C,kw_FETCH,,,,,,Show a program line for editing,"Calls GETSTe_GETPRO, C=R1_D0=C_LIN#tok?, FINDLR, DCPLIN, j_wr_CURRL, LDCSET, LIN#A+, pre_LSTLEN and 24 more. Errors: MFERR. Has a loop."
+main,C9,INPUT,statement,D,1ECB0,186A3,kw_INPUT,031FA,INPUTP,05445,kw_INPUT_decompile,,Ask the user for values,"Calls ZERBUF, C=18B15_CR3EX, EXPEXC, REVPOP, pre_C=18B15_CR3EX, REPROM, CMD1ST, CK""ON"" and 29 more. Errors: MFER42, MFERRS, MFERR*. Then goes on with the next statement. Has a loop."
+main,CA,INTEGER,statement,D,1ECB9,0AC02,kw_INTEGER,0328F,DECP,05287,DECDC,,Declare integer variables,"Calls PREP, DPVCTR, SPACE, DMNSN. Then goes on with the next statement. Has a loop."
+main,CB,SHORT,statement,D,1ECC2,0AC02,kw_INTEGER,0328F,DECP,05287,DECDC,,Declare short (5-digit) variables,"Calls PREP, DPVCTR, SPACE, DMNSN. Then goes on with the next statement. Has a loop."
+main,CC,DIM,statement,D,1ECCB,0AC10,kw_DIM,032BB,kw_DIM_parse,05287,DECDC,,Declare arrays and string lengths,"Calls PREP, DPVCTR, SPACE, DMNSN. Then goes on with the next statement. Has a loop."
+main,CD,PRINT,statement,D,1ECD4,17F0E,kw_PRINT,03599,PRTP,05450,DISPDC,,Print values,"Calls D1=MLFFLG_DAT1=C.B_CKINFO, USING, COLLAP, FINDD0, EXPEXC, CKINFO, PUTRES, S0=1_STR$00 and 40 more. Errors: BSERR, MEMERR, MFERR. Then goes on with the next statement. Has a loop."
+main,CE,STAT,statement,D,1ECDD,0B014,kw_STAT,03A0E,kw_STAT_parse,058F2,kw_STAT_decompile,,Set the statistics array,"Calls PREP, DPVCTR, CSLC5, SPACE, DMNSN. Errors: MFERR, ARGERR. Then goes on with the next statement. Has a loop."
+main,CF,KEYS,internal or secondary token,0,1ECE6,1ECE9,HP71_keyword_ram_0001ece6.execute,,,,,,"Internal token: the keyword KEYS (as in COPY KEYS, PURGE KEYS)",
+main,D0,CARD,internal or secondary token,0,1ECEF,1ECF2,HP71_keyword_ram_0001ecef.execute,,,,,,"Internal token: the keyword CARD (as in COPY TO CARD, CAT CARD)",
+main,D1,PORT,internal or secondary token,0,1ECF8,1ECFB,HP71_keyword_ram_0001ecf8.execute,,,,,,"Internal token: the keyword PORT (as in FREE PORT, SHOW PORT)",
+main,D2,MAIN,internal or secondary token,0,1ED01,1ED04,HP71_keyword_ram_0001ed01.execute,,,,,,Internal token: the keyword MAIN (as in COPY TO MAIN),
+main,D3,DEGREES,statement,D,1ED0A,13863,kw_DEGREES,03FB2,kw_DEGREES_parse,05303,OUTELA,,Angle mode degrees (OPTION ANGLE DEGREES),Calls pre_SFLAGS. Then goes on with the next statement.
+main,D4,RADIANS,statement,D,1ED13,13875,kw_RADIANS,03FB2,kw_DEGREES_parse,05303,OUTELA,,Angle mode radians (OPTION ANGLE RADIANS),Calls pre_SFLAGS. Then goes on with the next statement.
+main,D5,ADD,statement,D,1ED1C,0DE72,kw_ADD,03A03,ADDP,05470,DROPDC,,Add a data point to the statistics array,"Calls pre_EXPEXC, GETSA, kw_ADD.sub1, STSCR, uMODES, rd_S-R0-1, rd_LBLIN#, pre_kw_ADD.sub3 and 23 more. Errors: MFERR. Then goes on with the next statement. Has a loop."
+main,D6,DELAY,statement,D,1ED25,0EEA6,kw_DELAY,02AC6,DELAYp,05493,FIXDC,,Set the display delay and scrolling speed,"Calls EXPEXC, kw_WINDOW.pos1, kw_DELAY.sub1. Then goes on with the next statement."
+main,D7,PAUSE,statement,C,1ED2E,076D2,kw_PAUSE,03FB2,kw_DEGREES_parse,05303,OUTELA,,"Pause the program, to continue with CONT",Then goes on with the next statement.
+main,D8,WAIT,statement,D,1ED37,0ED58,kw_WAIT,02A6E,FIXP,05493,FIXDC,,Wait a number of seconds,"Calls EXPEXC, kw_WINDOW.pos2, SETTMO.sub1.pos1, SETALR, ALMSRV, LSLEEP, CKSREQ. Then goes on with the next statement. Has a loop."
+main,D9,STOP,statement,D,1ED40,07696,STOP,03FB2,kw_DEGREES_parse,05303,OUTELA,,Stop the program,"Calls rd_RAMEND.2, CHAIN*.pos3, CLOSEA, GETSTC, RUNRTN, BSCEXT.sub1, RDCHD+, BASCHK and 31 more. Errors: MFERR. Then goes back to the expression evaluator. Has a loop."
+main,DA,END,statement,D,1ED49,0763F,END,03A24,kw_END_parse,052F8,ENDDC,,"End of the program, or of a block (END DEF, END SUB)","Calls CHAIN*.pos2, FPOLL, GETCNT, kw_DESTROY.sub3, TRFROM, PRMCHN, D0=PCADDR, MOVE10 and 31 more. Errors: MFERR. Then goes back to the expression evaluator. Has a loop."
+main,DB,RETURN,statement,D,1ED52,08FE0,kw_RETURN,03C62,kw_RETURN_parse,05303,OUTELA,,Return from a GOSUB,"Calls STMBUF, rd_LBLIN#.2.pos1, pre_C=R2_D0=C, rd_GSBSTK.2, to_CRLFSD, RUNRTN, FPOLL, POPUPD and 6 more. Errors: MFERR*. Has a loop."
+main,DC,GOSUB,statement,D,1ED5B,079E9,GOSUB,029F6,GOSUBp,0552E,GOTODC,yes,Call a subroutine at a line or label,"Calls PRSCKB, rd_LBLIN#.2.pos2, TRFROM, LNSKP-, rd_CNTADR, PSHUPD, PSHGSB, PFNDZL and 51 more. Errors: MFERR. Then goes back to the expression evaluator. Has a loop."
+main,DD,GOTO,statement,D,1ED64,079FA,GOTO,029F6,GOSUBp,0552E,GOTODC,yes,Jump to a line or label,"Calls PRSCKB, rd_LBLIN#.2.pos2, TRFROM, LNSKP-, rd_CNTADR, PSHUPD, PSHGSB, PFNDZL and 51 more. Errors: MFERR. Then goes back to the expression evaluator. Has a loop."
+main,DE,RESTORE,statement,D,1ED6D,079BA,RESTOR,02A52,RESTRP,0552E,GOTODC,,Set the next DATA statement for READ,"Calls GETCH#, RESTOR.part1.pos1, RESTOR.part1.sub1, PRSCKB, rd_LBLIN#.2.pos2, TRFROM, LNSKP-, rd_CNTADR and 54 more. Errors: MFERR. Then goes on with the next statement. Has a loop."
+main,DF,IF,statement,D,1ED76,09181,kw_IF,03467,kw_IF_parse,052C1,kw_IF_decompile,,Conditional statement,"Calls EXPEXC, POP1N+, LNSKP-, UPDPCC, LINSKP, EOLSCN, RUNRTN, D0+2_FINDD0 and 1 more. Has a loop."
+main,E0,ON,statement,D,1ED7F,07E34,kw_ON,02B28,ONP,054ED,ONDC,,"Turn on the computer, or ON ... GOTO / GOSUB / ERROR / TIMER","Calls EXPint, EXPSKP, PRSCKB, rd_LBLIN#.2.pos2, TRFROM, LNSKP-, rd_CNTADR, PSHUPD and 61 more. Errors: ARGERR, MFERR. Then goes back to the expression evaluator. Has a loop."
+main,E1,OFF,statement,D,1ED88,07F90,kw_OFF,03365,kw_OFF_parse,0557D,kw_OFF_decompile,,"Turn the computer off, or OFF ERROR / TIMER","Calls DSLEEP, evalTIMER#, ALRMslot, pre_kw_ON.sub1, ONTIMR.pos1, PWROFF, RUNRTN. Has a loop."
+main,E2,USER,statement,D,1ED91,07DF8,kw_USER,03D9A,kw_USER_parse,0584C,kw_BEEP_decompile,,User keyboard on or off,"Calls SFLAGT, pre_SFLAGS, RDINFS, evalTIMER#.pos1, SETALR, RUNRTN."
+main,E3,ERROR,internal or secondary token,0,1ED9A,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,"Internal token: the keyword ERROR (ON ERROR, OFF ERROR)",Calls RUNRTN.
+main,E4,TIMER,internal or secondary token,0,1EDA3,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,"Internal token: the keyword TIMER (ON TIMER, OFF TIMER)",Calls RUNRTN.
+main,E5,KEY,statement,D,1EDAC,08ACD,kw_KEY,0375B,kw_KEY_parse,055E0,kw_KEY_decompile,,Assign a string to a key (DEF KEY),"Calls GTKYCD, KEYDEL, EXPEXC, REVPOP, KEYMRG, MOVEU3, RUNRTN."
+main,E6,REM,statement,D,1EDB5,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,Remark,Calls RUNRTN.
+main,E7,IS,internal or secondary token,0,1EDBE,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,Internal token: the keyword IS (as in ASSIGN IO ... IS),Calls RUNRTN.
+main,E8,BEEP,statement,D,1EDC7,0EA6E,BEEP,02AAB,BEEPP,0584C,kw_BEEP_decompile,yes,Sound a tone,"Calls SFLAGS, SFLAGC, EXPEXC, kw_WINDOW.pos2, BP. Then goes on with the next statement."
+main,E9,BASE,internal or secondary token,0,1EDD0,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,Internal token: the keyword BASE (OPTION BASE),Calls RUNRTN.
+main,EA,TRACE,statement,D,1EDD9,0FA51,kw_TRACE,03335,kw_TRACE_parse,052FC,DEFADC,,"Trace program execution (TRACE FLOW, VARS, OFF)",Calls rd_TRACEM. Then goes on with the next statement.
+main,EB,PURGE,statement,D,1EDE2,0A049,kw_PURGE,03A89,kw_PURGE_parse,05745,PURGDC,,Delete a file,"Calls A=DAT0.B_EOLXCK, pre_C=keys, FSPECx, FINDF+, POLL, kw_PURGE.sub2, rd_MAINST, GETPR1 and 6 more. Errors: BSERR. Then goes on with the next statement."
+main,EC,CAT,statement,D,1EDEB,0642C,CAT,03A8C,kw_CAT_parse,05745,PURGDC,,List the catalog of files,"Calls A=DAT0.B_EOLXCK, wr_S-R0-3, rd_MAINST, pre_C=keys, FSPECx, FINDF+, CHKSUM.sub1.pos3, B=C.A_C=807_I/OAL+ and 35 more. Errors: BSERR, MFERR. Then goes back to the expression evaluator. Has a loop."
+main,ED,OPTION,statement,D,1EDF4,137BE,kw_OPTION,02D4E,kw_OPTION_parse,05585,kw_OPTION_decompile,,"Set an option (OPTION BASE, ANGLE, ROUND)","Calls rd_RAMEND.2, kw_OPTION.sub2, EXPEX-, RNDAHX, kw_OPTION.sub1, pre_SFLAGS. Errors: IVAERR. Then goes on with the next statement."
+main,EE,AUTO,statement,7,1EDFD,0699B,kw_AUTO,,,,,,Number program lines automatically while typing,"Calls kw_AUTO.sub1, GETSTe_chkSECURE, pre_FINDL0, DCPLIN, j_wr_CURRL, LDCSET, LIN#A+, pre_LSTLEN and 1 more."
+main,EF,XWORD,statement,D,1EE06,08116,DAT_ram_00008116,,,,,,"Internal token: a keyword from a LEX file (token EF, with the file and word number)",
+main,F0,EOL,internal or secondary token,0,1EE0F,0F1DD,TRMNTR,,,,,yes,Internal token: end of a statement,
+main,F1,COMMA,internal or secondary token,0,1EE18,0F1DD,TRMNTR,,,,,yes,Internal token: a comma,
+main,F2,IN,internal or secondary token,0,1EE21,0F1DD,TRMNTR,,,,,yes,Internal token: the keyword IN,
+main,F3,TO,internal or secondary token,0,1EE2A,1EE2D,HP71_keyword_ram_0001ee2a.execute,,,,,,Internal token: the keyword TO,
+main,F4,THEN,internal or secondary token,0,1EE33,0F1DD,TRMNTR,,,,,yes,Internal token: the keyword THEN,
+main,F5,ELSE,internal or secondary token,0,1EE3C,091CA,kw_ELSE,,,,,,Internal token: the keyword ELSE,"Calls EOLSCN, RUNRTN."
+main,F6,STEP,internal or secondary token,0,1EE45,08A24,kw_STEP,,,,,,Internal token: the keyword STEP,"Calls RUNRTN, ASNMNT, BSCEXT.sub1, RDCHD+, BASCHK, EOLSCN, pre_C=0_C=DAT1.4_wr_CURRL, BSCEXT.sub2 and 32 more. Errors: MFERR. Then goes on with the next statement. Has a loop."
+main,F7,TAB,internal or secondary token,0,1EE4E,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,Internal token: TAB in PRINT and DISP,Calls RUNRTN.
+main,F8,ALL,internal or secondary token,0,1EE57,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,Internal token: the keyword ALL,Calls RUNRTN.
+main,F9,CALL,statement,D,1EE60,18DAE,CALL,0389C,CALLP,058BC,kw_CALL_decompile,yes,Call a subprogram,"Calls wr_STSAVE, D1FSTK, AD1EX_rd_AVMEMS, wr_STMTD0, SFLAGS, D1=PRMCNT, EOLXCK, CALL.sub1 and 47 more. Errors: MEMERR, ARGERR, BSERR, MFERR. Has a loop."
+main,FA,CFLAG,statement,D,1EE69,13492,kw_CFLAG,03C7B,kw_CFLAG_parse,054AF,kw_CFLAG_decompile,,Clear flags,"Calls rd_FLGREG, rd_SYSFLG, EXPEX-, RNDAHX, kw_CFLAG.sub2, kw_CFLAG.sub1, UPDANN. Then goes on with the next statement. Has a loop."
+main,FB,SFLAG,statement,D,1EE72,13453,kw_SFLAG,03C7B,kw_CFLAG_parse,054AF,kw_CFLAG_decompile,,Set flags,"Calls rd_FLGREG, UPDANN, rd_SYSFLG, EXPEX-, RNDAHX, kw_CFLAG.sub2, kw_CFLAG.sub1. Then goes on with the next statement. Has a loop."
+main,FC,!,internal or secondary token,0,1EE7B,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,Remark (the ! form of REM),Calls RUNRTN.
+main,FD,USING,internal or secondary token,0,1EE84,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,"Internal token: the keyword USING (PRINT USING, DISP USING)",Calls RUNRTN.
+main,FE,RUN,statement,D,1EE8D,06F6E,kw_RUN,03DB1,kw_RUN_parse,05508,kw_RUN_decompile,,Run a program,"Calls FSPECx, kw_RUN.sub1, FINDF, ALINFO, SVINF+, SVINFO, CURDVC, PRGFMF and 73 more. Errors: MFERR, BSERR. Then goes on with the next statement. Has a loop."
+main,FF,IMAGE,statement,8,1EE96,08A48,NXTSTM,03548,kw_ALL_parse,05352,REMDC,yes,Format for PRINT USING and DISP USING,Calls RUNRTN.

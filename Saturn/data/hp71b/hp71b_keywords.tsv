@@ -1,0 +1,261 @@
+keyword	description
+ACS	Arc cosine (short form of ACOS)
+ADDR$	Address of a file in memory, as a hex string
+ADJABS	Adjust the clock by an absolute amount of time
+ADJUST	Adjust the clock by the error since it was last set
+AF	Accuracy factor of the clock adjustment
+ANGLE	Polar angle of the point (x, y)
+ASN	Arc sine (short form of ASIN)
+ASSIGN	Assign a name to a device or a file channel (ASSIGN #)
+ATN	Arc tangent (short form of ATAN)
+BYE	Turn the computer off (same as OFF)
+CAT$	Catalog entry of a file, as a string
+STD	Display format Standard
+FIX	Display format Fix with n decimals
+SCI	Display format Scientific with n decimals
+ENG	Display format Engineering with n decimals
+CHARSET	Define the user-definable characters 128-255
+CHAIN	Load and run another program file
+CHARSET$	The current user character set, as a string
+CLAIM	Claim back a port: turn independent RAM into main memory (CLAIM PORT)
+CLASS	Class of a number: zero, normal, denormal, infinity or NaN, with its sign
+CLSTAT	Clear the statistics array
+CONTRAST	Set the display contrast
+CONT	Continue a paused or suspended program
+CORR	Correlation coefficient of the statistics array
+PLIST	Print a program listing
+CREATE	Create a data file
+DEFAULT	Set the default results of math exceptions (DEFAULT ON, OFF, EXTEND)
+DTH$	Decimal number to a hex string
+ENDLINE	Set the end-of-line sequence for printing
+ERRM$	Message of the last error
+VER$	Version of the ROM and the LEX files in memory
+EXACT	Set the clock as exact now, for later ADJUST
+EXPM1	e^x - 1, accurate for small x
+EXPONENT	Exponent of a number
+FLAG	Read or set a flag, returning its old value
+FLOOR	Largest integer not greater than x
+FREE	Free a port: make it independent RAM (FREE PORT)
+GDISP	Display a graphics string on the LCD columns
+GDISP$	The LCD contents as a graphics string
+HTD	Hex string to a decimal number
+KEYDEF$	Key assignment of a key, as a string
+KEYDOWN	Is a key held down?
+LC	Lower-case lock on or off
+LGT	Common logarithm (short form of LOG10)
+LOCK	Set or clear the password lock
+LOGP1	ln(1+x), accurate for small x
+WIDTH	Set the display line width
+MEAN	Mean of a column of the statistics array
+MEM	Free memory in bytes
+MERGE	Merge a program file into the current file
+MINREAL	Smallest positive real number
+NAN	Not-a-number value (signalling or quiet)
+PEEK$	Read memory as a hex string
+POKE	Write a hex string to memory
+POP	Remove the last return address of GOSUB
+POS	Position of a substring in a string
+PRIVATE	Make a file private (it can be run but not listed or edited)
+PROTECT	Protect the card in the card reader
+PUT	Put a keystroke into the key buffer
+PWIDTH	Set the printer line width
+RANDOMIZ	Seed the random number generator (RANDOMIZE)
+RED	Remainder of a division rounded to the nearest (IEEE remainder)
+RENAME	Rename a file
+RENUMBER	Renumber the lines of a program
+RESET	Reset the system settings (RESET) or the clock (RESET CLOCK)
+SDEV	Standard deviation of a column of the statistics array
+WINDOW	Set the display window
+SECURE	Secure a file against deletion and change
+DISP$	The display contents, as a string
+SETDATE	Set the date
+SETTIME	Set the time
+SHOW	Show the settings or a port (SHOW PORT)
+SQRT	Square root
+STARTUP	Set a command that runs at every turn-on
+TOTAL	Sum of a column of the statistics array
+TRANSFOR	Change a file's type (TRANSFORM)
+TRAP	Read or set the trap value of a math exception
+UNPROTEC	Unprotect the card in the card reader (UNPROTECT)
+UNSECURE	Remove SECURE from a file
+FN	User-defined function call (FNx) and its definition (DEF FN)
+INT12	Internal token: 12-digit integer constant in a program line
+INT11	Internal token: 11-digit integer constant
+INT10	Internal token: 10-digit integer constant
+INT9	Internal token: 9-digit integer constant
+INT8	Internal token: 8-digit integer constant
+INT7	Internal token: 7-digit integer constant
+INT6	Internal token: 6-digit integer constant
+INT5	Internal token: 5-digit integer constant
+INT4	Internal token: 4-digit integer constant
+INT3	Internal token: 3-digit integer constant
+INT2	Internal token: 2-digit integer constant
+LBLRF	Internal token: reference to a label ('label')
+LINE#	Internal token: reference to a line number
+FLT12	Internal token: real constant with a 12-digit mantissa
+FLT11	Internal token: real constant with an 11-digit mantissa
+FLT10	Internal token: real constant with a 10-digit mantissa
+FLT9	Internal token: real constant with a 9-digit mantissa
+FLT8	Internal token: real constant with an 8-digit mantissa
+FLT7	Internal token: real constant with a 7-digit mantissa
+FLT6	Internal token: real constant with a 6-digit mantissa
+FLT5	Internal token: real constant with a 5-digit mantissa
+FLT4	Internal token: real constant with a 4-digit mantissa
+FLT3	Internal token: real constant with a 3-digit mantissa
+FLT2	Internal token: real constant with a 2-digit mantissa
+FLT1	Internal token: real constant with a 1-digit mantissa
+Z	Internal token: the single-letter variable Z (tokens 41-5A are the variables A to Z)
+ADIG0	Internal token: the one-digit constant 0
+ADIG1	Internal token: the one-digit constant 1
+ADIG2	Internal token: the one-digit constant 2
+ADIG3	Internal token: the one-digit constant 3
+ADIG4	Internal token: the one-digit constant 4
+ADIG5	Internal token: the one-digit constant 5
+ADIG6	Internal token: the one-digit constant 6
+ADIG7	Internal token: the one-digit constant 7
+ADIG8	Internal token: the one-digit constant 8
+ADIG9	Internal token: the one-digit constant 9
+IP	Integer part
+FP	Fractional part
+MAXREAL	Largest real number
+RMD	Remainder of a division, with the sign of the dividend
+RAD	Degrees to radians
+DEG	Radians to degrees
+INF	Infinity
+EPS	Smallest number that changes 1 when added to it (machine epsilon)
+CEIL	Smallest integer not less than x
+KEY$	Next key from the key buffer, as a string
+MOD	Remainder of a division, with the sign of the divisor
+ERRL	Line number of the last error
+ERRN	Number of the last error
+DATE	Current date as a number
+DATE$	Current date as a string
+PI	The constant pi
+CMPLX	Make a complex number from two reals
+TIME	Current time in seconds since midnight
+ARRAY	Internal token: an array reference
+DMYAR	Internal token: a dummy array parameter of a SUB
+RES	Result of the last calculation from the keyboard
+^	Operator: power
+NOT	Operator: logical NOT
+-	Operator: subtract or negate
+*	Operator: multiply
+/	Operator: divide
+DIV	Operator: integer division
++	Operator: add
+&	Operator: string concatenation
+RELOP	Internal token: relational operator (= <> < > <= >= ?)
+AND	Operator: logical AND
+EXOR	Operator: logical exclusive OR
+OR	Operator: logical OR
+LOG	Natural logarithm
+LN	Natural logarithm
+SQR	Square root
+LOG10	Common logarithm
+EXP	Exponential e^x
+TIME$	Current time as a string
+SIN	Sine
+COS	Cosine
+TAN	Tangent
+ASIN	Arc sine
+ACOS	Arc cosine
+ATAN	Arc tangent
+INT	Integer part, rounded down
+PREDV	Predicted value from the linear regression of the statistics array
+RND	Random number between 0 and 1
+SGN	Sign of a number
+ABS	Absolute value
+NUM	Character code of the first character of a string
+CHR$	Character with a given code
+VAL	Value of the number in a string
+STR$	Number to string
+ISUB$	Internal token: string with a substring index (A$[i,j])
+FACT	Factorial, or gamma(x+1) for non-integers
+LEN	Length of a string
+LPRP	Internal token: an opening parenthesis in an expression
+UPRC$	String converted to upper case
+MIN	Smaller of two numbers
+MAX	Larger of two numbers
+IVL	Math exception flag: invalid operation
+OVF	Math exception flag: overflow
+UNF	Math exception flag: underflow
+DVZ	Math exception flag: division by zero
+INX	Math exception flag: inexact result
+XFN	Internal token: call of a user function defined in another file (external FN)
+FFN	Internal token: call of a user function in this file
+COPY	Copy a file between memory, ports, cards and devices
+LR	Linear regression of the statistics array
+DELETE	Delete program lines
+EDIT	Edit a file: make it the current file
+DEF	Define a user function (DEF FN)
+ENDDF	Internal token: end of a multi-line user function (END DEF)
+LIST	List program lines
+REAL	Declare real variables
+NAME	Name the current workfile
+DESTROY	Destroy variables
+LINPUT	Input a whole line into a string variable
+LET	Assignment
+SUB	Start of a subprogram
+ENDSB	Internal token: end of a subprogram (END SUB)
+FOR	Start of a FOR loop
+NEXT	End of a FOR loop
+DISP	Display values
+DATA	Data for READ
+READ	Read values from DATA statements
+FETCH	Show a program line for editing
+INPUT	Ask the user for values
+INTEGER	Declare integer variables
+SHORT	Declare short (5-digit) variables
+DIM	Declare arrays and string lengths
+PRINT	Print values
+STAT	Set the statistics array
+KEYS	Internal token: the keyword KEYS (as in COPY KEYS, PURGE KEYS)
+CARD	Internal token: the keyword CARD (as in COPY TO CARD, CAT CARD)
+PORT	Internal token: the keyword PORT (as in FREE PORT, SHOW PORT)
+MAIN	Internal token: the keyword MAIN (as in COPY TO MAIN)
+DEGREES	Angle mode degrees (OPTION ANGLE DEGREES)
+RADIANS	Angle mode radians (OPTION ANGLE RADIANS)
+ADD	Add a data point to the statistics array
+DELAY	Set the display delay and scrolling speed
+PAUSE	Pause the program, to continue with CONT
+WAIT	Wait a number of seconds
+STOP	Stop the program
+END	End of the program, or of a block (END DEF, END SUB)
+RETURN	Return from a GOSUB
+GOSUB	Call a subroutine at a line or label
+GOTO	Jump to a line or label
+RESTORE	Set the next DATA statement for READ
+IF	Conditional statement
+ON	Turn on the computer, or ON ... GOTO / GOSUB / ERROR / TIMER
+OFF	Turn the computer off, or OFF ERROR / TIMER
+USER	User keyboard on or off
+ERROR	Internal token: the keyword ERROR (ON ERROR, OFF ERROR)
+TIMER	Internal token: the keyword TIMER (ON TIMER, OFF TIMER)
+KEY	Assign a string to a key (DEF KEY)
+REM	Remark
+IS	Internal token: the keyword IS (as in ASSIGN IO ... IS)
+BEEP	Sound a tone
+BASE	Internal token: the keyword BASE (OPTION BASE)
+TRACE	Trace program execution (TRACE FLOW, VARS, OFF)
+PURGE	Delete a file
+CAT	List the catalog of files
+OPTION	Set an option (OPTION BASE, ANGLE, ROUND)
+AUTO	Number program lines automatically while typing
+XWORD	Internal token: a keyword from a LEX file (token EF, with the file and word number)
+EOL	Internal token: end of a statement
+COMMA	Internal token: a comma
+IN	Internal token: the keyword IN
+TO	Internal token: the keyword TO
+THEN	Internal token: the keyword THEN
+ELSE	Internal token: the keyword ELSE
+STEP	Internal token: the keyword STEP
+TAB	Internal token: TAB in PRINT and DISP
+ALL	Internal token: the keyword ALL
+CALL	Call a subprogram
+CFLAG	Clear flags
+SFLAG	Set flags
+!	Remark (the ! form of REM)
+USING	Internal token: the keyword USING (PRINT USING, DISP USING)
+RUN	Run a program
+IMAGE	Format for PRINT USING and DISP USING
+DROP	Remove the last data point from the statistics array (the opposite of ADD)
