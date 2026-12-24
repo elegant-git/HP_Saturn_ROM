@@ -22,7 +22,7 @@ No ROM images are included. You need a dump of your own calculator's ROM.
 
 ## Documented and inferred names
 
-Of the 11,871 functions in HP48GX ROM R, 10,134 (85%) have a documented name, from decomp48 or the entry
+Of the 11,871 functions in HP48GX ROM R (not counting the 401 [ROM pointer stubs](#rom-pointers)), 10,134 (85%) have a documented name, from decomp48 or the entry
 lists. The other 1,737 (15%) have names inferred by this project:
 
 | Exact | High | Medium | Low |
@@ -272,6 +272,32 @@ to apply by hand, for example to RAM or to a library you load separately.
 Pointers in registers stay plain numbers: the decompiler keeps the processor's 4-byte pointer size, which fits
 the D0/D1 registers. A pointer stored in memory, in the ROM or in RAM, is a `saddr`.
 
+### ROM pointers
+
+A ROM pointer (`ROMPTR 0E7 001`, an XLIB name) runs command 1 of library 0E7. Setup looks the command up in the
+library tables in the ROM, so the decompiler shows the routine it reaches instead of a call to the `DOROMP` prolog.
+Library dispatchers, such as `xZFACTOR`, read as a list of named routines:
+
+```c
+  CK2&Dispatch();
+  cVar1 = args_are(0x11);
+  if (cVar1 != '\0') {
+    UT%Z();
+    return;
+  }
+```
+
+`0x11` is real on level 2 and level 1; `UT%Z` is `ROMPTR 0E7 001 ~UT%Z`.
+
+- A pointer to code calls the routine (`UT%Z`), or the machine code of a code object (`MFPutChr.code`).
+- A pointer to data, such as a local name or a grob, calls a stub named after the ROM pointer:
+  `~MFRclCellX()` recalls the local variable `'MF2`. The stubs are in block **ROMPTR** at
+  1000000 + library × 1000h + command (decomp48 writes ROM pointers the same way, `10E7037`), with a comment naming
+  the object. They hold no code, so decompiling a stub itself shows nothing useful.
+- On revision R, 3,601 ROM pointers go to a routine and 838 to a stub; none is left as `DOROMP`.
+
+The [MineHunt example](examples/minehunt/) follows one library from the decompiled routines to a playable web page.
+
 ### RAM variables
 
 Setup also runs **HP48LabelRAM.java**, which names the system variables at 80000-80AFF from the GX
@@ -473,6 +499,7 @@ The language id ends in `HP48` for the HP-71B too: both use the same processor d
 | `DOBINT(0x58)`, `DOCSTR(...)` | A literal in the thread. The comment above shows strings, reals and names. |
 | `if (case())`, `if (ITE())` | RPL conditional words, true when the next object runs. |
 | `args_are(1)` | Type test of a `CKn&Dispatch` table (1 real, 2 complex, 3 string, ...). |
+| `UT%Z()`, `~MFRclCellX()` | A ROM pointer: the routine it runs, or a stub for a data object. See [ROM pointers](#rom-pointers). |
 
 RPL stack effects are not modelled, so calls show no arguments.
 
@@ -513,6 +540,7 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/ghidra_scripts/HP71LabelInferred.java` | HP-71B: applies the table of inferred names (version 2CDCC) |
 | `Saturn/lib/Saturn.jar` | The Saturn data types (`saddr`, `hex5`, `sreal` ...), built from `Saturn/src/main/java` |
 | `Saturn/data/typeinfo/saturn_rpl.gdt` | Data type archive with the HP48 RPL object structures |
+| `examples/minehunt/` | MineHunt: a web version written from the decompiled ROM routines, and an outline of the ROM's code |
 | `Saturn/dev/gen_fields.py` | Generates `saturn_fields.sinc` |
 | `Saturn/dev/build_jar.sh` | Builds `Saturn.jar` against an installed Ghidra |
 | `Saturn/dev/MakeRplArchive.java` | Writes `saturn_rpl.gdt` (headless) |

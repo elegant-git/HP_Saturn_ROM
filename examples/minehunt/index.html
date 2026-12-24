@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mine Hunt</title>
+<meta name="claude:search" content="A playable Mine Hunt game in the style of the HP 48 calculator: walk from the top-left corner of a 16 by 8 field to the bottom-right corner without stepping on a hidden mine, guided by a count of the mines around you. It shows a pixel LCD screen in a calculator-like housing with a direction keypad. Its rules were rebuilt from the MINEHUNT routines in the HP 48GX ROM; a minesweeper-like puzzle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9ddd3,#151816);--ink:light-dark(#1d221c,#e4e8df);--soft:light-dark(#4b5448,#a9b2a4);--body:#343a35;--edge:#262b27;--lcd:#b4c29f;--px:#20281c;--key:#4a514b;--keyink:#eef1ea;--acc:#e0784f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Silkscreen,monospace;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:32px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+header{grid-column:1/-1}
+header h1{font-size:clamp(32px,6vw,52px)}
+header p{margin:6px 0 0;color:var(--soft);max-width:68ch}
+.calc{background:var(--body);border-radius:22px 22px 30px 30px;padding:18px 18px 22px;box-shadow:0 2px 0 var(--edge),0 18px 40px rgb(0 0 0/.28);max-width:720px;width:100%;justify-self:center}
+.bezel{background:#1b201c;border-radius:10px;padding:12px}
+canvas{display:block;width:100%;image-rendering:pixelated;background:var(--lcd);border-radius:3px}
+.brand{display:flex;justify-content:space-between;color:#c9d1c3;font:13px Silkscreen,monospace;margin:10px 4px 14px}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.keys button{min-height:48px;border:0;border-radius:8px 8px 12px 12px;background:var(--key);color:var(--keyink);box-shadow:0 3px 0 var(--edge);font:15px Silkscreen,monospace;cursor:pointer;touch-action:manipulation}
+.keys button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.keys .fn{background:#5d655e;font-size:13px}
+.keys .on{background:var(--acc);color:#2a1408}
+.keys .gap{visibility:hidden}
+</style>
+<main>
+<header>
+<h1>Mine Hunt</h1>
+<p>Walk from the top-left corner to the flag at the bottom right without stepping on a mine. The screen tells you how many mines are around you. Rules rebuilt from the MINEHUNT routines in the HP 48GX ROM.</p>
+</header>
+<section class="calc" aria-label="Game">
+<div class="bezel"><canvas id="lcd" width="131" height="64" role="img" aria-label="Game screen"></canvas></div>
+<div class="brand"><span>MINE HUNT</span><span id="say" aria-live="polite"></span></div>
+<div class="keys" id="keys">
+<button class="fn" id="k-new">NEW</button><button data-d="-1,-1">7 ↖</button><button data-d="0,-1">8 ↑</button><button data-d="1,-1">9 ↗</button><button class="fn" id="k-sto">STO</button>
+<button class="gap" tabindex="-1" aria-hidden="true"></button><button data-d="-1,0">4 ←</button><button class="gap" tabindex="-1" aria-hidden="true"></button><button data-d="1,0">6 →</button><button class="gap" tabindex="-1" aria-hidden="true"></button>
+<button class="on" id="k-on">ON</button><button data-d="-1,1">1 ↙</button><button data-d="0,1">2 ↓</button><button data-d="1,1">3 ↘</button><button class="gap" tabindex="-1" aria-hidden="true"></button>
+</div>
+</section>
+<style>
+aside{display:grid;gap:22px}
+aside h2{font-size:18px;margin-bottom:8px}
+aside p,aside li{color:var(--soft);font-size:15px}
+aside ul{margin:0;padding-left:18px}
+.set{display:grid;gap:12px;background:light-dark(#eef0ea,#1f2420);border-radius:12px;padding:16px}
+.set label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.set input[type=number]{width:84px;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
+.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.set button{min-height:44px;border:0;border-radius:8px;background:var(--acc);color:#2a1408;font-weight:600;cursor:pointer}
+#resume[hidden]{display:none}
+kbd{font:13px Silkscreen,monospace;background:light-dark(#fff,#2a302b);border-radius:4px;padding:1px 5px}
+</style>
+<aside>
+<div class="set">
+<h2>Game</h2>
+<label for="nmines">Mines (1 to 64)<input type="number" id="nmines" min="1" max="64" value="20"></label>
+<label for="show">Show the mines<input type="checkbox" id="show"></label>
+<button id="start">New game</button>
+<button id="resume" hidden>Resume saved game</button>
+</div>
+<div>
+<h2>Keys</h2>
+<ul>
+<li><kbd>8</kbd> <kbd>2</kbd> <kbd>4</kbd> <kbd>6</kbd> or the arrow keys move; <kbd>7</kbd> <kbd>9</kbd> <kbd>1</kbd> <kbd>3</kbd> move diagonally.</li>
+<li><kbd>S</kbd> or STO saves the game and stops; the next visit offers to resume it.</li>
+<li><kbd>Esc</kbd> or ON gives up and shows the mines. <kbd>N</kbd> starts a new game.</li>
+</ul>
+</div>
+<div>
+<h2>From the ROM</h2>
+<ul>
+<li>The field is 16 by 8 cells of 7 pixels on the 131 by 64 screen, as MFmain draws it.</li>
+<li>20 mines unless the variable Nmines says otherwise, at most 64. A negative Nmines shows them, as the checkbox does here.</li>
+<li>Mines never go on the start or the last three cells (MFmain picks cells 2 to 125 of 128).</li>
+<li>Score: one point for every new cell you step on, the start included (MFIncrScore).</li>
+<li>The count covers the eight cells around you (MFShowGrid). Reach cell 16, 8 to win (MFCursorXY).</li>
+</ul>
+<p>The pictures and wording are new: the ROM's own graphics and messages are not copied.</p>
+</div>
+</aside>
+</main>
+<script>
+{
+const W = 16, H = 8, CELLS = W * H;
+const cv = document.getElementById('lcd'), g = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const PX = '#20281c', LCD = '#b4c29f';
+let S = null;     // game state: plain JSON
+const KEY = 'minehunt.saved.v1';
+
+// 3x5 pixel font, rows top to bottom
+const F = {
+ '0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001',
+ '5':'111100111001111','6':'111100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001111',
+ A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',
+ G:'011100101101011',H:'101101111101101',I:'111010010010111',K:'101101110101101',L:'100100100100111',M:'101111111101101',
+ N:'110101101101101',O:'010101101101010',P:'110101110100100',R:'110101110101101',S:'011100010001110',T:'111010010010010',
+ U:'101101101101111',V:'101101101101010',W:'101101111111101',Y:'101101010010010',X:'101101010101101',Z:'111001010100111',
+ ':':'000010000010000','!':'010010010000010','.':'000000000000010','-':'000000111000000',' ':'000000000000000'};
+function text(s, x, y) { for (const ch of s.toUpperCase()) { const f = F[ch] || F[' ']; for (let i = 0; i < 15; i++) if (f[i] === '1') g.fillRect(x + i % 3, y + (i / 3 | 0), 1, 1); x += 4; } }
+const tw = s => s.length * 4 - 1;
+
+// 6x6 sprites (new drawings)
+const SP = {
+ cross:['100001','010010','001100','001100','010010','100001'],
+ flag: ['011100','011110','011000','010000','010000','111000'],
+ bang: ['101001','010110','111110','011111','011010','100101'],
+ star: ['001100','011110','111111','011110','010010','100001'],
+};
+function sprite(name, x, y, inv) {
+ const s = SP[name];
+ g.fillStyle = inv ? PX : LCD; g.fillRect(x, y, 6, 6);
+ g.fillStyle = inv ? LCD : PX;
+ for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (s[r][c] === '1') g.fillRect(x + c, y + r, 1, 1);
+ g.fillStyle = PX;
+}
+const pix = (cx, cy) => [(cx - 1) * 7 + 10, (cy - 1) * 7 + 8];   // MFCellToPix
+const at = (cx, cy) => S.data[(cy - 1) * W + cx - 1];           // MFGetXYData
+
+function near() {      // MFShowGrid: mines in the 3x3 block around the cell
+ let n = 0;
+ for (let y = Math.max(1, S.y - 1); y <= Math.min(H, S.y + 1); y++)
+  for (let x = Math.max(1, S.x - 1); x <= Math.min(W, S.x + 1); x++) if (at(x, y) === '1') n++;
+ return n;
+}
+
+function draw() {
+ g.fillStyle = LCD; g.fillRect(0, 0, 131, 64);
+ g.fillStyle = PX;
+ for (let i = 0; i <= H; i++) g.fillRect(9, i * 7 + 7, 113, 1);       // grid lines as MFmain draws them
+ for (let i = 0; i <= W; i++) g.fillRect(i * 7 + 9, 7, 1, 57);
+ 'MINE'.split('').forEach((c, i) => text(c, 3, 12 + i * 7));            // side labels
+ 'HUNT'.split('').forEach((c, i) => text(c, 125, 12 + i * 7));
+ for (let y = 1; y <= H; y++) for (let x = 1; x <= W; x++) {
+  const [px, py] = pix(x, y), d = at(x, y);
+  if (d === '2') { g.fillRect(px, py, 6, 6); }                          // visited: filled (MFSetCellXY)
+  if (d === '1' && (S.show || S.over)) sprite('cross', px, py, false);  // MFShowMines
+ }
+ const [fx, fy] = pix(W, H);
+ if (!(S.x === W && S.y === H)) sprite('flag', fx, fy, false);          // the way out
+ const [px, py] = pix(S.x, S.y);
+ sprite(S.over === 'dead' ? 'bang' : S.over === 'won' ? 'star' : 'cross', px, py, true);
+ let msg;
+ if (S.over === 'dead') msg = 'BOOM! SCORE ' + S.score;
+ else if (S.over === 'won') msg = 'YOU MADE IT! SCORE ' + S.score;
+ else if (S.over === 'quit') msg = 'GAVE UP. SCORE ' + S.score;
+ else if (S.over === 'saved') msg = 'GAME SAVED';
+ else { const n = near(); msg = n + (n === 1 ? ' MINE' : ' MINES') + ' NEAR  SCORE ' + S.score; }
+ text(msg, Math.max(0, (131 - tw(msg)) >> 1), 1);
+ $('say').textContent = S.over ? msg.toLowerCase() : near() + ' near';
+}
+
+function enter() {     // MFCursorXY: what the new cell holds
+ const i = (S.y - 1) * W + S.x - 1, d = S.data[i];
+ if (d === '1') { S.over = 'dead'; return; }
+ if (d === '0') { S.score++; S.data = S.data.slice(0, i) + '2' + S.data.slice(i + 1); }
+ if (S.x === W && S.y === H) S.over = 'won';
+}
+
+function move(dx, dy) {
+ if (!S || S.over) return;
+ const x = S.x + dx, y = S.y + dy;
+ if (x < 1 || x > W || y < 1 || y > H) return;    // DEADKEY at the edge
+ S.x = x; S.y = y;
+ enter(); draw(); snap();
+}
+
+function newGame() {
+ let n = parseInt($('nmines').value, 10);
+ if (!(n >= 1)) n = 20;
+ n = Math.min(64, n);
+ $('nmines').value = n;
+ const d = Array(CELLS).fill('0');
+ for (let k = 0; k < n; k++) {                    // cells 2 to 125, one mine each
+  let c; do { c = 2 + Math.floor(Math.random() * 124); } while (d[c - 1] !== '0');
+  d[c - 1] = '1';
+ }
+ S = { data: d.join(''), x: 1, y: 1, score: 0, over: null, show: $('show').checked, mines: n };
+ enter(); draw(); snap();
+}
+
+function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+function save() {
+ if (!S || S.over) return;
+ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+ S = { ...S, over: 'saved' }; draw(); snap(); $('resume').hidden = !saved();
+}
+function resume() {
+ const s = saved(); if (!s) return;
+ try { localStorage.removeItem(KEY); } catch (e) {}
+ S = s; S.over = null; $('resume').hidden = true; draw(); snap();
+}
+function quit() { if (S && !S.over) { S.over = 'quit'; draw(); snap(); } }
+function snap() { window.claude?.hot?.snapshot?.(() => S); }
+
+document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { const [dx, dy] = b.dataset.d.split(',').map(Number); move(dx, dy); }));
+$('k-new').addEventListener('click', newGame);
+$('start').addEventListener('click', newGame);
+$('k-sto').addEventListener('click', save);
+$('k-on').addEventListener('click', quit);
+$('resume').addEventListener('click', resume);
+$('show').addEventListener('change', () => { if (S) { S.show = $('show').checked; draw(); snap(); } });
+const KM = { ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0], '8':[0,-1], '2':[0,1], '4':[-1,0], '6':[1,0], '7':[-1,-1], '9':[1,-1], '1':[-1,1], '3':[1,1] };
+addEventListener('keydown', e => {
+ if (e.target.tagName === 'INPUT' && e.target.type === 'number') return;
+ const m = KM[e.key];
+ if (m) { e.preventDefault(); move(...m); return; }
+ if (e.key === 's' || e.key === 'S') save();
+ else if (e.key === 'n' || e.key === 'N') newGame();
+ else if (e.key === 'Escape') quit();
+});
+
+function start(d) {
+ $('resume').hidden = !saved();
+ if (d && d.data && d.data.length === CELLS) { S = d; $('show').checked = !!S.show; $('nmines').value = S.mines || 20; draw(); }
+ else newGame();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

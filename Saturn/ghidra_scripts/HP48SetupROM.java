@@ -33,6 +33,7 @@ import ghidra.program.model.data.*;
 import ghidra.program.model.lang.Register;
 import ghidra.program.model.listing.*;
 import ghidra.program.model.listing.Function.FunctionUpdateType;
+import ghidra.program.model.mem.Memory;
 import ghidra.program.model.mem.MemoryBlock;
 import ghidra.program.model.symbol.*;
 
@@ -1356,23 +1357,64 @@ public class HP48SetupROM extends GhidraScript {
 				Integer t = romptrAddr.get(k);
 				currentProgram.getListing().setComment(at(e.a), t == null ? CommentType.PRE : CommentType.EOL, romName(k));
 				if (t != null && sym(t) == null && romptr.get(k) != null) putLabel(at(t), romptr.get(k).replaceFirst("^~", ""), true);
-				if (t != null) romCalls.put(e.a, t);
+				if (t != null || romptr.get(k) != null) romCalls.put(e.a, k);
 				continue;
 			}
 			if (f != null) currentProgram.getListing().setComment(at(e.a), CommentType.PRE, describe(e));	// PRE comments also show in the decompiler
 			if (sym(e.a) == null) putLabel(at(e.a), label(e), true);
 		}
 	}
-	Map<Integer, Integer> romCalls = new TreeMap<>();
-	/** ROMPTRs into libraries inside this ROM: show the real target instead of the dispatcher. */
-	void resolveRomptrs() {
+	Map<Integer, Integer> romCalls = new TreeMap<>();	// ROMPTR element -> lib<<12|cmd
+	/** Every ROMPTR call shows its target by name: the routine itself when it is code in this ROM,
+	 *  otherwise a stub named after the ROMPTR in block ROMPTR, at 0x1000000 + lib<<12|cmd
+	 *  (decomp48's own spelling), for an object that is data (a local name, a grob...) or not in this ROM. */
+	void resolveRomptrs() throws Exception {
 		ReferenceManager rm = currentProgram.getReferenceManager();
+		FunctionManager fm = currentProgram.getFunctionManager();
+		Map<Integer, Address> stubs = new HashMap<>();
 		for (Map.Entry<Integer, Integer> m : romCalls.entrySet()) {
-			if (currentProgram.getFunctionManager().getFunctionAt(at(m.getValue())) == null) continue;
-			Reference r = rm.addMemoryReference(at(m.getKey()), at(m.getValue()), RefType.CALL_OVERRIDE_UNCONDITIONAL, SourceType.ANALYSIS, Reference.MNEMONIC);
+			int k = m.getValue();
+			Integer t = romptrAddr.get(k);
+			if (t != null && fm.getFunctionAt(at(t)) == null && val(t, 5) == DOCODE && fm.getFunctionAt(at(t + 10)) != null) t = t + 10;	// a code object: its machine code
+			Address to = t != null && fm.getFunctionAt(at(t)) != null ? at(t) : null;
+			if (to == null) {
+				if (romptr.get(k) == null) continue;
+				to = stubs.get(k);
+				if (to == null) { to = romptrStub(k, t); stubs.put(k, to); }
+				if (to == null) continue;
+			}
+			Address from = at(m.getKey());
+			// the decompiler takes the override only when the plain call to DOROMP is not the primary reference
+			for (Reference d : rm.getReferencesFrom(from)) if (d.isPrimary() && d.getReferenceType() != RefType.CALL_OVERRIDE_UNCONDITIONAL) rm.setPrimary(d, false);
+			Reference r = rm.addMemoryReference(from, to, RefType.CALL_OVERRIDE_UNCONDITIONAL, SourceType.ANALYSIS, Reference.MNEMONIC);
 			rm.setPrimary(r, true);
-			romResolved++;
+			if (t != null && fm.getFunctionAt(at(t)) != null) romResolved++; else romStubbed++;
 		}
+	}
+	int romStubbed;
+	Address romptrStub(int k, Integer t) throws Exception {
+		Memory mem = currentProgram.getMemory();
+		Address base = ram.getAddress(0x1000000L);
+		if (mem.getBlock("ROMPTR") == null) {
+			MemoryBlock b = mem.createUninitializedBlock("ROMPTR", base, 0x1000000L, false);
+			b.setRead(true); b.setWrite(false); b.setExecute(true);
+			b.setComment("ROMPTR stubs: one for each ROM pointer whose object is not code in this ROM, at 0x1000000 + lib<<12|cmd");
+		}
+		Address a = base.add(k);
+		String what;
+		if (t == null) what = "not in this ROM";
+		else {
+			Data d = currentProgram.getListing().getDataAt(at(t));
+			String c = currentProgram.getListing().getComment(CommentType.EOL, at(t));
+			what = String.format("object at %05X%s: data, not code, so running the ROMPTR pushes or recalls it", t,
+				c != null ? ", " + c : d != null ? ", " + d.getDataType().getName() : "");
+		}
+		Function f = currentProgram.getFunctionManager().createFunction(romptr.get(k), a, new AddressSet(a), SourceType.ANALYSIS);
+		f.setCallingConvention("__rpl");
+		f.setReturnType(VoidDataType.dataType, SourceType.ANALYSIS);
+		f.setNoReturn(false);
+		currentProgram.getListing().setComment(a, CommentType.PLATE, romName(k) + "\n" + what);
+		return a;
 	}
 	int romResolved;
 
@@ -1454,8 +1496,8 @@ public class HP48SetupROM extends GhidraScript {
 			if (have.containsKey(o)) setAnalysisOption(currentProgram, o, "false");
 		println(String.format("%d Saturn instructions, %d RPL elements, %d secondaries, %d primitives, %d data items",
 			insns.size(), flows.size(), rplFunctions.size() - constants, primitives.size(), data.size()));
-		println(String.format("%d functions; %d + %d calls with inline data; %d decimal-mode runs corrected; %d ROMPTRs resolved",
-			currentProgram.getFunctionManager().getFunctionCount(), inlineCalls, inlineArgs, decFixed, romResolved));
+		println(String.format("%d functions; %d + %d calls with inline data; %d decimal-mode runs corrected; %d ROMPTRs resolved, %d named by stub",
+			currentProgram.getFunctionManager().getFunctionCount(), inlineCalls, inlineArgs, decFixed, romResolved, romStubbed));
 		if (END == 0x100000) {
 			try { runScript("HP48LabelRAM.java"); }
 			catch (Exception e) { println("RAM labels skipped: " + e); }
