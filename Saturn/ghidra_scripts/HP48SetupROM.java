@@ -206,7 +206,10 @@ public class HP48SetupROM extends GhidraScript {
 	int walkStart, walkEnd;
 
 	void dat(int a, int n, String c) { dat(a, n, c, null); }
-	void dat(int a, int n, String c, Integer ref) { if (n > 0) data.put(a, new Object[] { n, c, ref }); }
+	void dat(int a, int n, String c, Integer ref) { dat(a, n, c, ref, null); }
+	/** hint: how makeData types it: a Saturn type name (saddr, hex5, sstring...), obj:prolog (a whole RPL object),
+	 *  body:prolog (an object's body after its prolog), title (library title), or null (by length) */
+	void dat(int a, int n, String c, Integer ref, String hint) { if (n > 0) data.put(a, new Object[] { n, c, ref, hint }); }
 	void addNode(Node n) {
 		if (stack.isEmpty()) roots.add(n); else { n.parent = stack.peek(); n.parent.kids.add(n); }
 	}
@@ -387,18 +390,18 @@ public class HP48SetupROM extends GhidraScript {
 	}
 	int library(int pc, boolean hdr) {
 		int a = pc;
-		if (hdr) { dat(a, 5, "DOLIB"); a += 5; }
+		if (hdr) { dat(a, 5, "DOLIB", null, "saddr"); a += 5; }
 		int endLib = a + val(a, 5);
-		dat(a, 5, "library length"); a += 5;
+		dat(a, 5, "library length", null, "hex5"); a += 5;
 		int n = val(a, 2);
-		dat(a, 2, "title length " + n); a += 2;
-		if (n > 0) { dat(a, 2 * n + 2, "title \"" + text(a, n) + "\""); a += 2 * n + 2; }
+		dat(a, 2, "title length " + n, null, "hex2"); a += 2;
+		if (n > 0) { dat(a, 2 * n + 2, "title \"" + text(a, n) + "\"", null, "title"); a += 2 * n + 2; }
 		int id = val(a, 3);
-		dat(a, 3, String.format("library number %03X", id)); a += 3;
+		dat(a, 3, String.format("library number %03X", id), null, "hex3"); a += 3;
 		String[] what = { "hash table", "message table", "link table", "configuration object" };
 		for (int i = 0; i < 4; i++, a += 5) {
 			int o = sval(a, 5);
-			dat(a, 5, what[i], o == 0 ? null : a + o);
+			dat(a, 5, what[i], o == 0 ? null : a + o, "hex5");
 			if (o == 0) continue;
 			formats.putIfAbsent(a + o, i == 0 ? "h" : i == 2 ? "l" : "r");
 			if (i == 2) {
@@ -446,10 +449,10 @@ public class HP48SetupROM extends GhidraScript {
 				int w = m.group(3).isEmpty() ? 5 : Integer.parseInt(m.group(3));
 				int n = c == 'a' ? 2 * w : c == 'p' ? 11 : w;
 				if (pc + n > lim) { dat(pc, lim - pc, null); return lim; }
-				if (c == 'a') dat(pc, n, "\"" + text(pc, w) + "\"");
-				else if (c == 'y') dat(pc, n, "relative offset", pc + sval(pc, Math.min(n, 5)));
+				if (c == 'a') dat(pc, n, "\"" + text(pc, w) + "\"", null, "sstring");
+				else if (c == 'y') dat(pc, n, "relative offset", pc + sval(pc, Math.min(n, 5)), n <= 5 ? "hex" + n : null);
 				else if (c == 'g') { StringBuilder b = new StringBuilder(); for (int k = 0; k < Math.min(n, 34); k++) for (int j = 0; j < 4; j++) b.append((nib[pc + k] >> j & 1) != 0 ? '#' : '.'); dat(pc, n, b.toString()); }
-				else if (c == 'p') dat(pc, n, romName(val(pc + 5, 3) << 12 | val(pc + 8, 3)));
+				else if (c == 'p') dat(pc, n, romName(val(pc + 5, 3) << 12 | val(pc + 8, 3)), null, "obj:" + val(pc, 5));
 				else dat(pc, n, n <= 5 ? String.format("#%0" + n + "X%s", val(pc, n), n == 5 && val(pc, 5) > 0xff && sym(val(pc, 5)) != null ? " =" + sym(val(pc, 5)) : "") : hex(pc, Math.min(n, 48)), n == 5 && val(pc, 5) > 0xff && sym(val(pc, 5)) != null ? Integer.valueOf(val(pc, 5)) : null);
 				pc += n;
 			}
@@ -584,8 +587,8 @@ public class HP48SetupROM extends GhidraScript {
 			case DOCODE: f.cls = 9; f.no = e.a + 10; codeObjects.add(e.a + 10); return;
 		}
 		f.cls = 2;
-		if (e.kids != null) { for (Node k : e.kids) object(k); if (e.len > 5) dat(e.a + 5, e.len - 5, describe(e)); }
-		else dat(e.a + 5, e.len - 5, describe(e));
+		if (e.kids != null) { for (Node k : e.kids) object(k); if (e.len > 5) dat(e.a + 5, e.len - 5, describe(e), null, "body:" + e.word); }
+		else dat(e.a + 5, e.len - 5, describe(e), null, "body:" + e.word);
 	}
 	/** an object that is not executed in place: top level, list member, or quoted */
 	void object(Node e) {
@@ -595,10 +598,10 @@ public class HP48SetupROM extends GhidraScript {
 			flows.put(e.a, f);
 			secondary(e.kids, 0, e, new int[] { RET });
 		}
-		else if (e.word == DOCODE) { dat(e.a, 10, "DOCODE"); codeObjects.add(e.a + 10); }
-		else if (e.kids != null) { dat(e.a, e.len, describe(e)); for (Node k : e.kids) object(k); }
-		else if (PRO.containsKey(e.word)) dat(e.a, e.len, describe(e));
-		else dat(e.a, e.len, "=" + (sym(e.word) == null ? String.format("%05X", e.word) : sym(e.word)), e.word);
+		else if (e.word == DOCODE) { dat(e.a, 10, "DOCODE", null, "obj:" + DOCODE); codeObjects.add(e.a + 10); }
+		else if (e.kids != null) { dat(e.a, e.len, describe(e), null, "list:" + e.word); for (Node k : e.kids) object(k); }
+		else if (PRO.containsKey(e.word)) dat(e.a, e.len, describe(e), null, "obj:" + e.word);
+		else dat(e.a, e.len, "=" + (sym(e.word) == null ? String.format("%05X", e.word) : sym(e.word)), e.word, "saddr");
 	}
 	/** Objects that threads refer to by address (ONE, strings, lists...) run as one-element functions. */
 	void constantObjects() {
@@ -623,9 +626,9 @@ public class HP48SetupROM extends GhidraScript {
 			Flow f = new Flow();
 			data.remove(w);
 			boolean kids = e.kids != null;
-			if (kids) { f.cls = 2; if (e.len > 5) dat(w + 5, e.len - 5, describe(e)); }
+			if (kids) { f.cls = 2; if (e.len > 5) dat(w + 5, e.len - 5, describe(e), null, "body:" + e.word); }
 			else literal(e, f);
-			if (e.word == DOCODE) dat(w + 5, 5, "code length");
+			if (e.word == DOCODE) dat(w + 5, 5, "code length", null, "hex5");
 			f.act = RET;
 			flows.put(w, f);
 			rplFunctions.put(w, w + f.len);
@@ -1006,19 +1009,144 @@ public class HP48SetupROM extends GhidraScript {
 	void makeData() throws Exception {
 		Listing lst = currentProgram.getListing();
 		ReferenceManager rm = currentProgram.getReferenceManager();
+		rplTypes();
 		monitor.initialize(data.size(), "Creating data");
 		for (Map.Entry<Integer, Object[]> m : data.entrySet()) {
 			monitor.increment();
 			int a = m.getKey(), n = (Integer) m.getValue()[0];
 			if (a < 0x140) continue;
-			try { lst.createData(at(a), nibs(n)); } catch (Exception e) { dataFail++; continue; }
+			Integer r = (Integer) m.getValue()[2];
+			String hint = (String) m.getValue()[3];
+			if (!free(lst, a, n)) { dataFail++; continue; }
+			if (typed(lst, a, n, hint, r)) dataTyped++;
+			else {
+				lst.clearCodeUnits(at(a), at(a + n - 1), false);
+				try { make(lst, a, n, null); } catch (Exception e) { dataFail++; continue; }
+			}
 			String c = (String) m.getValue()[1];
 			if (c != null) lst.setComment(at(a), CommentType.EOL, c);
-			Integer r = (Integer) m.getValue()[2];
 			if (r != null && ok(r, 1)) rm.addMemoryReference(at(a), at(r), RefType.DATA, SourceType.ANALYSIS, 0);
 		}
 	}
-	int dataFail;
+
+	// ------------------------------------------------------------------ Saturn and RPL data types
+	// The Saturn types (saddr, hex5, sreal, sstring, nibs ...) come with this extension (lib/Saturn.jar); they
+	// read one nibble per byte.  Without them the data is made of plain byte arrays, as before.
+	Map<String, DataType> sat = new HashMap<>();
+	Map<Integer, DataType> rplStruct = new HashMap<>();
+	DataType st(String name) {
+		return sat.computeIfAbsent(name, k -> BuiltInDataTypeManager.getDataTypeManager().getDataType(CategoryPath.ROOT, k));
+	}
+	/** RPL object structures, added to the program's data types under /HP48 RPL. */
+	void rplTypes() {
+		if (st("saddr") == null) { println("WARNING: Saturn data types not found (lib/Saturn.jar): data stays untyped"); return; }
+		DataTypeManager dtm = currentProgram.getDataTypeManager();
+		CategoryPath cp = new CategoryPath("/HP48 RPL");
+		Object[][] defs = {
+			{ DOBINT, "RPL_bint", "binary integer", new Object[] { "hex5", "value" } },
+			{ DOREAL, "RPL_real", "real number", new Object[] { "sreal", "value" } },
+			{ DOEREL, "RPL_ereal", "extended real", new Object[] { "sereal", "value" } },
+			{ DOCMP, "RPL_complex", "complex number", new Object[] { "sreal", "re", "sreal", "im" } },
+			{ DOECMP, "RPL_ecomplex", "extended complex", new Object[] { "sereal", "re", "sereal", "im" } },
+			{ DOCHAR, "RPL_char", "character", new Object[] { "satchar", "value" } },
+			{ DOROMP, "RPL_romptr", "XLIB name: library number and command number", new Object[] { "hex3", "lib", "hex3", "cmd" } },
+			{ DOCODE, "RPL_code", "code object header; the machine code follows", new Object[] { "hex5", "length" } },
+			{ -1, "RPL_lenhdr", "object with a length field: string, hex string, grob, array, library...", new Object[] { "hex5", "length" } },
+			{ -2, "RPL_namehdr", "identifier, local name or tag: name length in characters; the name follows", new Object[] { "hex2", "chars" } },
+			{ -3, "RPL_grobhdr", "graphics object header; the bits follow, rows padded to whole bytes", new Object[] { "hex5", "length", "hex5", "height", "hex5", "width" } },
+		};
+		for (Object[] d : defs) {
+			StructureDataType sd = new StructureDataType(cp, (String) d[1], 0, dtm);
+			sd.setDescription("RPL " + d[2]);
+			sd.add(st("saddr"), 5, "prolog", null);
+			Object[] f = (Object[]) d[3];
+			for (int i = 0; i < f.length; i += 2) sd.add(st((String) f[i]), (String) f[i + 1], null);
+			rplStruct.put((Integer) d[0], dtm.addDataType(sd, DataTypeConflictHandler.REPLACE_HANDLER));
+		}
+	}
+	static final Set<Integer> LENGTHED = Set.of(DOCSTR, DOHSTR, DOGROB, DOARRY, DOLNKARRY, DOLIB, DOBAK, DOEXT0, DOCODE);
+	static final Set<Integer> NAMED = Set.of(DOIDNT, DOLAM, DOTAG);
+	boolean free(Listing lst, int a, int n) {
+		CodeUnit u = lst.getCodeUnitContaining(at(a));
+		if (u instanceof Instruction || u instanceof Data && ((Data) u).isDefined()) return false;
+		Data d = lst.getDefinedDataAfter(at(a));
+		Instruction i = lst.getInstructionAfter(at(a));
+		long end = at(a).getOffset() + n;
+		if (d != null && d.getAddress().getAddressSpace() == at(a).getAddressSpace() && d.getAddress().getOffset() < end) return false;
+		if (i != null && i.getAddress().getAddressSpace() == at(a).getAddressSpace() && i.getAddress().getOffset() < end) return false;
+		return true;
+	}
+	/** One data unit: a Saturn type by name, or nibbles when name is null or the type is missing. */
+	void make(Listing lst, int a, int n, String name) throws Exception {
+		DataType t = name == null ? null : st(name);
+		if (t == null) {
+			if (st("nibs") != null) lst.createData(at(a), st("nibs"), n);
+			else lst.createData(at(a), nibs(n));
+		}
+		else if (t.getLength() > 0) lst.createData(at(a), t);
+		else lst.createData(at(a), t, n);
+	}
+	/** Types data[a, a+n) by its hint; false if that does not fit (the caller then makes plain nibbles). */
+	boolean typed(Listing lst, int a, int n, String hint, Integer ref) {
+		try {
+			if (st("saddr") == null) return false;
+			if (hint == null) {
+				if (n == 5 && ref != null) hint = "saddr";
+				else if (Set.of(1, 2, 3, 4, 5, 8, 12, 16).contains(n)) hint = "hex" + n;
+				else { make(lst, a, n, null); return true; }
+			}
+			if (hint.startsWith("obj:")) return object(lst, a, n, Integer.parseInt(hint.substring(4)));
+			if (hint.startsWith("list:")) { make(lst, a, 5, "saddr"); return true; }	// the elements have their own entries
+			if (hint.startsWith("body:")) return body(lst, a, n, Integer.parseInt(hint.substring(5)));
+			if (hint.equals("title")) { make(lst, a, n - 2, "sstring"); make(lst, a + n - 2, 2, "hex2"); return true; }
+			DataType t = st(hint);
+			if (t == null || t.getLength() > 0 && t.getLength() != n) return false;
+			make(lst, a, n, hint);
+			return true;
+		}
+		catch (Exception e) { return false; }
+	}
+	boolean object(Listing lst, int a, int n, int w) throws Exception {
+		DataType s = w == DOCODE ? null : rplStruct.get(w);
+		if (s != null && s.getLength() == n) { lst.createData(at(a), s); return true; }
+		// a code object's header stays two plain units: as a structure it would become the decompiler's type for D0
+		if (w == DOCODE && n >= 10) { make(lst, a, 5, "saddr"); make(lst, a + 5, 5, "hex5"); if (n > 10) make(lst, a + 10, n - 10, null); return true; }
+		if (w == DOGROB && n >= 20) { lst.createData(at(a), rplStruct.get(-3)); if (n > 20) make(lst, a + 20, n - 20, null); return true; }
+		if (LENGTHED.contains(w) && n >= 10) { lst.createData(at(a), rplStruct.get(-1)); rest(lst, a + 10, n - 10, w); return true; }
+		if (NAMED.contains(w) && n >= 7) { lst.createData(at(a), rplStruct.get(-2)); rest(lst, a + 7, n - 7, w); return true; }
+		make(lst, a, 5, "saddr");
+		return n == 5 || body(lst, a + 5, n - 5, w);
+	}
+	/** The body of an object after its prolog. */
+	boolean body(Listing lst, int a, int n, int w) throws Exception {
+		switch (w) {
+			case DOBINT: if (n != 5) return false; make(lst, a, 5, "hex5"); return true;
+			case DOREAL: if (n != 16) return false; make(lst, a, 16, "sreal"); return true;
+			case DOEREL: if (n != 21) return false; make(lst, a, 21, "sereal"); return true;
+			case DOCMP: if (n != 32) return false; make(lst, a, 16, "sreal"); make(lst, a + 16, 16, "sreal"); return true;
+			case DOECMP: if (n != 42) return false; make(lst, a, 21, "sereal"); make(lst, a + 21, 21, "sereal"); return true;
+			case DOCHAR: if (n != 2) return false; make(lst, a, 2, "satchar"); return true;
+			case DOROMP: if (n != 6) return false; make(lst, a, 3, "hex3"); make(lst, a + 3, 3, "hex3"); return true;
+		}
+		if (LENGTHED.contains(w) && n >= 5) { make(lst, a, 5, "hex5"); rest(lst, a + 5, n - 5, w); return true; }
+		if (NAMED.contains(w) && n >= 2) { make(lst, a, 2, "hex2"); rest(lst, a + 2, n - 2, w); return true; }
+		make(lst, a, n, null);
+		return true;
+	}
+	/** What follows the length field: text, a long number, a grob's size and bits, or plain nibbles. */
+	void rest(Listing lst, int a, int n, int w) throws Exception {
+		if (n <= 0) return;
+		if (w == DOCSTR && n % 2 == 0) make(lst, a, n, "sstring");
+		else if (w == DOHSTR) make(lst, a, n, "shex");
+		else if (w == DOGROB && n >= 10) { make(lst, a, 5, "hex5"); make(lst, a + 5, 5, "hex5"); if (n > 10) make(lst, a + 10, n - 10, null); }
+		else if (NAMED.contains(w)) {
+			int c = Math.min(2 * val(a - 2, 2), n);
+			if (c > 0) make(lst, a, c, "sstring");
+			if (n > c) make(lst, a + c, n - c, null);
+		}
+		else make(lst, a, n, null);
+	}
+	int dataFail, dataTyped;
 
 	void function(int a, String conv, boolean isVoid) throws Exception {
 		FunctionManager fm = currentProgram.getFunctionManager();
@@ -1181,7 +1309,9 @@ public class HP48SetupROM extends GhidraScript {
 			int n = m.getValue();
 			Integer nx = varSize.higherKey(m.getKey());
 			if (nx != null && nx < m.getKey() + n) n = nx - m.getKey();
-			try { lst.createData(toAddr(m.getKey()), n <= 8 ? Undefined.getUndefinedDataType(n) : nibs(n)); } catch (Exception e) { /* overlaps */ }
+			DataType t = Set.of(1, 2, 3, 4, 5, 8, 12, 16).contains(n) ? st("hex" + n) : null;
+			if (t == null) t = n <= 8 ? Undefined.getUndefinedDataType(n) : nibs(n);
+			try { lst.createData(toAddr(m.getKey()), t); } catch (Exception e) { /* overlaps */ }
 		}
 	}
 	TreeMap<Integer, Integer> varSize = new TreeMap<>();
@@ -1336,6 +1466,7 @@ public class HP48SetupROM extends GhidraScript {
 				catch (Exception e) { println("Inferred names skipped: " + e); }
 			}
 		}
+		if (!sat.isEmpty() && st("saddr") != null) println(String.format("Data types: %d data items typed (RPL objects under /HP48 RPL, Saturn types saddr, hex5, sreal, sstring, nibs ...)", dataTyped));
 		if (dataFail + fnFail > 0) println(dataFail + " data items and " + fnFail + " functions could not be created");
 	}
 

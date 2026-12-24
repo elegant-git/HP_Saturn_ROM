@@ -242,6 +242,36 @@ Ghidra's guesses about non-returning functions and address tables wreck threaded
 
 Without the GUI: see [Headless use](#headless-use).
 
+### Data types
+
+Ghidra's own types read memory a byte at a time, and here each byte holds one nibble, so an address or a real number
+in the ROM shows up as a row of meaningless bytes. The extension adds Saturn types that read nibbles (they appear
+under **BuiltInTypes**) and the setup applies them:
+
+| Type | Length | Shows | Used for |
+|---|---|---|---|
+| `saddr` | 5 | `DOBINT`, `#3188A`: the name of the address if it has one | Prologs, object pointers, tables of addresses |
+| `hex1` ... `hex16` | 1-16 | `#0000D` | Fields, counters, lengths; also the RAM variables |
+| `sreal`, `sereal` | 16, 21 | `3.14159265359`, `-1.E-10000` | The body of a real and an extended real |
+| `satchar` | 2 | `'k'` | A character |
+| `sstring` | any | `"STATL"` | Text: two nibbles a character |
+| `shex` | any | `#0526260410` | The body of a hex string, most significant digit first |
+| `nibs` | any | `3000000000000` | Other data, in memory order |
+
+RPL objects outside the threads become structures in the program's data types, under **HP48 RPL**:
+`RPL_bint`, `RPL_real`, `RPL_ereal`, `RPL_complex`, `RPL_ecomplex`, `RPL_char`, `RPL_romptr` (library and
+command number), `RPL_lenhdr` (prolog and length of a string, hex string, array or library), `RPL_grobhdr`
+(prolog, length, height, width) and `RPL_namehdr` (identifiers, local names, tags). Open one in the Listing
+to see its fields, for example `prolog=DOBINT value=#0062E`. Inside a thread the prolog is an RPL element and
+only the body is typed: `hex5` after `DOBINT`, `sreal` after `DOREAL`, length and `sstring` after `DOCSTR`.
+On revision R, setup types 21,961 data items this way.
+
+The same structures are in the archive **saturn_rpl** (Data Type Manager, **Open Ghidra Data Type Archive**),
+to apply by hand, for example to RAM or to a library you load separately.
+
+Pointers in registers stay plain numbers: the decompiler keeps the processor's 4-byte pointer size, which fits
+the D0/D1 registers. A pointer stored in memory, in the ROM or in RAM, is a `saddr`.
+
 ### RAM variables
 
 Setup also runs **HP48LabelRAM.java**, which names the system variables at 80000-80AFF from the GX
@@ -481,7 +511,11 @@ like C but drops results left in registers other than A, so use it only for sing
 | `Saturn/ghidra_scripts/HP48LabelInferred.java` | HP48: applies the table of inferred names (revision R) |
 | `Saturn/ghidra_scripts/HP71SetupROM.java` | HP-71B: everything except the inferred names |
 | `Saturn/ghidra_scripts/HP71LabelInferred.java` | HP-71B: applies the table of inferred names (version 2CDCC) |
+| `Saturn/lib/Saturn.jar` | The Saturn data types (`saddr`, `hex5`, `sreal` ...), built from `Saturn/src/main/java` |
+| `Saturn/data/typeinfo/saturn_rpl.gdt` | Data type archive with the HP48 RPL object structures |
 | `Saturn/dev/gen_fields.py` | Generates `saturn_fields.sinc` |
+| `Saturn/dev/build_jar.sh` | Builds `Saturn.jar` against an installed Ghidra |
+| `Saturn/dev/MakeRplArchive.java` | Writes `saturn_rpl.gdt` (headless) |
 
 ## Licence
 

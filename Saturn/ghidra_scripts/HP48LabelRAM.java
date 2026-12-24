@@ -252,7 +252,9 @@ public class HP48LabelRAM extends GhidraScript {
 			}
 			int n = Integer.parseInt(f[2]);
 			if (n > 0 && lst.getDefinedDataAt(a) == null) {
-				try { lst.createData(a, n <= 8 ? Undefined.getUndefinedDataType(n) : new ArrayDataType(ByteDataType.dataType, n, 1)); }
+				DataType t = Set.of(1, 2, 3, 4, 5, 8, 12, 16).contains(n) ? BuiltInDataTypeManager.getDataTypeManager().getDataType(CategoryPath.ROOT, "hex" + n) : null;
+				if (t == null) t = n <= 8 ? Undefined.getUndefinedDataType(n) : new ArrayDataType(ByteDataType.dataType, n, 1);
+				try { lst.createData(a, t); }
 				catch (Exception e) { /* a part of it is already defined */ }
 			}
 			if (!f[3].isEmpty()) {
